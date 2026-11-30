@@ -6,6 +6,7 @@ type Props = {
   brand: PageBrand;
   senderName: string;
   senderEmail: string;
+  signature: string | null;
   onOpenFull: () => void;
   opening: boolean;
 };
@@ -14,7 +15,7 @@ type Props = {
  * The real Safe Send page, shrunk, with the brand as it's being edited and a sample message.
  * Rendered "embedded" (no landmarks or h1) and hidden from assistive tech: it repeats the form.
  */
-export function BrandPreview({ brand, senderName, senderEmail, onOpenFull, opening }: Props) {
+export function BrandPreview({ brand, senderName, senderEmail, signature, onOpenFull, opening }: Props) {
   return (
     <figure className="m-0 min-w-0">
       <figcaption className="mb-2 flex items-center justify-between gap-3 text-sm font-medium text-body">
@@ -45,7 +46,8 @@ export function BrandPreview({ brand, senderName, senderEmail, onOpenFull, openi
               subject: sample.subject,
               sentAt: sample.sentAt,
               expiresAt: sample.sentAt,
-              body: `${sample.body}${senderName}`,
+              body: `${sample.body}${senderName.split(" ")[0]}`,
+              signature,
             }}
           />
         </div>

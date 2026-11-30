@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { appRoutes } from "@/config/routes";
 import { settingsCopy as copy } from "@/content/app/settings";
 import { brandFieldsSchema, type BrandFieldsInput } from "@/lib/validation/brand";
-import { delaySecondsSchema, displayNameSchema } from "@/lib/validation/profile";
+import { delaySecondsSchema, displayNameSchema, signatureSchema } from "@/lib/validation/profile";
 import { themeSchema } from "@/lib/validation/theme";
 import { requireUser } from "@/server/auth/user";
 import { saveBrandFields } from "@/server/brand/repository";
@@ -61,6 +61,15 @@ export async function saveBrand(input: BrandFieldsInput): Promise<SettingResult>
   }
   revalidatePath(appRoutes.settings);
   return { ok: true };
+}
+
+/** The email signature: added in Compose, and the sign-off on Safe Send pages. */
+export async function saveSignature(text: string): Promise<SettingResult> {
+  const parsed = signatureSchema.safeParse(text);
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? copy.saveFailed };
+  const result = await save({ signature: parsed.data });
+  if (result.ok) revalidatePath(appRoutes.compose);
+  return result;
 }
 
 export async function saveDisplayName(name: string): Promise<SettingResult> {

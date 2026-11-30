@@ -90,6 +90,14 @@ describe("viewByToken", () => {
     expect(repo.openByTokenHash).toHaveBeenCalledWith(hashToken(token));
   });
 
+  it("lifts the sender's signature off the end of the message, for the sign-off", async () => {
+    const key = newDataKey();
+    repo.openByTokenHash.mockResolvedValue(row({ sender_signature: "Ada Obi\nFounder" }));
+    repo.getDataKey.mockResolvedValue(key);
+    storage.downloadContent.mockResolvedValue(sealContent("Hello Kemi\n\nAda Obi\nFounder", key));
+    expect(await viewByToken(token)).toMatchObject({ body: "Hello Kemi", signature: "Ada Obi\nFounder" });
+  });
+
   it("brings the sender's brand, dropping anything unsafe", async () => {
     const brand = { name: "Acme", website: "javascript:x", color: "#0F766E", logo_path: null };
     repo.openByTokenHash.mockResolvedValue(row({ withdrawn_at: "2026-10-31T11:00:00Z", brand }));

@@ -15,5 +15,8 @@ export type SafeSendViewModel =
       subject: string;
       sentAt: string | null;
       expiresAt: string;
+      /** The message, without the sender's signature when it ended with it. */
       body: string;
+      /** The signature lifted off the end of the message, for the sign-off. */
+      signature: string | null;
     } & Sender);

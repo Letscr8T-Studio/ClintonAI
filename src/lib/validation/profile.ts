@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { SIGNATURE_MAX, SIGNATURE_MAX_LINES, normalizeSignature } from "@/lib/signature";
 import { formatClock } from "@/lib/time";
 
 /**
@@ -28,6 +29,17 @@ export const displayNameSchema = z
   .min(1, "Add the name people should see.")
   .max(80, "Keep it under 80 characters.")
   .refine((v) => !/[\r\n<>]/.test(v), "Use letters, spaces and simple punctuation only.");
+
+/** The email signature: plain text, a few lines. Empty means none. */
+export const signatureSchema = z
+  .string()
+  .max(SIGNATURE_MAX, `Keep it under ${SIGNATURE_MAX} characters.`)
+  .transform(normalizeSignature)
+  .refine(
+    (v) => v.split("\n").length <= SIGNATURE_MAX_LINES,
+    `Keep it to ${SIGNATURE_MAX_LINES} lines or fewer.`,
+  )
+  .transform((v) => (v === "" ? null : v));
 
 /** What a Smart Delay ring shows: "05:00", or "Off". */
 export function delayClock(seconds: number): string {

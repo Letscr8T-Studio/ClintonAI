@@ -7,6 +7,7 @@ import { NameSetting } from "@/components/app/settings/NameSetting";
 import { OpenTrackingSetting } from "@/components/app/settings/OpenTrackingSetting";
 import { PrivacySummary } from "@/components/app/settings/PrivacySummary";
 import { SettingsSection } from "@/components/app/settings/SettingsSection";
+import { SignatureSetting } from "@/components/app/settings/SignatureSetting";
 import { brandCopy } from "@/content/app/brand";
 import { settingsCopy as copy } from "@/content/app/settings";
 import { listAccounts } from "@/server/accounts/repository";
@@ -42,11 +43,21 @@ export default async function SettingsPage() {
         <NameSetting initialName={profile.display_name ?? ""} email={sender} />
       </SettingsSection>
 
+      <SettingsSection
+        id={copy.signature.id}
+        title={copy.signature.title}
+        body={copy.signature.body}
+        delay={125}
+      >
+        <SignatureSetting initial={profile.signature ?? ""} />
+      </SettingsSection>
+
       <SettingsSection id={brandCopy.id} title={brandCopy.title} body={brandCopy.body} delay={130}>
         <BrandSetting
           initial={brand}
           senderName={profile.display_name || sender || ""}
           senderEmail={sender ?? ""}
+          signature={profile.signature}
         />
       </SettingsSection>
 

@@ -3,6 +3,16 @@
 Short records of decisions that shape the codebase. Newest first. Add an entry whenever you make a
 choice a future engineer might question. Format: date, decision, why, consequences.
 
+## 2026-12-01: One email signature, set in Settings
+
+- **Decision:** a plain-text signature (up to 12 lines and 1,000 characters) in Settings → Signature, stored as `profiles.signature`.
+  - **Compose:** shows it under the message with an "Add my signature" switch, on by default once one is set. It's kept out of the text box and the AI check, and added (one blank line, then the signature) when the email is queued.
+  - **Edit and Undo:** an email coming back has the signature lifted off again, and the switch shows whether it had one, so it's never added twice.
+  - **Safe Send page:** `open_safe_send` also returns the sender's current signature. When the message ends with it, it's lifted out of the body into the sign-off under the sender's name (a first line repeating the name is dropped; web addresses become links). If the signature changed since sending, it simply stays in the body.
+  - **Gmail (extension):** unchanged. Gmail's own signature is kept, as before.
+- **Why:** emails sent through the Gmail API don't get the Gmail signature, so emails from Compose went out unsigned, which looks wrong for a business.
+- **Not now:** formatted (HTML) signatures and logos, which need HTML sending first. Importing the Gmail signature, which needs another Gmail permission (`gmail.settings.basic`) and more verification work.
+
 ## 2026-12-01: Safe Send page redesigned as a letterhead, with primary and secondary brand colours
 
 - **Decision:** Founder decision.

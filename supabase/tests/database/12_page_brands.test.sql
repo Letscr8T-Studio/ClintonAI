@@ -1,7 +1,7 @@
 -- Safe Send page brands: the reading page gets the sender's brand; users read only their own;
 -- only the server writes; bad values are refused by the database too.
 begin;
-select plan(10);
+select plan(13);
 
 insert into auth.users (id, email) values
   ('11111111-1111-1111-1111-111111111111', 'ada@example.com'),
@@ -14,6 +14,14 @@ select * from public.create_safe_send(
   jsonb_build_array(jsonb_build_object('email', 'kemi@client.co', 'token_hash', repeat('a', 64))));
 
 select is((select brand from public.open_safe_send(repeat('a', 64))), null, 'no brand set: the page uses the default');
+select is((select sender_signature from public.open_safe_send(repeat('a', 64))), null, 'no signature set');
+update public.profiles set signature = E'Ada Obi
+Founder' where user_id = '11111111-1111-1111-1111-111111111111';
+select is(
+  (select sender_signature from public.open_safe_send(repeat('a', 64))), E'Ada Obi
+Founder',
+  'the page gets the sender''s signature for the sign-off'
+);
 
 insert into public.page_brands (user_id, name, tagline, website, color, logo_path) values
   ('11111111-1111-1111-1111-111111111111', 'Acme Studio', 'Design', 'https://acme.com', '#0F766E',
@@ -46,6 +54,10 @@ select throws_ok(
 
 select set_config('request.jwt.claims', '{"sub":"11111111-1111-1111-1111-111111111111","role":"authenticated"}', true);
 select is((select name from public.page_brands), 'Acme Studio', 'users can read their own brand');
+select lives_ok(
+  $$ update public.profiles set signature = 'Ada' where user_id = '11111111-1111-1111-1111-111111111111' $$,
+  'users can change their own signature'
+);
 reset role;
 
 delete from auth.users where id = '11111111-1111-1111-1111-111111111111';

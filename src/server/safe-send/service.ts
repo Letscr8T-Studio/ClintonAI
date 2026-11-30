@@ -1,6 +1,7 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
 import { toPageBrand } from "@/lib/brand";
+import { splitSignature } from "@/lib/signature";
 import type { EmailRow } from "@/types/database";
 import type { OutboxEmail } from "@/types/emails";
 import type { SafeSendViewModel } from "@/types/safe-send";
@@ -73,7 +74,8 @@ export async function viewByToken(token: string): Promise<SafeSendView> {
       subject: row.subject,
       sentAt: row.sent_at,
       expiresAt: row.expires_at,
-      body: openContent(sealed, dataKey),
+      // The signature becomes the sign-off, when the message still ends with the current one.
+      ...splitSignature(openContent(sealed, dataKey), row.sender_signature),
     };
   } catch {
     return { kind: "unreadable" };

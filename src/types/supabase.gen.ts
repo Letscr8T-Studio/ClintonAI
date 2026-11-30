@@ -303,6 +303,7 @@ export type Database = {
           display_name: string | null;
           onboarded_at: string | null;
           open_tracking: boolean;
+          signature: string | null;
           updated_at: string;
           user_id: string;
         };
@@ -314,6 +315,7 @@ export type Database = {
           display_name?: string | null;
           onboarded_at?: string | null;
           open_tracking?: boolean;
+          signature?: string | null;
           updated_at?: string;
           user_id: string;
         };
@@ -324,6 +326,7 @@ export type Database = {
           display_name?: string | null;
           onboarded_at?: string | null;
           open_tracking?: boolean;
+          signature?: string | null;
           updated_at?: string;
           user_id?: string;
         };
@@ -560,6 +563,7 @@ export type Database = {
           recipient_id: string;
           sender_email: string;
           sender_name: string;
+          sender_signature: string;
           sent_at: string;
           storage_path: string;
           subject: string;

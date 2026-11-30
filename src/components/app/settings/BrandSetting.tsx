@@ -19,7 +19,13 @@ type Fields = {
   primaryColor: string;
   secondaryColor: string;
 };
-type Props = { initial: PageBrand | null; senderName: string; senderEmail: string };
+type Props = {
+  initial: PageBrand | null;
+  senderName: string;
+  senderEmail: string;
+  /** Their saved signature, for the preview's sign-off. */
+  signature?: string | null;
+};
 
 const input =
   "min-h-12 w-full min-w-0 rounded-2xl border border-line-strong bg-surface px-4 text-[15px] text-ink outline-none focus:border-brand";
@@ -59,7 +65,7 @@ function TextField({
 }
 
 /** How the Safe Send page looks: logo, name, tagline, website, two colours, with a live preview. */
-export function BrandSetting({ initial, senderName, senderEmail }: Props) {
+export function BrandSetting({ initial, senderName, senderEmail, signature = null }: Props) {
   const start: Fields = {
     name: initial?.name ?? "",
     tagline: initial?.tagline ?? "",
@@ -138,6 +144,7 @@ export function BrandSetting({ initial, senderName, senderEmail }: Props) {
         brand={preview}
         senderName={senderName}
         senderEmail={senderEmail}
+        signature={signature}
         onOpenFull={() => void openFull()}
         opening={opening}
       />

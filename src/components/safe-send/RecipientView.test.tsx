@@ -16,6 +16,7 @@ const readable: SafeSendViewModel = {
   sentAt: "2026-10-31T10:00:00Z",
   expiresAt: "2026-11-01T10:00:00Z",
   body: "Hi Kemi,\n\nHere are the numbers (https://example.com/deck).",
+  signature: null,
 };
 
 const brand: PageBrand = {
@@ -117,5 +118,18 @@ describe("RecipientView", () => {
     const { container } = render(<RecipientView view={view} />);
     expect(screen.getByRole("heading", { name: title })).toBeInTheDocument();
     expect(await a11yViolations(container)).toEqual([]);
+  });
+
+  it("signs off with the sender's own signature, links clickable, without repeating their name", () => {
+    render(
+      <RecipientView view={{ ...readable, signature: "Ada Obi\nFounder, Obi Studio\nhttps://obi.studio" }} />,
+    );
+    expect(screen.getByText(/Founder, Obi Studio/)).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "https://obi.studio" })).toHaveAttribute(
+      "rel",
+      "noopener noreferrer nofollow",
+    );
+    // Letterhead, From line and sign-off: the signature's own first line isn't shown again.
+    expect(screen.getAllByText("Ada Obi")).toHaveLength(3);
   });
 });

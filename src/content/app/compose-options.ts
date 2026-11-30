@@ -9,6 +9,14 @@ export const recipientsCopy = {
   bccHint: "Hidden from everyone else",
 };
 
+/** The signature under the message (set in Settings). */
+export const signatureCopy = {
+  include: "Add my signature",
+  edit: "Edit",
+  none: "No signature yet.",
+  add: "Add one in Settings",
+};
+
 export const attachCopy = {
   button: "Attach",
   label: "Attach files",

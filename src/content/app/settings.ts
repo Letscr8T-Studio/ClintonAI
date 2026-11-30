@@ -23,6 +23,18 @@ export const settingsCopy = {
     saving: "Saving…",
     saved: "Saved.",
   },
+  signature: {
+    id: "signature",
+    title: "Signature",
+    body: "Added under emails you write in Clinton AI (you can leave it off any email), and shown as your sign-off on Safe Send pages. Gmail keeps its own signature for emails sent from Gmail.",
+    label: "Signature",
+    placeholder: "Preye Omusuku\nFounder, Northwind Partners\nnorthwind.example",
+    hint: "Plain text, up to 12 lines. Web addresses become links.",
+    save: "Save signature",
+    saving: "Saving…",
+    saved: "Saved. New emails will use it.",
+    cleared: "Saved. New emails go without a signature.",
+  },
   appearance: {
     id: "appearance",
     title: "Appearance",

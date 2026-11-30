@@ -1,38 +1,9 @@
 import { LocalTime } from "@/components/ui/LocalTime";
 import { viewCopy as copy } from "@/content/app/safe-send";
-import { websiteLabel } from "@/lib/brand";
-import { linkify } from "@/lib/linkify";
 import type { SafeSendViewModel } from "@/types/safe-send";
-import { SenderAvatar } from "./SenderAvatar";
+import { Linked, SignOff } from "./SignOff";
 
 type Readable = Extract<SafeSendViewModel, { kind: "readable" }>;
-
-const link =
-  "text-(--accent-ink) underline decoration-(--accent-2) decoration-2 underline-offset-[3px] hover:decoration-(--accent-ink)";
-
-/** The sign-off: the person, then their business and website, like the foot of a letter. */
-function Signature({ view }: { view: Readable }) {
-  const brand = view.brand;
-  return (
-    <div className="mt-14 flex items-center gap-4 border-t border-line pt-8">
-      <SenderAvatar name={view.senderName} />
-      <p className="m-0 min-w-0 leading-snug">
-        <span className="block text-[16px] font-semibold text-ink">{view.senderName}</span>
-        <span className="block text-[14px] break-words text-muted">
-          {brand?.name ?? view.senderEmail}
-          {brand?.website ? (
-            <>
-              {" · "}
-              <a href={brand.website} target="_blank" rel="noopener noreferrer nofollow" className={link}>
-                {websiteLabel(brand.website)}
-              </a>
-            </>
-          ) : null}
-        </span>
-      </p>
-    </div>
-  );
-}
 
 /**
  * A Safe Send message as a letter on the sender's letterhead: when it was sent, the subject as
@@ -69,23 +40,9 @@ export function SafeSendLetter({ view, embedded = false }: { view: Readable; emb
           </dl>
         </header>
         <div className="mt-10 text-[17px] leading-[1.8] break-words whitespace-pre-wrap text-body">
-          {linkify(view.body).map((piece, i) =>
-            piece.href ? (
-              <a
-                key={i}
-                href={piece.href}
-                target="_blank"
-                rel="noopener noreferrer nofollow"
-                className={link}
-              >
-                {piece.text}
-              </a>
-            ) : (
-              piece.text
-            ),
-          )}
+          <Linked text={view.body} />
         </div>
-        <Signature view={view} />
+        <SignOff view={view} />
       </div>
     </article>
   );

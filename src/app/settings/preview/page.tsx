@@ -33,7 +33,8 @@ export default async function PrivatePagePreview() {
         subject: sample.subject,
         sentAt: new Date(now - HOUR).toISOString(),
         expiresAt: new Date(now + 23 * HOUR).toISOString(),
-        body: `${sample.body}${name}`,
+        body: `${sample.body}${name.split(" ")[0]}`,
+        signature: profile.signature,
       }}
       banner={
         <p className="m-0 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 rounded-2xl bg-night px-4 py-3 text-center text-[13px] text-white">
