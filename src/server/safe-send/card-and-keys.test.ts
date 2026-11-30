@@ -1,6 +1,6 @@
 // @vitest-environment node
 import { describe, expect, it } from "vitest";
-import { buildCard, escapeHtml } from "./card";
+import { buildCard, escapeHtml, senderHeadline } from "./card";
 import { hashToken, isLinkToken, newDataKey, newLinkToken, openContent, sealContent } from "./keys";
 
 const input = {
@@ -15,17 +15,19 @@ describe("buildCard", () => {
     const { html, text } = buildCard(input);
     expect(html).toContain('href="https://tryclinton.com/m/abc"');
     expect(html).toContain("Pricing deck v2");
-    expect(html).toContain("Ada Obi");
+    expect(html).toContain("Ada sent you a message");
     expect(html).toContain("Also sent to tunde@client.co.");
     expect(text).toContain(
-      '"Pricing deck v2" privately with Safe Send. Read it here:\nhttps://tryclinton.com/m/abc',
+      'I\'ve sent you a message: "Pricing deck v2". Read it here:\n\nhttps://tryclinton.com/m/abc',
     );
   });
 
-  it("starts the inbox preview with who sent it, and shows the sender's initials", () => {
+  it("starts the inbox preview with who sent it and the subject, and shows the sender's initials", () => {
     const { html } = buildCard(input);
-    expect(html.indexOf("Ada Obi sent you a private message.")).toBeLessThan(html.indexOf("Hi,"));
-    expect(html).toContain(">AO</td>");
+    expect(html.indexOf("Ada Obi sent you a message: Pricing deck v2")).toBeLessThan(
+      html.indexOf("Ada sent you a message"),
+    );
+    expect(html).toMatch(/>AO<\/td>/);
   });
 
   it("stays trustworthy: the full link is written out under the button, and there are no images", () => {
@@ -35,16 +37,49 @@ describe("buildCard", () => {
     expect(html).not.toMatch(/<img|background-image|<script/i);
   });
 
-  it("says it's private, but doesn't tell the reader it can be withdrawn", () => {
+  it("doesn't talk about privacy or withdrawing", () => {
     const { html, text } = buildCard(input);
-    expect(html).toContain("Private to you");
-    expect(`${html}\n${text}`).not.toMatch(/withdraw|24 hours/i);
+    expect(`${html}\n${text}`).not.toMatch(/private|withdraw|24 hours/i);
+  });
+
+  it("puts the sender's headline under their name: from the signature, else the business", () => {
+    const signed = buildCard({ ...input, signature: "Ada Obi\nFounder, Obi Studio\nobi.studio" });
+    expect(signed.html).toContain(">Founder, Obi Studio</p>");
+    expect(signed.text).toContain("Ada Obi\nFounder, Obi Studio");
+    const business = buildCard({
+      ...input,
+      brand: { name: "Obi Studio", primaryColor: null, secondaryColor: null },
+    });
+    expect(business.html).toContain(">Obi Studio</p>");
+    expect(senderHeadline("Ada", "x".repeat(200))).toHaveLength(90);
+  });
+
+  it("wears the sender's brand: wordmark, colours on the avatar, button and link, a secondary strip", () => {
+    const brand = { name: "Acme & Co", primaryColor: "#0F766E", secondaryColor: "#D4A017" };
+    const { html } = buildCard({ ...input, brand });
+    expect(html).toMatch(/color:#0F766E;font-weight:800[^>]*>Acme &amp; Co</);
+    expect(html).toContain('bgcolor="#0F766E"');
+    expect(html).toContain("color:#0F766E;word-break:break-all");
+    expect(html).toContain('bgcolor="#D4A017"');
+    expect(html).not.toContain("#2E4CF6"); // not Clinton blue
+    expect(html).not.toMatch(/<img/i); // never the logo: images hurt deliverability
+  });
+
+  it("keeps Clinton blue without a brand, and never lets an unchecked colour into the styles", () => {
+    expect(buildCard(input).html).toContain('bgcolor="#2E4CF6"');
+    const bad = buildCard({
+      ...input,
+      brand: { name: null, primaryColor: '#000000" onmouseover="x', secondaryColor: "red;background:url(x)" },
+    }).html;
+    expect(bad).not.toContain("onmouseover");
+    expect(bad).not.toContain("url(x)");
+    expect(bad).toContain('bgcolor="#2E4CF6"');
   });
 
   it("still makes sense without a subject", () => {
     const card = buildCard({ ...input, subject: "" });
-    expect(card.text).toContain("I've sent you a message privately with Safe Send.");
-    expect(card.html).toContain("A private message");
+    expect(card.text).toContain("I've sent you a message. Read it here:");
+    expect(card.html).toContain("Ada Obi sent you a message.");
   });
 
   it("escapes anything hostile in the subject or name (no HTML injection)", () => {

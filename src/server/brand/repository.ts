@@ -21,6 +21,17 @@ export async function getBrand(userId: string): Promise<PageBrand | null> {
   return toPageBrand(data);
 }
 
+/** For the dispatcher (no user session): the sender's brand for the Safe Send email. Service role. */
+export async function getBrandForSender(userId: string): Promise<PageBrand | null> {
+  const { data, error } = await getSupabaseAdmin()
+    .from("page_brands")
+    .select("name, tagline, website, color, secondary_color, logo_path")
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (error) throw fail("load the sender's brand", error.message);
+  return toPageBrand(data);
+}
+
 export async function saveBrandFields(userId: string, fields: BrandFields): Promise<void> {
   const { primaryColor, secondaryColor, ...text } = fields;
   const { error } = await getSupabaseAdmin()

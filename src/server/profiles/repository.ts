@@ -37,6 +37,17 @@ export async function updateSettings(
   if (error) throw new Error(`Could not save settings: ${error.message}`);
 }
 
+/** For the dispatcher (no user session): the signature, for the Safe Send card's headline. */
+export async function getSenderSignature(userId: string): Promise<string | null> {
+  const { data, error } = await getSupabaseAdmin()
+    .from("profiles")
+    .select("signature")
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (error) throw new Error(`Could not load profile: ${error.message}`);
+  return data?.signature ?? null;
+}
+
 /** For the dispatcher (no user session): the name shown in the From line. Service role. */
 export async function getSenderName(userId: string): Promise<string | null> {
   const { data, error } = await getSupabaseAdmin()

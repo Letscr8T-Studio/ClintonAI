@@ -6,30 +6,28 @@ import { SAFE_SEND_MAX_RECIPIENTS } from "@/lib/validation/compose";
 export { SAFE_SEND_MAX_RECIPIENTS };
 
 /**
- * The email each recipient receives. Card only: nothing readable stays in their inbox. It opens
- * with a line in the sender's voice, then one quiet card with a single button, and the full link
- * written out under it: a button that hides where it goes is what phishing filters punish.
+ * The email each recipient receives: a notification, centred on the person. Their business name
+ * on top, "Ada sent you a message", a large avatar with their name and headline, the subject, one
+ * button, and the full link written out small under it (a button that hides where it goes is
+ * what phishing filters punish). Card only: the message itself never sits in their inbox.
  */
 export const cardCopy = {
   /** The inbox preview line, before anything else in the email. */
-  preheader: (sender: string) => `${sender} sent you a private message.`,
-  greeting: "Hi,",
-  intro: "I've sent you this privately with Safe Send.",
-  sentYou: "sent you a private message",
-  noSubject: "A private message",
-  privateTo: "Private to you",
-  button: "Read the message",
-  orPaste: "Or paste this link into your browser:",
+  preheader: (sender: string, subject: string) =>
+    subject ? `${sender} sent you a message: ${subject}` : `${sender} sent you a message.`,
+  /** The headline: their first name. */
+  headline: (first: string) => `${first} sent you a message`,
+  button: "View message",
+  orOpen: "Or open",
   alsoTo: (list: string) => `Also sent to ${list}.`,
-  footer:
-    "Sent with Safe Send by Clinton AI. The message isn't in this email: it opens privately in your browser.",
+  footer: "The message opens in your browser, not in this email.",
+  sentWith: "Sent with Clinton AI",
   /** Plain-text version, for email apps that don't show HTML. */
   textIntro: (subject: string) =>
     subject
-      ? `I've sent you "${subject}" privately with Safe Send. Read it here:`
-      : "I've sent you a message privately with Safe Send. Read it here:",
-  textPrivate: "It's private to you.",
-  textFooter: "Sent with Safe Send by Clinton AI · tryclinton.com",
+      ? `I've sent you a message: "${subject}". Read it here:`
+      : "I've sent you a message. Read it here:",
+  textFooter: "Sent with Clinton AI · tryclinton.com",
 };
 
 /** The page a link opens: /m/<token>. */

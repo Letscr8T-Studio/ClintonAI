@@ -3,6 +3,31 @@
 Short records of decisions that shape the codebase. Newest first. Add an entry whenever you make a
 choice a future engineer might question. Format: date, decision, why, consequences.
 
+## 2026-12-01: The Safe Send email becomes a notification about the person, with no "private" wording
+
+- **Decision:** Founder decision (the old card read like a security notice). The email is laid out like a social-network message notification, in our own style:
+  - the business name as a wordmark in the primary colour (text, never an image);
+  - "Ada sent you a message";
+  - a large initials avatar with a secondary-colour ring, then the name and a headline line (the first signature line after the name, else the business name);
+  - the subject in a soft box, one "View message" button, and the full link written out small under it.
+  - The words "private", "privately" and "Safe Send" are gone from the email; the footer says only that the message opens in the browser, not in the email. The preheader is "Ada Obi sent you a message: <subject>".
+- **Consequences:**
+  - **This drops the personal opening line** ("Hi, I've sent you this privately…"), one of the deliverability safeguards kept on 2026-11-13. The others stay: the written-out link, no images, and the plain-text part. The pre-beta inbox test (Gmail, Outlook, Yahoo; branded and unbranded) now matters more. If these land in spam, bring back a short line in the sender's voice first.
+  - The reading page still shows its "Private message" badge (unchanged here).
+
+## 2026-12-01: The Safe Send email wears the sender's brand colours, never their logo
+
+- **Decision:** Founder decision. The card in the recipient's inbox uses the sender's page brand:
+  - primary colour on the avatar, the "Read the message" button and the written-out link;
+  - the secondary colour as a thin strip along the top of the card;
+  - the business name under the sender's name, in the plain-text version too.
+  - Without a brand it stays Clinton blue. Colours are re-checked (exact `#RRGGBB`, and the primary's contrast with white) before they go into style attributes; the name is escaped.
+- **Why no logo:** images in a "you have a private message, click here" email are a spam and phishing signal, many apps block them by default, and the 2026-10-31 branded card already landed in Gmail spam. The logo stays on the private page.
+- **Consequences:**
+  - The brand is read at send time by the dispatcher (`getBrandForSender`, service role). If it can't be loaded, the card goes out in Clinton blue rather than failing the send.
+  - Gmail's dark mode may adjust colours on some phones; we can't control that.
+  - Part of the pre-beta deliverability test: send a branded and an unbranded Safe Send to Gmail, Outlook and Yahoo.
+
 ## 2026-12-01: One email signature, set in Settings
 
 - **Decision:** a plain-text signature (up to 12 lines and 1,000 characters) in Settings → Signature, stored as `profiles.signature`.

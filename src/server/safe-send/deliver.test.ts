@@ -5,9 +5,18 @@ import type * as Gmail from "@/server/google/gmail";
 import { GmailSendError } from "@/server/google/gmail";
 import { sendSafeSendCopies } from "./deliver";
 
-const m = vi.hoisted(() => ({ prepare: vi.fn(), send: vi.fn(), deleteUnsent: vi.fn(), withdraw: vi.fn() }));
+const m = vi.hoisted(() => ({
+  prepare: vi.fn(),
+  send: vi.fn(),
+  deleteUnsent: vi.fn(),
+  withdraw: vi.fn(),
+  brand: vi.fn(),
+  signature: vi.fn(),
+}));
 vi.mock("./service", () => ({ prepareSafeSend: m.prepare }));
 vi.mock("./repository", () => ({ deleteUnsent: m.deleteUnsent, withdrawRecipients: m.withdraw }));
+vi.mock("@/server/brand/repository", () => ({ getBrandForSender: m.brand }));
+vi.mock("@/server/profiles/repository", () => ({ getSenderSignature: m.signature }));
 vi.mock("@/server/google/gmail", async (orig) => ({
   ...(await orig<typeof Gmail>()),
   sendRawMessage: m.send,
@@ -32,6 +41,8 @@ beforeEach(() => {
   Object.values(m).forEach((fn) => fn.mockReset());
   m.prepare.mockResolvedValue({ messageId: "m1", links });
   m.send.mockResolvedValue("gmail-id");
+  m.brand.mockResolvedValue(null);
+  m.signature.mockResolvedValue(null);
 });
 
 describe("sendSafeSendCopies", () => {
@@ -74,5 +85,27 @@ describe("sendSafeSendCopies", () => {
     expect(result.notDelivered).toEqual(["tunde@client.co"]);
     expect(m.withdraw).toHaveBeenCalledWith("u1", "m1", { emails: ["tunde@client.co"] });
     expect(m.deleteUnsent).not.toHaveBeenCalled();
+  });
+
+  it("puts the sender's brand colours on every card, and still sends if the brand can't be loaded", async () => {
+    m.brand.mockResolvedValue({ name: "Acme", primaryColor: "#0F766E", secondaryColor: null });
+    await sendSafeSendCopies(email, "x", from, "token");
+    expect(m.brand).toHaveBeenCalledWith("u1");
+    const raw = decode(m.send.mock.calls[0]![1] as string);
+    const html = Buffer.from(
+      raw
+        .split("text/html")[1]!
+        .split("\r\n\r\n")[1]!
+        .replace(/\r\n|--.*$/gs, ""),
+      "base64",
+    ).toString();
+    expect(html).toContain(">Acme</span>");
+    expect(html).toContain('bgcolor="#0F766E"');
+
+    m.send.mockClear();
+    m.brand.mockRejectedValue(new Error("db down"));
+    vi.spyOn(console, "error").mockImplementation(() => undefined);
+    await sendSafeSendCopies(email, "x", from, "token");
+    expect(m.send).toHaveBeenCalledTimes(3);
   });
 });

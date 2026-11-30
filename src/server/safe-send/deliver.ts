@@ -1,5 +1,7 @@
 import "server-only";
 import type { EmailRow } from "@/types/database";
+import { getBrandForSender } from "@/server/brand/repository";
+import { getSenderSignature } from "@/server/profiles/repository";
 import { sendRawMessage } from "@/server/google/gmail";
 import { buildPlainEmail } from "@/server/google/mime";
 import { buildCard } from "./card";
@@ -25,6 +27,15 @@ export async function sendSafeSendCopies(
   accessToken: string,
 ): Promise<SafeSendDelivery> {
   const prepared = await prepareSafeSend(email, body);
+  // The card wears the sender's colours, business name and headline. Never worth failing a send over.
+  const orNull = (what: string) => (error: unknown) => {
+    console.error(`${what} not loaded`, error instanceof Error ? error.message : error);
+    return null;
+  };
+  const [brand, signature] = await Promise.all([
+    getBrandForSender(email.user_id).catch(orNull("Brand")),
+    getSenderSignature(email.user_id).catch(orNull("Signature")),
+  ]);
   // Everyone may see who else it went to (To and Cc), as with a normal email. Never Bcc.
   const visible = [...strings(email.to_recipients), ...strings(email.cc_recipients)].map((a) =>
     a.toLowerCase(),
@@ -38,6 +49,8 @@ export async function sendSafeSendCopies(
       subject: email.subject,
       link: link.url,
       others: visible.filter((a) => a !== link.email),
+      brand,
+      signature,
     });
     try {
       const raw = buildPlainEmail({
