@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { isReadableAccent } from "@/lib/brand";
+import { HEX_COLOR, isReadableAccent } from "@/lib/brand";
 
 // What a user can set for their Safe Send page. Empty fields mean "use the default" (null).
 // Mirrors the checks in the page_brands migration.
@@ -31,18 +31,20 @@ const website = z
     }
   });
 
-const color = z
-  .string()
-  .trim()
-  .transform((v) => v.toUpperCase())
-  .refine((v) => v === "" || isReadableAccent(v), "Pick a darker colour so text stays easy to read.")
-  .transform((v) => (v === "" ? null : v));
+const hex = (rule: (v: string) => boolean, message: string) =>
+  z
+    .string()
+    .trim()
+    .transform((v) => v.toUpperCase())
+    .refine((v) => v === "" || rule(v), message)
+    .transform((v) => (v === "" ? null : v));
 
 export const brandFieldsSchema = z.object({
   name: plainLine(60, "Keep the name under 60 characters."),
   tagline: plainLine(120, "Keep the tagline under 120 characters."),
   website,
-  color,
+  primaryColor: hex(isReadableAccent, "Pick a darker primary colour so white text stays easy to read."),
+  secondaryColor: hex((v) => HEX_COLOR.test(v), "Enter a colour like #D4A017."),
 });
 
 export type BrandFieldsInput = z.input<typeof brandFieldsSchema>;

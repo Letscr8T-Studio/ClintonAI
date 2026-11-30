@@ -37,11 +37,12 @@ export const cardCopy = {
 export const viewCopy = {
   title: "Private message",
   privateBadge: "Private message",
+  /** The letterhead title when we don't know the sender (a link that isn't valid). */
+  fallbackTitle: "Clinton AI",
   to: "To",
-  /** "Private to you · Ada can withdraw this until 18:05" (the time follows). */
-  window: (sender: string) => `Private to you · ${sender} can withdraw this until`,
-  timeLeft: "Time left to read",
   from: "From",
+  /** Above the subject, before the send time. */
+  sent: "Sent",
   withdrawnTitle: "This message was withdrawn",
   /** Followed by the time, in the reader's own time zone. */
   withdrawnBy: (sender: string) => `${sender} withdrew it on`,

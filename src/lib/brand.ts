@@ -26,7 +26,7 @@ export function contrastRatio(a: string, b: string): number {
   return (hi + 0.05) / (lo + 0.05);
 }
 
-/** The accent shows as links on white and behind white text, so it must contrast with white. */
+/** The primary colour sits behind white text and tints links, so it must contrast with white. */
 export function isReadableAccent(hex: string): boolean {
   return HEX_COLOR.test(hex) && contrastRatio(hex, "#FFFFFF") >= MIN_CONTRAST;
 }
@@ -62,20 +62,22 @@ const text = (v: unknown, max: number) =>
   typeof v === "string" && v.trim() !== "" && v.length <= max ? v : null;
 
 /**
- * The stored brand (a JSON object from the database) as the page shows it. Anything malformed is
+ * The stored brand (the page_brands row as JSON) as the page shows it. Anything malformed is
  * dropped rather than trusted; a brand with nothing set is null.
  */
 export function toPageBrand(raw: unknown): PageBrand | null {
   if (!raw || typeof raw !== "object") return null;
   const r = raw as Record<string, unknown>;
   const website = text(r.website, 200);
-  const color = text(r.color, 7);
-  const logo = text(r.logoPath, 60);
+  const primary = text(r.color, 7);
+  const secondary = text(r.secondary_color, 7);
+  const logo = text(r.logo_path, 60);
   const brand: PageBrand = {
     name: text(r.name, 60),
     tagline: text(r.tagline, 120),
     website: website?.startsWith("https://") ? website : null,
-    color: color && isReadableAccent(color) ? color : null,
+    primaryColor: primary && isReadableAccent(primary) ? primary : null,
+    secondaryColor: secondary && HEX_COLOR.test(secondary) ? secondary : null,
     logoUrl: logo && isLogoFile(logo) ? logoUrl(logo) : null,
   };
   return Object.values(brand).some((v) => v !== null) ? brand : null;

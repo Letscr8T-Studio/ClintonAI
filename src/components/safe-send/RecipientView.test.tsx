@@ -22,18 +22,20 @@ const brand: PageBrand = {
   name: "Acme Studio",
   tagline: "Brand design for growing teams",
   website: "https://www.acme.com",
-  color: "#0F766E",
+  primaryColor: "#0F766E",
+  secondaryColor: "#D4A017",
   logoUrl: "/api/brand/logo/0b1e1c1e-1111-4111-8111-111111111111.png",
 };
 
 describe("RecipientView", () => {
-  it("shows the message as a letter: sender, subject, text, and until when it can be withdrawn", async () => {
+  it("shows the message as a letter: subject, from (real address), to, text and sign-off", async () => {
     const { container } = render(<RecipientView view={readable} />);
     expect(screen.getByRole("heading", { level: 1, name: "Pricing deck v2" })).toBeInTheDocument();
-    expect(screen.getByText("Ada Obi")).toBeInTheDocument();
-    expect(screen.getByText("ada@gmail.com")).toBeInTheDocument();
+    expect(screen.getAllByText("Ada Obi").length).toBeGreaterThan(0);
+    expect(screen.getByText("<ada@gmail.com>")).toBeInTheDocument();
+    expect(screen.getByText("kemi@client.co")).toBeInTheDocument();
     expect(screen.getByText(/Here are the numbers/)).toBeInTheDocument();
-    expect(screen.getByText(viewCopy.window("Ada"), { exact: false })).toBeInTheDocument();
+    expect(container.textContent).not.toMatch(/can withdraw this until/);
     expect(await a11yViolations(container)).toEqual([]);
   });
 
@@ -59,21 +61,23 @@ describe("RecipientView", () => {
     expect(screen.getByText(/<script>x\(\)<\/script>/)).toBeInTheDocument();
   });
 
-  it("wears the sender's brand: logo, name, tagline, website and colour", async () => {
+  it("puts the letter on the sender's letterhead: logo, name, tagline, website, both colours", async () => {
     const { container } = render(<RecipientView view={{ ...readable, brand }} />);
-    expect(screen.getByText("Acme Studio")).toBeInTheDocument();
+    expect(screen.getAllByText(/Acme Studio/).length).toBe(2); // letterhead and sign-off
     expect(screen.getByText(brand.tagline!)).toBeInTheDocument();
     expect(container.querySelector(`img[src='${brand.logoUrl}']`)).not.toBeNull();
-    const site = screen.getByRole("link", { name: "acme.com" });
+    const site = screen.getAllByRole("link", { name: /acme\.com/ })[0]!;
     expect(site).toHaveAttribute("href", "https://www.acme.com");
     expect(site).toHaveAttribute("rel", "noopener noreferrer nofollow");
-    expect((container.firstChild as HTMLElement).style.getPropertyValue("--accent")).toBe("#0F766E");
+    const scope = container.firstChild as HTMLElement;
+    expect(scope.style.getPropertyValue("--accent")).toBe("#0F766E");
+    expect(scope.style.getPropertyValue("--accent-2")).toBe("#D4A017");
     expect(await a11yViolations(container)).toEqual([]);
   });
 
   it("keeps the real sender address, the private badge and the Clinton AI footer under any brand", () => {
     render(<RecipientView view={{ ...readable, brand: { ...brand, name: "PayPal" } }} />);
-    expect(screen.getByText("ada@gmail.com")).toBeInTheDocument();
+    expect(screen.getByText("<ada@gmail.com>")).toBeInTheDocument();
     expect(screen.getAllByText(viewCopy.privateBadge).length).toBeGreaterThan(0);
     expect(screen.getByText(viewCopy.deliveredBy)).toBeInTheDocument();
   });
@@ -98,7 +102,7 @@ describe("RecipientView", () => {
     expect(screen.getByRole("heading", { name: viewCopy.withdrawnTitle })).toBeInTheDocument();
     expect(screen.getByText(viewCopy.withdrawnBy("Ada Obi"), { exact: false })).toBeInTheDocument();
     expect(screen.getByText(/ada@gmail\.com/)).toBeInTheDocument();
-    expect(screen.getByText("Acme Studio")).toBeInTheDocument();
+    expect(screen.getAllByText("Acme Studio").length).toBeGreaterThan(0);
     expect(container.textContent).not.toMatch(/deleted from your inbox/i); // trust rule 7
     expect(await a11yViolations(container)).toEqual([]);
   });

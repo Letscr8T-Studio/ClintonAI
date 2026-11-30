@@ -1,7 +1,7 @@
 -- Safe Send page brands: the reading page gets the sender's brand; users read only their own;
 -- only the server writes; bad values are refused by the database too.
 begin;
-select plan(9);
+select plan(10);
 
 insert into auth.users (id, email) values
   ('11111111-1111-1111-1111-111111111111', 'ada@example.com'),
@@ -20,14 +20,17 @@ insert into public.page_brands (user_id, name, tagline, website, color, logo_pat
    '0b1e1c1e-1111-4111-8111-111111111111.png');
 select is(
   (select brand from public.open_safe_send(repeat('a', 64))),
-  '{"name":"Acme Studio","tagline":"Design","website":"https://acme.com","color":"#0F766E","logoPath":"0b1e1c1e-1111-4111-8111-111111111111.png"}'::jsonb,
-  'the page gets the sender''s brand'
+  '{"name":"Acme Studio","tagline":"Design","website":"https://acme.com","color":"#0F766E","secondary_color":null,"logo_path":"0b1e1c1e-1111-4111-8111-111111111111.png"}'::jsonb,
+  'the page gets the sender''s whole brand, without ids or timestamps'
 );
 
 select throws_ok(
   $$ update public.page_brands set website = 'javascript:alert(1)' $$, '23514', null, 'only https websites'
 );
 select throws_ok($$ update public.page_brands set color = 'red' $$, '23514', null, 'only #RRGGBB colours');
+select throws_ok(
+  $$ update public.page_brands set secondary_color = '#d4a017' $$, '23514', null, 'secondary colours are #RRGGBB too'
+);
 select throws_ok(
   $$ update public.page_brands set logo_path = '../other/x.svg' $$, '23514', null, 'only our own logo file names'
 );

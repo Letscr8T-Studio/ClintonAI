@@ -6,77 +6,80 @@ import { viewCopy as copy } from "@/content/app/safe-send";
 import { cn } from "@/lib/cn";
 import type { SafeSendViewModel } from "@/types/safe-send";
 import { accentScope } from "./accent";
-import { BrandHeader } from "./BrandHeader";
-import { SafeSendLetter, SenderAvatar } from "./SafeSendLetter";
+import { Masthead } from "./Masthead";
+import { Notice } from "./Notice";
+import { SafeSendLetter } from "./SafeSendLetter";
 
-type NoticeProps = { title: string; sender?: { name: string; email: string }; children: ReactNode };
+type Props = {
+  view: SafeSendViewModel;
+  /** Shown above the page (the full preview's "this is a preview" bar). */
+  banner?: ReactNode;
+  /** Inside Settings: no landmarks or h1 of its own, and no full-screen height. */
+  embedded?: boolean;
+};
 
-/** Why the message can't be read. Says who and when where we know (trust rule 2). */
-function Notice({ title, sender, children }: NoticeProps) {
-  return (
-    <section className="cl-rise rounded-[28px] border border-line bg-white px-6 py-12 text-center shadow-mock sm:px-14 sm:py-14">
-      {sender ? (
-        <SenderAvatar name={sender.name} size="size-14" />
-      ) : (
-        <span
-          aria-hidden="true"
-          className="mx-auto inline-flex size-14 items-center justify-center rounded-full bg-line-soft"
-        >
-          <ClintonMark size={26} color={palette.muted} />
-        </span>
-      )}
-      <h1 className="mt-6 mb-0 font-display text-[clamp(24px,3vw,30px)] font-bold tracking-tight text-ink">
-        {title}
-      </h1>
-      <p className="mx-auto mt-3 mb-0 max-w-[420px] leading-relaxed text-muted">{children}</p>
-      {sender ? (
-        <p className="mt-6 mb-0 text-[14px] text-muted">
-          {copy.from} <span className="font-semibold text-ink">{sender.name}</span> · {sender.email}
-        </p>
-      ) : null}
-    </section>
-  );
-}
-
-function Message({ view }: { view: SafeSendViewModel }) {
+function Message({ view, embedded }: { view: SafeSendViewModel; embedded: boolean }) {
   switch (view.kind) {
     case "readable":
-      return <SafeSendLetter view={view} />;
+      return <SafeSendLetter view={view} embedded={embedded} />;
     case "withdrawn":
       return (
-        <Notice title={copy.withdrawnTitle} sender={{ name: view.senderName, email: view.senderEmail }}>
+        <Notice
+          title={copy.withdrawnTitle}
+          sender={{ name: view.senderName, email: view.senderEmail }}
+          embedded={embedded}
+        >
           {copy.withdrawnBy(view.senderName)} <LocalTime iso={view.withdrawnAt} />. {copy.withdrawnHelp}
         </Notice>
       );
     case "expired":
       return (
-        <Notice title={copy.expiredTitle} sender={{ name: view.senderName, email: view.senderEmail }}>
+        <Notice
+          title={copy.expiredTitle}
+          sender={{ name: view.senderName, email: view.senderEmail }}
+          embedded={embedded}
+        >
           {copy.expiredBody}
         </Notice>
       );
     case "unreadable":
-      return <Notice title={copy.expiredTitle}>{copy.unreadable}</Notice>;
+      return (
+        <Notice title={copy.expiredTitle} embedded={embedded}>
+          {copy.unreadable}
+        </Notice>
+      );
     default:
-      return <Notice title={copy.notFoundTitle}>{copy.notFoundBody}</Notice>;
+      return (
+        <Notice title={copy.notFoundTitle} embedded={embedded}>
+          {copy.notFoundBody}
+        </Notice>
+      );
   }
 }
 
 /**
- * What a Safe Send link shows: the message as a private letter, or why it can no longer be read,
- * in the sender's brand when they've set one. The badge and footer stay whatever the brand.
+ * What a Safe Send link shows: the sender's letterhead, then the message as a letter on a sheet
+ * that overlaps it, or why it can no longer be read. The badge, the real sender address and the
+ * Clinton AI footer stay whatever the brand.
  */
-export function RecipientView({ view, banner }: { view: SafeSendViewModel; banner?: ReactNode }) {
+export function RecipientView({ view, banner, embedded = false }: Props) {
   const brand = "brand" in view ? view.brand : null;
-  const scope = accentScope(brand?.color);
+  const scope = accentScope(brand);
+  const Main = embedded ? "div" : "main";
+  const Footer = embedded ? "div" : "footer";
   return (
-    <div className={cn(scope.className, "stage-paper min-h-dvh px-4 py-8 sm:py-14")} style={scope.style}>
-      <div className="mx-auto flex max-w-[760px] flex-col gap-7">
-        {banner}
-        <BrandHeader brand={brand} senderName={"senderName" in view ? view.senderName : undefined} />
-        <main id="main">
-          <Message view={view} />
-        </main>
-        <footer className="flex flex-col items-center gap-2 pt-2 text-center text-[13px] text-muted">
+    <div className={cn(scope.className, "bg-paper", !embedded && "min-h-dvh")} style={scope.style}>
+      {banner}
+      <Masthead
+        brand={brand}
+        senderName={"senderName" in view ? view.senderName : undefined}
+        embedded={embedded}
+      />
+      <div className="relative mx-auto -mt-20 max-w-[780px] px-4 pb-10 sm:-mt-24">
+        <Main id={embedded ? undefined : "main"}>
+          <Message view={view} embedded={embedded} />
+        </Main>
+        <Footer className="flex flex-col items-center gap-2 pt-10 text-center text-[13px] text-muted">
           <a
             href="https://tryclinton.com"
             className="inline-flex items-center gap-2 text-muted no-underline hover:text-ink"
@@ -92,11 +95,11 @@ export function RecipientView({ view, banner }: { view: SafeSendViewModel; banne
           </a>
           <p className="m-0 max-w-[380px]">
             {copy.pitch}{" "}
-            <a href="https://tryclinton.com/?ref=safe-send" className="font-semibold text-brand">
+            <a href="https://tryclinton.com/?ref=safe-send" className="font-semibold text-brand-ink">
               {copy.pitchLink} &rarr;
             </a>
           </p>
-        </footer>
+        </Footer>
       </div>
     </div>
   );

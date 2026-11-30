@@ -1,7 +1,9 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import { useId, useState, useTransition, type FormEvent } from "react";
 import { saveBrand } from "@/app/(app)/settings/actions";
+import { appRoutes } from "@/config/routes";
 import { brandCopy as copy } from "@/content/app/brand";
 import { HEX_COLOR, isReadableAccent } from "@/lib/brand";
 import type { PageBrand } from "@/types/brand";
@@ -10,7 +12,13 @@ import { BrandLogoField } from "./BrandLogoField";
 import { BrandPreview } from "./BrandPreview";
 import { SaveStatus, type SaveState } from "./SaveStatus";
 
-type Fields = { name: string; tagline: string; website: string; color: string };
+type Fields = {
+  name: string;
+  tagline: string;
+  website: string;
+  primaryColor: string;
+  secondaryColor: string;
+};
 type Props = { initial: PageBrand | null; senderName: string; senderEmail: string };
 
 const input =
@@ -50,41 +58,60 @@ function TextField({
   );
 }
 
-/** How the Safe Send page looks: logo, name, tagline, website, colour, with a live preview. */
+/** How the Safe Send page looks: logo, name, tagline, website, two colours, with a live preview. */
 export function BrandSetting({ initial, senderName, senderEmail }: Props) {
   const start: Fields = {
     name: initial?.name ?? "",
     tagline: initial?.tagline ?? "",
     website: initial?.website ?? "",
-    color: initial?.color ?? "",
+    primaryColor: initial?.primaryColor ?? "",
+    secondaryColor: initial?.secondaryColor ?? "",
   };
   const [saved, setSaved] = useState(start);
   const [fields, setFields] = useState(start);
   const [logoUrl, setLogoUrl] = useState(initial?.logoUrl ?? null);
   const [status, setStatus] = useState<SaveState>({ kind: "idle" });
   const [pending, startTransition] = useTransition();
+  const [opening, setOpening] = useState(false);
+  const router = useRouter();
   const set = (key: keyof Fields) => (value: string) => setFields((f) => ({ ...f, [key]: value }));
 
-  const color = fields.color.toUpperCase();
-  const previewColor = HEX_COLOR.test(color) && isReadableAccent(color) ? color : null;
+  const primary = fields.primaryColor.toUpperCase();
+  const secondary = fields.secondaryColor.toUpperCase();
   const preview: PageBrand = {
     name: fields.name.trim() || null,
     tagline: fields.tagline.trim() || null,
     website: fields.website.trim() ? `https://${fields.website.trim().replace(/^https?:\/\//i, "")}` : null,
-    color: previewColor,
+    primaryColor: isReadableAccent(primary) ? primary : null,
+    secondaryColor: HEX_COLOR.test(secondary) ? secondary : null,
     logoUrl,
   };
   const unchanged = JSON.stringify(fields) === JSON.stringify(saved);
 
+  /** Saves the form; true when it's saved (or nothing changed). */
+  const save = async (): Promise<boolean> => {
+    if (unchanged) return true;
+    setStatus({ kind: "saving" });
+    const result = await saveBrand(fields);
+    if (!result.ok) {
+      setStatus({ kind: "error", text: result.error });
+      return false;
+    }
+    setSaved(fields);
+    setStatus({ kind: "saved", text: copy.saved });
+    return true;
+  };
+
   const submit = (event: FormEvent) => {
     event.preventDefault();
-    setStatus({ kind: "saving" });
-    startTransition(async () => {
-      const result = await saveBrand(fields);
-      if (!result.ok) return setStatus({ kind: "error", text: result.error });
-      setSaved(fields);
-      setStatus({ kind: "saved", text: copy.saved });
-    });
+    startTransition(async () => void (await save()));
+  };
+
+  // The full preview shows the saved brand, so save what's on screen first.
+  const openFull = async () => {
+    setOpening(true);
+    if (await save()) router.push(appRoutes.settingsPreview);
+    else setOpening(false);
   };
 
   return (
@@ -94,7 +121,8 @@ export function BrandSetting({ initial, senderName, senderEmail }: Props) {
         <TextField field="name" value={fields.name} onChange={set("name")} max={60} />
         <TextField field="tagline" value={fields.tagline} onChange={set("tagline")} max={120} />
         <TextField field="website" value={fields.website} onChange={set("website")} max={200} />
-        <BrandColorField value={fields.color} onChange={set("color")} />
+        <BrandColorField kind="primary" value={fields.primaryColor} onChange={set("primaryColor")} />
+        <BrandColorField kind="secondary" value={fields.secondaryColor} onChange={set("secondaryColor")} />
         <div className="flex flex-col gap-2">
           <button
             type="submit"
@@ -106,7 +134,13 @@ export function BrandSetting({ initial, senderName, senderEmail }: Props) {
           <SaveStatus state={status} savingText={copy.saving} />
         </div>
       </form>
-      <BrandPreview brand={preview} senderName={senderName} senderEmail={senderEmail} />
+      <BrandPreview
+        brand={preview}
+        senderName={senderName}
+        senderEmail={senderEmail}
+        onOpenFull={() => void openFull()}
+        opening={opening}
+      />
     </div>
   );
 }

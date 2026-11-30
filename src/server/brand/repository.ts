@@ -14,17 +14,21 @@ export async function getBrand(userId: string): Promise<PageBrand | null> {
   const supabase = await getSupabaseForUser();
   const { data, error } = await supabase
     .from("page_brands")
-    .select("name, tagline, website, color, logo_path")
+    .select("name, tagline, website, color, secondary_color, logo_path")
     .eq("user_id", userId)
     .maybeSingle();
   if (error) throw fail("load your page brand", error.message);
-  return data ? toPageBrand({ ...data, logoPath: data.logo_path }) : null;
+  return toPageBrand(data);
 }
 
 export async function saveBrandFields(userId: string, fields: BrandFields): Promise<void> {
+  const { primaryColor, secondaryColor, ...text } = fields;
   const { error } = await getSupabaseAdmin()
     .from("page_brands")
-    .upsert({ user_id: userId, ...fields }, { onConflict: "user_id" });
+    .upsert(
+      { user_id: userId, ...text, color: primaryColor, secondary_color: secondaryColor },
+      { onConflict: "user_id" },
+    );
   if (error) throw fail("save your page brand", error.message);
 }
 

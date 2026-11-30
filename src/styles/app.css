@@ -29,26 +29,26 @@
     radial-gradient(40% 40% at 10% 90%, var(--color-amber-bg), transparent 70%), var(--color-paper);
 }
 
-/* The Safe Send page's accent: Clinton blue, or the sender's own colour (set inline as --accent,
-   already checked for contrast with white). The shades are mixed from it, light and dark. */
+/* The Safe Send page's colours: ours by default, or the sender's brand, set inline as --accent
+   (primary, already checked for contrast with white) and --accent-2 (secondary, decoration only).
+   --accent-ink is the primary deepened for links and small text on the sheet, light and dark. */
 .brand-scope {
-  --accent: var(--color-brand);
-  --accent-deep: var(--color-brand-deep);
-  --accent-wash: var(--color-brand-wash);
-  --accent-mist: var(--color-brand-mist);
+  --accent: var(--color-night);
+  --accent-2: var(--color-brand);
+  --accent-ink: var(--color-brand-ink);
 }
 .brand-scope.brand-custom {
-  --accent-deep: light-dark(
-    color-mix(in oklab, var(--accent) 82%, black),
-    color-mix(in oklab, var(--accent) 45%, white)
+  --accent-ink: light-dark(
+    color-mix(in oklab, var(--accent) 85%, black),
+    color-mix(in oklab, var(--accent) 40%, white)
   );
-  --accent-wash: color-mix(in oklab, var(--accent) 7%, var(--color-surface));
-  --accent-mist: color-mix(in oklab, var(--accent) 20%, var(--color-surface));
 }
-.brand-scope.stage-paper {
+/* The letterhead band: the primary colour only, lit softly from the top left and shaded to the
+   bottom right for depth. Mixing in the secondary muddies it; it gets its own rule below instead. */
+.letterhead {
   background:
-    radial-gradient(55% 45% at 85% 20%, var(--accent-mist), transparent 70%),
-    radial-gradient(40% 40% at 10% 90%, var(--color-amber-bg), transparent 70%), var(--color-paper);
+    radial-gradient(70% 160% at 0% 0%, rgb(255 255 255 / 0.1), transparent 60%),
+    radial-gradient(60% 140% at 100% 100%, rgb(0 0 0 / 0.22), transparent 65%), var(--accent);
 }
 
 @keyframes cl-rise {

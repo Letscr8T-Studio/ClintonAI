@@ -3,10 +3,20 @@
 Short records of decisions that shape the codebase. Newest first. Add an entry whenever you make a
 choice a future engineer might question. Format: date, decision, why, consequences.
 
+## 2026-12-01: Safe Send page redesigned as a letterhead, with primary and secondary brand colours
+
+- **Decision:** Founder decision.
+  - **The page:** a full-width letterhead band in the sender's primary colour. It holds the logo (on a white tile, so any logo reads), the business name, tagline, website and the "Private message" badge, with a thin secondary-colour rule underneath. The letter is a sheet overlapping the band: the send time, the subject as headline, a From (always the real address) / To block, the body, and a sign-off with the sender, business and website. Withdrawn and expired notices use the same sheet.
+  - **No time strip:** "Private to you · X can withdraw this until …" is gone. The email that carries the link already says it can be withdrawn for 24 hours.
+  - **Two colours:** the primary carries white text, so it must have 4.5:1 contrast with white. The secondary is decoration only (rules, rings, link underlines), so any colour is allowed.
+  - **The full preview saves first**, so it never shows an older brand.
+  - **No custom HTML or CSS:** on a tryclinton.com page it would allow fake login forms and scripts, and could get the domain flagged as phishing. Businesses brand the page through the fields above instead.
+- **Consequences:** `open_safe_send` now returns the whole `page_brands` row minus ids and timestamps, so new brand fields reach the page without another function change. The Settings preview is the real page rendered `embedded` (no landmarks or h1) at 55% zoom, so it can't drift from what recipients see.
+
 ## 2026-11-30: Businesses brand their Safe Send page; the reply menu goes
 
 - **Decision:** Founder decision.
-  - **Branding:** Settings → "Your private page" sets a logo (PNG, JPEG or WebP, up to 1 MB, type sniffed from the bytes; no SVG), a business name, a tagline, a website (https only) and an accent colour (presets or custom, refused unless it has 4.5:1 contrast with white). There's a live preview, plus a full one at `/settings/preview`. The page shows the brand on the letter, the withdrawn notice and the expired notice. Not on "link not valid": we don't know the sender there.
+  - **Branding:** Settings → "Your private page" sets a logo (PNG, JPEG or WebP, up to 1 MB, type sniffed from the bytes; no SVG), a business name, a tagline, a website (https only) and an accent colour (presets or custom, refused unless it has 4.5:1 contrast with white; split into primary and secondary on 2026-12-01). There's a live preview, plus a full one at `/settings/preview`. The page shows the brand on the letter, the withdrawn notice and the expired notice. Not on "link not valid": we don't know the sender there.
   - **Fixed under every brand:** the sender's real address, the "Private message" badge and the "Delivered privately by Clinton AI" footer with its invitation.
   - **No reply menu:** the reply, mailto and copy-address options are gone. The reader replies from the email that brought the link, which comes from the sender's own address. Withdrawn and expired notices still say who sent it and from which address (trust rule 2).
 - **Why:** Recipients trust a page that looks like the business that sent it. The reply menu repeated what every inbox already does.

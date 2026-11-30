@@ -19,7 +19,7 @@ describe("contrast", () => {
   });
 
   it("offers only readable presets", () => {
-    for (const preset of brandCopy.color.presets) expect(isReadableAccent(preset.value)).toBe(true);
+    for (const preset of brandCopy.primary.presets) expect(isReadableAccent(preset.value)).toBe(true);
   });
 });
 
@@ -44,22 +44,31 @@ describe("toPageBrand", () => {
         tagline: null,
         website: "https://acme.com",
         color: "#0F766E",
-        logoPath: LOGO,
+        secondary_color: "#D4A017",
+        logo_path: LOGO,
       }),
     ).toEqual({
       name: "Acme",
       tagline: null,
       website: "https://acme.com",
-      color: "#0F766E",
+      primaryColor: "#0F766E",
+      secondaryColor: "#D4A017",
       logoUrl: `/api/brand/logo/${LOGO}`,
     });
   });
   it("drops anything malformed, and is null when nothing is set", () => {
     expect(
-      toPageBrand({ website: "javascript:alert(1)", color: "#FFFFFF", logoPath: "../x.svg" }),
+      toPageBrand({
+        website: "javascript:alert(1)",
+        color: "#FFFFFF",
+        logo_path: "../x.svg",
+        secondary_color: "gold",
+      }),
     ).toBeNull();
     expect(toPageBrand(null)).toBeNull();
-    expect(toPageBrand({ name: null, tagline: null, website: null, color: null, logoPath: null })).toBeNull();
+    expect(
+      toPageBrand({ name: null, tagline: null, website: null, color: null, logo_path: null }),
+    ).toBeNull();
   });
 });
 
@@ -68,16 +77,33 @@ describe("websiteLabel", () => {
 });
 
 describe("brandFieldsSchema", () => {
-  const parse = (v: Partial<Record<"name" | "tagline" | "website" | "color", string>>) =>
-    brandFieldsSchema.safeParse({ name: "", tagline: "", website: "", color: "", ...v });
+  type Key = "name" | "tagline" | "website" | "primaryColor" | "secondaryColor";
+  const parse = (v: Partial<Record<Key, string>>) =>
+    brandFieldsSchema.safeParse({
+      name: "",
+      tagline: "",
+      website: "",
+      primaryColor: "",
+      secondaryColor: "",
+      ...v,
+    });
 
   it("treats empty fields as unset", () => {
-    expect(parse({}).data).toEqual({ name: null, tagline: null, website: null, color: null });
+    expect(parse({}).data).toEqual({
+      name: null,
+      tagline: null,
+      website: null,
+      primaryColor: null,
+      secondaryColor: null,
+    });
   });
   it("adds https to a bare domain and upper-cases the colour", () => {
-    expect(parse({ website: "acme.com/", color: "#0f766e" }).data).toMatchObject({
+    expect(
+      parse({ website: "acme.com/", primaryColor: "#0f766e", secondaryColor: "#fde68a" }).data,
+    ).toMatchObject({
       website: "https://acme.com",
-      color: "#0F766E",
+      primaryColor: "#0F766E",
+      secondaryColor: "#FDE68A", // light is fine: decoration only
     });
   });
   it.each([
@@ -85,8 +111,9 @@ describe("brandFieldsSchema", () => {
     [{ website: "javascript:alert(1)" }],
     [{ website: "https://user:pw@acme.com" }],
     [{ website: "localhost" }],
-    [{ color: "#FFFF00" }],
-    [{ color: "red" }],
+    [{ primaryColor: "#FFFF00" }],
+    [{ primaryColor: "red" }],
+    [{ secondaryColor: "gold" }],
     [{ name: "<b>Acme</b>" }],
     [{ tagline: "two\nlines" }],
     [{ name: "x".repeat(61) }],

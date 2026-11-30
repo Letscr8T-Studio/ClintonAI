@@ -264,6 +264,7 @@ export type Database = {
           created_at: string;
           logo_path: string | null;
           name: string | null;
+          secondary_color: string | null;
           tagline: string | null;
           updated_at: string;
           user_id: string;
@@ -275,6 +276,7 @@ export type Database = {
           created_at?: string;
           logo_path?: string | null;
           name?: string | null;
+          secondary_color?: string | null;
           tagline?: string | null;
           updated_at?: string;
           user_id: string;
@@ -285,6 +287,7 @@ export type Database = {
           created_at?: string;
           logo_path?: string | null;
           name?: string | null;
+          secondary_color?: string | null;
           tagline?: string | null;
           updated_at?: string;
           user_id?: string;
