@@ -45,7 +45,7 @@ ${preheader(sender)}
       <td style="padding-left:12px;${text(14, palette.muted, "line-height:1.35")}"><strong style="color:${palette.navy};font-size:15px">${sender}</strong><br>${copy.sentYou}</td>
     </tr></table>
     <p style="margin:22px 0 0;${text(20, palette.navy, "font-weight:700;line-height:1.3;letter-spacing:-0.2px")}">${subject}</p>
-    <p style="margin:8px 0 0;${text(13, palette.muted)}">${copy.privateTo} &middot; ${copy.window}</p>
+    <p style="margin:8px 0 0;${text(13, palette.muted)}">${copy.privateTo}</p>
     ${button(href)}
     <p style="margin:22px 0 0;padding-top:18px;border-top:1px solid ${palette.line};${text(12, palette.subtle)}">${copy.orPaste}<br><a href="${href}" style="color:${palette.brand};word-break:break-all">${href}</a></p>
   </td></tr>

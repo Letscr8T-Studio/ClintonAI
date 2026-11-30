@@ -18,18 +18,17 @@ export const cardCopy = {
   sentYou: "sent you a private message",
   noSubject: "A private message",
   privateTo: "Private to you",
-  window: "Can be withdrawn for 24 hours",
   button: "Read the message",
   orPaste: "Or paste this link into your browser:",
   alsoTo: (list: string) => `Also sent to ${list}.`,
   footer:
-    "Sent with Safe Send by Clinton AI. The message isn't in this email: it opens privately in your browser, and the sender can withdraw it for 24 hours.",
+    "Sent with Safe Send by Clinton AI. The message isn't in this email: it opens privately in your browser.",
   /** Plain-text version, for email apps that don't show HTML. */
   textIntro: (subject: string) =>
     subject
       ? `I've sent you "${subject}" privately with Safe Send. Read it here:`
       : "I've sent you a message privately with Safe Send. Read it here:",
-  textWindow: "It's private to you, and I can withdraw it for 24 hours.",
+  textPrivate: "It's private to you.",
   textFooter: "Sent with Safe Send by Clinton AI · tryclinton.com",
 };
 

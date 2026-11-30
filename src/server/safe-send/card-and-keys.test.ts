@@ -35,6 +35,12 @@ describe("buildCard", () => {
     expect(html).not.toMatch(/<img|background-image|<script/i);
   });
 
+  it("says it's private, but doesn't tell the reader it can be withdrawn", () => {
+    const { html, text } = buildCard(input);
+    expect(html).toContain("Private to you");
+    expect(`${html}\n${text}`).not.toMatch(/withdraw|24 hours/i);
+  });
+
   it("still makes sense without a subject", () => {
     const card = buildCard({ ...input, subject: "" });
     expect(card.text).toContain("I've sent you a message privately with Safe Send.");

@@ -17,7 +17,7 @@ choice a future engineer might question. Format: date, decision, why, consequenc
 
 - **Decision:** Founder decision.
   - **The page:** a full-width letterhead band in the sender's primary colour. It holds the logo (on a white tile, so any logo reads), the business name, tagline, website and the "Private message" badge, with a thin secondary-colour rule underneath. The letter is a sheet overlapping the band: the send time, the subject as headline, a From (always the real address) / To block, the body, and a sign-off with the sender, business and website. Withdrawn and expired notices use the same sheet.
-  - **No time strip:** "Private to you · X can withdraw this until …" is gone. The email that carries the link already says it can be withdrawn for 24 hours.
+  - **No time strip:** "Private to you · X can withdraw this until …" is gone. The inbox email doesn't mention withdrawing either (removed the same day, founder decision): its card says "Private to you", and its footer and plain-text version no longer mention the 24 hours. Recipients still find out if a message is withdrawn: the page says so, by whom and when (trust rule 2).
   - **Two colours:** the primary carries white text, so it must have 4.5:1 contrast with white. The secondary is decoration only (rules, rings, link underlines), so any colour is allowed.
   - **The full preview saves first**, so it never shows an older brand.
   - **No custom HTML or CSS:** on a tryclinton.com page it would allow fake login forms and scripts, and could get the domain flagged as phishing. Businesses brand the page through the fields above instead.

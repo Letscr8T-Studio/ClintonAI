@@ -42,7 +42,7 @@ export function buildCard({ senderName, subject, link, others }: CardInput): { h
   const text = [
     copy.greeting,
     `${copy.textIntro(subject)}\n${link}`,
-    copy.textWindow,
+    copy.textPrivate,
     ...(alsoTo ? [alsoTo] : []),
     senderName,
     copy.textFooter,
