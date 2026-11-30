@@ -1,11 +1,12 @@
 import type { ReactNode } from "react";
-import { LockIcon } from "@/components/ui/app-icons";
 import { ClintonMark } from "@/components/ui/icons";
 import { LocalTime } from "@/components/ui/LocalTime";
 import { palette } from "@/config/brand";
 import { viewCopy as copy } from "@/content/app/safe-send";
+import { cn } from "@/lib/cn";
 import type { SafeSendViewModel } from "@/types/safe-send";
-import { ReplyMenu } from "./ReplyMenu";
+import { accentScope } from "./accent";
+import { BrandHeader } from "./BrandHeader";
 import { SafeSendLetter, SenderAvatar } from "./SafeSendLetter";
 
 type NoticeProps = { title: string; sender?: { name: string; email: string }; children: ReactNode };
@@ -29,9 +30,9 @@ function Notice({ title, sender, children }: NoticeProps) {
       </h1>
       <p className="mx-auto mt-3 mb-0 max-w-[420px] leading-relaxed text-muted">{children}</p>
       {sender ? (
-        <div className="mt-8 flex justify-center">
-          <ReplyMenu to={sender.email} senderName={sender.name} />
-        </div>
+        <p className="mt-6 mb-0 text-[14px] text-muted">
+          {copy.from} <span className="font-semibold text-ink">{sender.name}</span> · {sender.email}
+        </p>
       ) : null}
     </section>
   );
@@ -60,17 +61,18 @@ function Message({ view }: { view: SafeSendViewModel }) {
   }
 }
 
-/** What a Safe Send link shows: the message as a private letter, or why it can no longer be read. */
-export function RecipientView({ view }: { view: SafeSendViewModel }) {
+/**
+ * What a Safe Send link shows: the message as a private letter, or why it can no longer be read,
+ * in the sender's brand when they've set one. The badge and footer stay whatever the brand.
+ */
+export function RecipientView({ view, banner }: { view: SafeSendViewModel; banner?: ReactNode }) {
+  const brand = "brand" in view ? view.brand : null;
+  const scope = accentScope(brand?.color);
   return (
-    <div className="stage-paper min-h-dvh px-4 py-8 sm:py-14">
+    <div className={cn(scope.className, "stage-paper min-h-dvh px-4 py-8 sm:py-14")} style={scope.style}>
       <div className="mx-auto flex max-w-[760px] flex-col gap-7">
-        <header className="self-center">
-          <p className="m-0 inline-flex items-center gap-2 rounded-full border border-line bg-white/70 px-3.5 py-1.5 text-[13px] font-medium text-body">
-            <LockIcon size={15} />
-            {copy.privateBadge}
-          </p>
-        </header>
+        {banner}
+        <BrandHeader brand={brand} senderName={"senderName" in view ? view.senderName : undefined} />
         <main id="main">
           <Message view={view} />
         </main>

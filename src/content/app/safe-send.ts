@@ -41,16 +41,11 @@ export const viewCopy = {
   /** "Private to you · Ada can withdraw this until 18:05" (the time follows). */
   window: (sender: string) => `Private to you · ${sender} can withdraw this until`,
   timeLeft: "Time left to read",
-  reply: (sender: string) => `Reply to ${sender}`,
-  replyIn: (app: string) => `Reply in ${app}`,
-  moreReply: "More ways to reply",
-  replyApps: { gmail: "Gmail", outlook: "Outlook", yahoo: "Yahoo Mail", mailto: "Your email app" },
-  copyAddress: (email: string) => `Copy ${email}`,
-  copied: "Copied",
+  from: "From",
   withdrawnTitle: "This message was withdrawn",
   /** Followed by the time, in the reader's own time zone. */
   withdrawnBy: (sender: string) => `${sender} withdrew it on`,
-  withdrawnHelp: "If you still need it, you can reply and ask.",
+  withdrawnHelp: "If you still need it, reply to their email and ask.",
   expiredTitle: "This message has expired",
   expiredBody: "Safe Send messages can be read for 24 hours. This one can no longer be opened.",
   notFoundTitle: "This link isn't valid",

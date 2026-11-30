@@ -3,17 +3,16 @@ import { viewCopy as copy } from "@/content/app/safe-send";
 import { initialsOf } from "@/lib/initials";
 import { linkify } from "@/lib/linkify";
 import type { SafeSendViewModel } from "@/types/safe-send";
-import { ReplyMenu } from "./ReplyMenu";
 import { WindowStrip } from "./WindowStrip";
 
 type Readable = Extract<SafeSendViewModel, { kind: "readable" }>;
 
-/** The sender's initials in a round brand tile: the face of the message. */
+/** The sender's initials in a round tile, in their brand colour: the face of the message. */
 export function SenderAvatar({ name, size = "size-12" }: { name: string; size?: string }) {
   return (
     <span
       aria-hidden="true"
-      className={`${size} inline-flex shrink-0 items-center justify-center rounded-full bg-brand font-display text-[15px] font-bold text-white`}
+      className={`${size} inline-flex shrink-0 items-center justify-center rounded-full bg-(--accent) font-display text-[15px] font-bold text-white`}
     >
       {initialsOf(name)}
     </span>
@@ -22,8 +21,8 @@ export function SenderAvatar({ name, size = "size-12" }: { name: string; size?: 
 
 /**
  * A Safe Send message as a letter: who it's from, the subject as its headline, the text in
- * comfortable reading type (links clickable, never HTML), ways to reply, and until when it can
- * be withdrawn.
+ * comfortable reading type (links clickable, never HTML), and until when it can be withdrawn.
+ * Replies happen in the reader's inbox, from the email that carried the link.
  */
 export function SafeSendLetter({ view }: { view: Readable }) {
   return (
@@ -63,7 +62,7 @@ export function SafeSendLetter({ view }: { view: Readable }) {
                 href={piece.href}
                 target="_blank"
                 rel="noopener noreferrer nofollow"
-                className="text-brand underline decoration-brand/30 underline-offset-2 hover:decoration-brand"
+                className="text-(--accent-deep) underline decoration-(--accent-mist) underline-offset-2 hover:decoration-(--accent)"
               >
                 {piece.text}
               </a>
@@ -71,14 +70,6 @@ export function SafeSendLetter({ view }: { view: Readable }) {
               piece.text
             ),
           )}
-        </div>
-        <div className="mt-10">
-          <ReplyMenu
-            to={view.senderEmail}
-            senderName={view.senderName}
-            subject={view.subject}
-            recipient={view.recipientEmail}
-          />
         </div>
       </div>
       <WindowStrip sender={view.senderName.split(" ")[0]} sentAt={view.sentAt} expiresAt={view.expiresAt} />

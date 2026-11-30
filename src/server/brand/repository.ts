@@ -1,0 +1,47 @@
+import "server-only";
+import { toPageBrand } from "@/lib/brand";
+import type { BrandFields, PageBrand } from "@/types/brand";
+import { getSupabaseForUser } from "@/server/auth/user-client";
+import { getSupabaseAdmin } from "@/server/supabase";
+
+// A user's Safe Send page brand. Reads run as the user (RLS: own row only); writes use the
+// service role after the caller has validated the input and checked who is signed in.
+
+const fail = (what: string, message: string) => new Error(`Could not ${what}: ${message}`);
+
+/** The user's own brand, as the page would show it. Null when nothing is set. */
+export async function getBrand(userId: string): Promise<PageBrand | null> {
+  const supabase = await getSupabaseForUser();
+  const { data, error } = await supabase
+    .from("page_brands")
+    .select("name, tagline, website, color, logo_path")
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (error) throw fail("load your page brand", error.message);
+  return data ? toPageBrand({ ...data, logoPath: data.logo_path }) : null;
+}
+
+export async function saveBrandFields(userId: string, fields: BrandFields): Promise<void> {
+  const { error } = await getSupabaseAdmin()
+    .from("page_brands")
+    .upsert({ user_id: userId, ...fields }, { onConflict: "user_id" });
+  if (error) throw fail("save your page brand", error.message);
+}
+
+/** The current logo file, so a replaced or removed one can be deleted. */
+export async function getLogoPath(userId: string): Promise<string | null> {
+  const { data, error } = await getSupabaseAdmin()
+    .from("page_brands")
+    .select("logo_path")
+    .eq("user_id", userId)
+    .maybeSingle();
+  if (error) throw fail("load your logo", error.message);
+  return data?.logo_path ?? null;
+}
+
+export async function setLogoPath(userId: string, logoPath: string | null): Promise<void> {
+  const { error } = await getSupabaseAdmin()
+    .from("page_brands")
+    .upsert({ user_id: userId, logo_path: logoPath }, { onConflict: "user_id" });
+  if (error) throw fail("save your logo", error.message);
+}

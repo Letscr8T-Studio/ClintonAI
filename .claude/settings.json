@@ -1,0 +1,34 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm -v)",
+      "Bash(node -e \"for \\(const p of ['next','react','@supabase/supabase-js','tailwindcss','typescript']\\) console.log\\(p, require\\('./node_modules/'+p+'/package.json'\\).version\\)\")",
+      "Bash(npm view *)",
+      "Bash(node -e \"const p=require\\('./package.json'\\);console.log\\(p.dependencies,p.devDependencies\\)\")",
+      "Bash(node -e ' *)",
+      "Bash(npx vitest *)",
+      "Bash(npx prettier *)",
+      "Bash(grep -vE \"^\\\\s*$|RUN|✓|Duration|Start at|Environment|create it once|learn more\")",
+      "Bash(xargs wc -l)",
+      "Bash(awk '$1>150 && $2!=\"total\"')",
+      "Bash(git remote *)",
+      "Bash(sed -i 's#^- \\\\[Decision log\\\\]\\(docs/decisions.md\\)#- [Launch checklist]\\(docs/launch-checklist.md\\) \\(hard gate before users\\) · [Decision log]\\(docs/decisions.md\\)#' CLAUDE.md)",
+      "Bash(sed -i 's#^| History | \\\\[Decision log\\\\]\\(docs/decisions.md\\) #| History | [Decision log]\\(docs/decisions.md\\) · [Launch checklist]\\(docs/launch-checklist.md\\) #' README.md)",
+      "Bash(git commit -q -m 'docs: add launch checklist as a hard gate before opening to users *)",
+      "Bash(npx playwright *)",
+      "Bash(echo \"E2E_EXIT=$?\")",
+      "Read(//tmp/**)",
+      "Bash(git commit -q -m 'docs: start Phase 1 now; record waived survey gate *)",
+      "Bash(npx supabase *)",
+      "Bash(grep -oE '^GOTRUE_EXTERNAL_GOOGLE_\\(ENABLED|CLIENT_ID\\)=.{0,14}')",
+      "Bash(grep -vE \"^\\\\s*$\")",
+      "Bash(grep -E '\\(^|/\\)\\\\.env\\($|\\\\.local\\)')",
+      "Bash(git commit *)",
+      "Bash(node __TRACKED_VAR__/login-shots.mjs __TRACKED_VAR__/shots)",
+      "Bash(node \"C:/Users/ayiba/AppData/Local/Temp/claude/c--Users-ayiba-OneDrive-Desktop-COMPANIES-clinton-ai/9469a75b-0797-4cc3-bf08-de91e5ea4aab/scratchpad/edit-home.cjs\")",
+      "Bash(grep -n \"gmail.send\\\\|Open decisions\\\\|^3\\\\. \\\\[\\\\|Flow: \\\\`/login\\\\`\\\\|ADMIN_SESSION_SECRET\\\\`\\\\|Hosted sign-in configured\" docs/phases/phase-1-safety-platform.md docs/engineering/environment.md docs/launch-checklist.md docs/engineering/architecture.md)",
+      "Bash(node \"C:/Users/ayiba/AppData/Local/Temp/claude/c--Users-ayiba-OneDrive-Desktop-COMPANIES-clinton-ai/9469a75b-0797-4cc3-bf08-de91e5ea4aab/scratchpad/edit-sparkle.cjs\")",
+      "Bash(node -p 'require\\(\"next/package.json\"\\).version')"
+    ]
+  }
+}

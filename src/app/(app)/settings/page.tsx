@@ -1,14 +1,17 @@
 import type { Metadata } from "next";
 import { GmailCard } from "@/components/app/gmail/GmailCard";
 import { AppearanceSetting } from "@/components/app/settings/AppearanceSetting";
+import { BrandSetting } from "@/components/app/settings/BrandSetting";
 import { DelaySetting } from "@/components/app/settings/DelaySetting";
 import { NameSetting } from "@/components/app/settings/NameSetting";
 import { OpenTrackingSetting } from "@/components/app/settings/OpenTrackingSetting";
 import { PrivacySummary } from "@/components/app/settings/PrivacySummary";
 import { SettingsSection } from "@/components/app/settings/SettingsSection";
+import { brandCopy } from "@/content/app/brand";
 import { settingsCopy as copy } from "@/content/app/settings";
 import { listAccounts } from "@/server/accounts/repository";
 import { requireProfile } from "@/server/auth/user";
+import { getBrand } from "@/server/brand/repository";
 import { getTheme } from "@/server/theme";
 
 export const metadata: Metadata = { title: "Settings" };
@@ -19,6 +22,7 @@ export default async function SettingsPage() {
     listAccounts(),
     getTheme(),
   ]);
+  const brand = await getBrand(user.id);
   const sender = accounts.find((a) => a.status === "active")?.email ?? user.email;
 
   return (
@@ -36,6 +40,14 @@ export default async function SettingsPage() {
 
       <SettingsSection id={copy.name.id} title={copy.name.title} body={copy.name.body} delay={120}>
         <NameSetting initialName={profile.display_name ?? ""} email={sender} />
+      </SettingsSection>
+
+      <SettingsSection id={brandCopy.id} title={brandCopy.title} body={brandCopy.body} delay={130}>
+        <BrandSetting
+          initial={brand}
+          senderName={profile.display_name || sender || ""}
+          senderEmail={sender ?? ""}
+        />
       </SettingsSection>
 
       <SettingsSection

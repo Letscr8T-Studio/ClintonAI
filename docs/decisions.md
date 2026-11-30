@@ -3,6 +3,19 @@
 Short records of decisions that shape the codebase. Newest first. Add an entry whenever you make a
 choice a future engineer might question. Format: date, decision, why, consequences.
 
+## 2026-11-30: Businesses brand their Safe Send page; the reply menu goes
+
+- **Decision:** Founder decision.
+  - **Branding:** Settings → "Your private page" sets a logo (PNG, JPEG or WebP, up to 1 MB, type sniffed from the bytes; no SVG), a business name, a tagline, a website (https only) and an accent colour (presets or custom, refused unless it has 4.5:1 contrast with white). There's a live preview, plus a full one at `/settings/preview`. The page shows the brand on the letter, the withdrawn notice and the expired notice. Not on "link not valid": we don't know the sender there.
+  - **Fixed under every brand:** the sender's real address, the "Private message" badge and the "Delivered privately by Clinton AI" footer with its invitation.
+  - **No reply menu:** the reply, mailto and copy-address options are gone. The reader replies from the email that brought the link, which comes from the sender's own address. Withdrawn and expired notices still say who sent it and from which address (trust rule 2).
+- **Why:** Recipients trust a page that looks like the business that sent it. The reply menu repeated what every inbox already does.
+- **How it's built:** `page_brands` (one row per user; users read their own, only the server writes). The logos sit in the private `brand-logos` bucket under random names and are served by `/api/brand/logo/<file>` (immutable cache, `nosniff`, sandbox CSP), so the page's CSP stays `'self'`. `open_safe_send` now also returns `brand` (jsonb), and `toPageBrand` re-checks every field before the page uses it.
+- **Consequences:**
+  - **Phishing risk:** anyone can name their page "PayPal" and upload a logo. The real sender address and Clinton AI's footer limit the damage, but the security review must cover this. Options: allow a business name and logo only for senders on their own domain (not gmail.com and the like), verify the domain, or check for well-known brand names. Decide before sign-ups open.
+  - **Paid tier:** branding is free for now. It's the natural paid feature for teams (Phase 8), along with hiding the "Try it free" line.
+  - **Deleted accounts:** the brand row is removed with the account, but the logo file stays in the bucket (it was public on the pages anyway). A clean-up job can come later.
+
 ## 2026-11-13: Safe Send card and reading page redesigned for important recipients
 
 - **Decision:** Founder decision (the plain note looked unprofessional for investors and executives).

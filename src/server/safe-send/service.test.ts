@@ -90,12 +90,21 @@ describe("viewByToken", () => {
     expect(repo.openByTokenHash).toHaveBeenCalledWith(hashToken(token));
   });
 
+  it("brings the sender's brand, dropping anything unsafe", async () => {
+    const brand = { name: "Acme", tagline: null, website: "javascript:x", color: "#0F766E", logoPath: null };
+    repo.openByTokenHash.mockResolvedValue(row({ withdrawn_at: "2026-10-31T11:00:00Z", brand }));
+    expect(await viewByToken(token)).toMatchObject({
+      brand: { name: "Acme", website: null, color: "#0F766E", logoUrl: null },
+    });
+  });
+
   it("says withdrawn, expired or not found, without decrypting anything", async () => {
     repo.openByTokenHash.mockResolvedValue(row({ withdrawn_at: "2026-10-31T11:00:00Z" }));
     expect(await viewByToken(token)).toEqual({
       kind: "withdrawn",
       senderName: "Ada Obi",
       senderEmail: row().sender_email,
+      brand: null,
       withdrawnAt: "2026-10-31T11:00:00Z",
     });
     repo.openByTokenHash.mockResolvedValue(row({ expires_at: "2020-01-01T00:00:00Z" }));

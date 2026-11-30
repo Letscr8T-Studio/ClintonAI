@@ -26,15 +26,15 @@ export function WindowStrip({ sender, sentAt, expiresAt }: Props) {
   const left = now === null ? 1 : Math.min(1, Math.max(0, (end - now) / (end - start)));
 
   return (
-    <div className="flex flex-col gap-3 rounded-b-[28px] bg-brand-wash px-6 py-5 sm:px-12">
-      <p className="m-0 flex items-start gap-2.5 text-[14px] leading-snug text-brand-deep">
+    <div className="flex flex-col gap-3 rounded-b-[28px] bg-(--accent-wash) px-6 py-5 sm:px-12">
+      <p className="m-0 flex items-start gap-2.5 text-[14px] leading-snug text-(--accent-deep)">
         <LockIcon size={17} className="mt-px shrink-0" />
         <span>
           {copy.window(sender)} <LocalTime iso={expiresAt} />.
         </span>
       </p>
-      <div aria-hidden="true" className="h-1 overflow-hidden rounded-full bg-brand-mist">
-        <div className="h-full rounded-full bg-brand" style={{ width: `${Math.round(left * 100)}%` }} />
+      <div aria-hidden="true" className="h-1 overflow-hidden rounded-full bg-(--accent-mist)">
+        <div className="h-full rounded-full bg-(--accent)" style={{ width: `${Math.round(left * 100)}%` }} />
       </div>
     </div>
   );

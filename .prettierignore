@@ -8,3 +8,5 @@ next-env.d.ts
 *.pdf
 # Gmail fixtures mirror Gmail's own HTML byte for byte; reformatting changes the text they hold.
 extension/src/gmail/fixtures/
+# Supabase CLI scratch files (git-ignored, rewritten by the CLI).
+supabase/.temp/

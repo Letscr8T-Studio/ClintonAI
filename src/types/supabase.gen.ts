@@ -258,6 +258,40 @@ export type Database = {
           },
         ];
       };
+      page_brands: {
+        Row: {
+          color: string | null;
+          created_at: string;
+          logo_path: string | null;
+          name: string | null;
+          tagline: string | null;
+          updated_at: string;
+          user_id: string;
+          website: string | null;
+        };
+        ComputedFields: never;
+        Insert: {
+          color?: string | null;
+          created_at?: string;
+          logo_path?: string | null;
+          name?: string | null;
+          tagline?: string | null;
+          updated_at?: string;
+          user_id: string;
+          website?: string | null;
+        };
+        Update: {
+          color?: string | null;
+          created_at?: string;
+          logo_path?: string | null;
+          name?: string | null;
+          tagline?: string | null;
+          updated_at?: string;
+          user_id?: string;
+          website?: string | null;
+        };
+        Relationships: [];
+      };
       profiles: {
         Row: {
           avatar_url: string | null;
@@ -515,6 +549,7 @@ export type Database = {
       open_safe_send: {
         Args: { p_token_hash: string };
         Returns: {
+          brand: Json;
           content_deleted_at: string;
           expires_at: string;
           message_id: string;

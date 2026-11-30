@@ -8,6 +8,8 @@ export const appRoutes = {
   /** Everything Clinton caught and every email action, beyond what Home shows. */
   activity: "/activity",
   settings: "/settings",
+  /** The user's Safe Send page, branded, with a sample message. */
+  settingsPreview: "/settings/preview",
   onboarding: "/onboarding",
   /** Founders console (admins only, with a second step). */
   owner: "/owner/dashboard",

@@ -114,11 +114,3 @@ export function LockIcon({ size = 18, className }: IconProps) {
     </Svg>
   );
 }
-
-export function ReplyIcon({ size = 18, className }: IconProps) {
-  return (
-    <Svg size={size} viewBox="0 0 24 24" className={className}>
-      <path d="M10 6 4 12l6 6M4.5 12H14a6 6 0 0 1 6 6v1" stroke="currentColor" strokeWidth={1.8} {...round} />
-    </Svg>
-  );
-}

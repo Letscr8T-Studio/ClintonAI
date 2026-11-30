@@ -29,6 +29,28 @@
     radial-gradient(40% 40% at 10% 90%, var(--color-amber-bg), transparent 70%), var(--color-paper);
 }
 
+/* The Safe Send page's accent: Clinton blue, or the sender's own colour (set inline as --accent,
+   already checked for contrast with white). The shades are mixed from it, light and dark. */
+.brand-scope {
+  --accent: var(--color-brand);
+  --accent-deep: var(--color-brand-deep);
+  --accent-wash: var(--color-brand-wash);
+  --accent-mist: var(--color-brand-mist);
+}
+.brand-scope.brand-custom {
+  --accent-deep: light-dark(
+    color-mix(in oklab, var(--accent) 82%, black),
+    color-mix(in oklab, var(--accent) 45%, white)
+  );
+  --accent-wash: color-mix(in oklab, var(--accent) 7%, var(--color-surface));
+  --accent-mist: color-mix(in oklab, var(--accent) 20%, var(--color-surface));
+}
+.brand-scope.stage-paper {
+  background:
+    radial-gradient(55% 45% at 85% 20%, var(--accent-mist), transparent 70%),
+    radial-gradient(40% 40% at 10% 90%, var(--color-amber-bg), transparent 70%), var(--color-paper);
+}
+
 @keyframes cl-rise {
   from {
     opacity: 0;

@@ -1,5 +1,6 @@
 import "server-only";
 import { randomUUID } from "node:crypto";
+import { toPageBrand } from "@/lib/brand";
 import type { EmailRow } from "@/types/database";
 import type { OutboxEmail } from "@/types/emails";
 import type { SafeSendViewModel } from "@/types/safe-send";
@@ -51,11 +52,13 @@ export async function viewByToken(token: string): Promise<SafeSendView> {
   if (!isLinkToken(token)) return { kind: "not_found" };
   const row = await repo.openByTokenHash(hashToken(token));
   if (!row) return { kind: "not_found" };
-  const senderName = row.sender_name || row.sender_email;
-  const senderEmail = row.sender_email;
-  if (row.withdrawn_at) return { kind: "withdrawn", senderName, senderEmail, withdrawnAt: row.withdrawn_at };
-  if (row.content_deleted_at || new Date(row.expires_at) <= new Date())
-    return { kind: "expired", senderName, senderEmail };
+  const sender = {
+    senderName: row.sender_name || row.sender_email,
+    senderEmail: row.sender_email,
+    brand: toPageBrand(row.brand),
+  };
+  if (row.withdrawn_at) return { kind: "withdrawn", ...sender, withdrawnAt: row.withdrawn_at };
+  if (row.content_deleted_at || new Date(row.expires_at) <= new Date()) return { kind: "expired", ...sender };
 
   const [dataKey, sealed] = await Promise.all([
     repo.getDataKey(row.message_id),
@@ -65,8 +68,7 @@ export async function viewByToken(token: string): Promise<SafeSendView> {
   try {
     return {
       kind: "readable",
-      senderName,
-      senderEmail: row.sender_email,
+      ...sender,
       recipientEmail: row.recipient_email,
       subject: row.subject,
       sentAt: row.sent_at,

@@ -3,9 +3,11 @@
 import { revalidatePath } from "next/cache";
 import { appRoutes } from "@/config/routes";
 import { settingsCopy as copy } from "@/content/app/settings";
+import { brandFieldsSchema, type BrandFieldsInput } from "@/lib/validation/brand";
 import { delaySecondsSchema, displayNameSchema } from "@/lib/validation/profile";
 import { themeSchema } from "@/lib/validation/theme";
 import { requireUser } from "@/server/auth/user";
+import { saveBrandFields } from "@/server/brand/repository";
 import { updateSettings } from "@/server/profiles/repository";
 import { setThemeCookie } from "@/server/theme";
 
@@ -43,6 +45,21 @@ export async function saveTheme(theme: string): Promise<SettingResult> {
   const parsed = themeSchema.safeParse(theme);
   if (!parsed.success) return { ok: false, error: copy.saveFailed };
   await setThemeCookie(parsed.data);
+  return { ok: true };
+}
+
+/** The Safe Send page brand: name, tagline, website and colour (the logo has its own route). */
+export async function saveBrand(input: BrandFieldsInput): Promise<SettingResult> {
+  const user = await requireUser();
+  const parsed = brandFieldsSchema.safeParse(input);
+  if (!parsed.success) return { ok: false, error: parsed.error.issues[0]?.message ?? copy.saveFailed };
+  try {
+    await saveBrandFields(user.id, parsed.data);
+  } catch (error) {
+    console.error(error instanceof Error ? error.message : error);
+    return { ok: false, error: copy.saveFailed };
+  }
+  revalidatePath(appRoutes.settings);
   return { ok: true };
 }
 
