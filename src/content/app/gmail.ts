@@ -7,6 +7,9 @@ export const gmailCopy = {
   connectTitle: "Connect your Gmail",
   connectBody:
     "Clinton AI asks Google for one permission: to send email as you. You'll approve it on Google's own screen.",
+  /** Until Google verification is approved: what the warning screen is, and how to continue. */
+  unverifiedNote:
+    "Google is still reviewing Clinton AI, so it may say the app isn't verified. Choose Advanced, then Go to tryclinton.com.",
   permissions: [
     { allowed: true, text: "Send email from your address" },
     { allowed: false, text: "Read your inbox" },

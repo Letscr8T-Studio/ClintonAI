@@ -13,26 +13,19 @@ test.describe("Landing page", () => {
     expect(await axeViolations(page)).toEqual([]);
   });
 
-  test("validates the waitlist email without calling the API", async ({ page }) => {
-    let apiCalled = false;
-    await page.route("**/api/waitlist", (route) => {
-      apiCalled = true;
-      return route.abort();
-    });
-    await page.goto("/#join");
-    await page.getByLabel("Your email", { exact: true }).fill("not-an-email");
-    await page.getByRole("button", { name: "Join the waitlist" }).click();
-    // Scoped: Next.js adds its own role="alert" route announcer to every page.
-    await expect(page.locator("#join").getByRole("alert")).toContainText("doesn't look right");
-    expect(apiCalled).toBe(false);
-  });
-
-  test("joins the waitlist (API mocked) and shows priority access", async ({ page }) => {
-    await page.route("**/api/waitlist", (route) => route.fulfill({ json: { ok: true } }));
-    await page.goto("/#join");
-    await page.getByLabel("Your email", { exact: true }).fill("e2e@example.com");
-    await page.getByRole("button", { name: "Join the waitlist" }).click();
-    await expect(page.getByRole("button", { name: "Get priority access" })).toBeVisible();
+  test("every try-it button goes to sign-in, now that early access is open", async ({ page }) => {
+    await page.goto("/");
+    const hero = page.getByRole("main").getByRole("link", { name: "Try it free" }).first();
+    await expect(hero).toHaveAttribute("href", "/login");
+    await expect(page.locator("#join").getByRole("link", { name: /Try Clinton AI free/ })).toHaveAttribute(
+      "href",
+      "/login",
+    );
+    await page
+      .locator("#join")
+      .getByRole("link", { name: /Try Clinton AI free/ })
+      .click();
+    await expect(page).toHaveURL(/\/login$/);
   });
 
   test("skip link moves focus to the main content", async ({ page }) => {

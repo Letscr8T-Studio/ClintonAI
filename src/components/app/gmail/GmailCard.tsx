@@ -78,6 +78,7 @@ function ConnectPanel() {
       <div className="mt-7">
         <ConnectButton label={copy.connectButton} />
       </div>
+      <p className="mt-3 mb-0 max-w-[520px] text-[13px] leading-relaxed text-muted">{copy.unverifiedNote}</p>
     </>
   );
 }

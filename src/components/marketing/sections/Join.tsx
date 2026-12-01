@@ -1,8 +1,11 @@
+import { ButtonLink } from "@/components/ui/Button";
+import { ArrowRight } from "@/components/ui/icons";
 import { Section } from "@/components/ui/Section";
-import { WaitlistForm } from "@/components/waitlist/WaitlistForm";
 import { joinSection as j } from "@/content/join";
+import { signUpHref } from "@/content/navigation";
 import { StatusCards } from "../visuals/StatusCards";
 
+/** The closing call to action: early access is open, so it goes straight to sign-in. */
 export function Join() {
   return (
     <Section
@@ -20,7 +23,12 @@ export function Join() {
             {j.titleStart} <span className="text-brand">{j.accent}</span> {j.titleEnd}
           </h2>
           <p className="m-0 text-[17px] leading-[1.6] text-muted">{j.body}</p>
-          <WaitlistForm />
+          <div className="mt-2">
+            <ButtonLink href={signUpHref} size="lg" className="px-[26px] shadow-cta">
+              {j.cta} <ArrowRight />
+            </ButtonLink>
+          </div>
+          <p className="m-0 max-w-[460px] text-[13px] leading-relaxed text-muted">{j.googleNote}</p>
         </div>
         <StatusCards />
       </div>

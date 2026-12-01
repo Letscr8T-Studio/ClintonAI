@@ -1,3 +1,4 @@
+import { appRoutes } from "@/config/routes";
 import type { Cta, NavLink } from "./types";
 
 /**
@@ -19,10 +20,14 @@ export const sectionIds = {
 
 const anchor = (id: keyof typeof sectionIds) => `#${sectionIds[id]}`;
 
+/** Where every "try it" button goes: Google sign-in, which also signs new people up. */
+export const signUpHref = appRoutes.login;
+
 export const announcement = {
-  href: anchor("join"),
-  text: "Clinton AI early access opens soon.",
-  cta: "Get your invite →",
+  label: "Announcement",
+  href: signUpHref,
+  text: "Clinton AI early access is open.",
+  cta: "Try it free →",
 };
 
 export const mainNav: NavLink[] = [
@@ -32,7 +37,7 @@ export const mainNav: NavLink[] = [
   { href: anchor("faq"), label: "FAQ" },
 ];
 
-export const primaryCta: Cta = { href: anchor("join"), label: "Get early access" };
+export const primaryCta: Cta = { href: signUpHref, label: "Try it free" };
 
 /** The legal pages; real routes, so they work from any page. */
 export const legalLinks: NavLink[] = [
@@ -49,7 +54,7 @@ export const footerNav: NavLink[][] = [
   [
     { href: anchor("roadmap"), label: "Roadmap" },
     { href: anchor("faq"), label: "FAQ" },
-    { href: anchor("join"), label: "Early access" },
+    { href: signUpHref, label: "Try it free" },
   ],
   legalLinks,
 ];

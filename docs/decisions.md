@@ -3,6 +3,16 @@
 Short records of decisions that shape the codebase. Newest first. Add an entry whenever you make a
 choice a future engineer might question. Format: date, decision, why, consequences.
 
+## 2026-12-01: Sign-ups open to everyone, before Google verification and the launch checklist
+
+- **Decision:** Founder decision (the co-founder has already invited people to try it). Every "early access" button on the landing page (header, mobile menu, hero, announcement bar, footer, closing section) now goes to `/login` ("Try it free"). The waitlist form is gone from the page (the API and component stay). The Google Auth Platform app is published (Testing → In production) so anyone can sign in.
+- **Why:** to get real people using it and giving feedback now, rather than after verification.
+- **Consequences:**
+  - **This opens sign-ups before the launch checklist is complete**, which CLAUDE.md calls a hard gate. Open items carry real risk with real users: shared rate limits, CSP and Sentry need checking in production; there's no human security review yet; the privacy policy hasn't had a legal review; and there's no zero-data-retention agreement with the AI provider. Close them as fast as possible.
+  - **Until Google approves verification:** connecting Gmail shows "Google hasn't verified this app" (people must choose Advanced → Go to tryclinton.com), and only about 100 people can connect Gmail in total. The landing page and the Gmail card say this in plain words.
+  - Sending depends on the production settings (`EMAIL_ENCRYPTION_KEY`, `CRON_SECRET`, `APP_URL`, dispatcher registered) and on the migrations being pushed.
+  - The e2e test now checks that the try-it buttons go to sign-in. The announcement bar sits in its own labelled landmark, so the page passes axe's "region" rule.
+
 ## 2026-12-01: The Safe Send email becomes a notification about the person, with no "private" wording
 
 - **Decision:** Founder decision (the old card read like a security notice). The email is laid out like a social-network message notification, in our own style:
