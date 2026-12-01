@@ -96,8 +96,9 @@ and copy the form ID.
 
 `/owner` (not linked from the site). Founders sign in with the normal Google sign-in, must be in
 the `admins` table, and must pass a second step with an authenticator app (TOTP MFA). Every visit
-and export is written to `admin_access_log`. Pages: Overview (`/owner/dashboard`), Signups (search,
-filter, CSV export), Analytics (sources, weekday, hour; Lagos time).
+and export is written to `admin_access_log`. Pages: Overview (`/owner/dashboard`), Users (everyone
+who signed up to the app: activation funnel, per-person counts from `owner_users()`, never email
+content), Signups (the waitlist: search, filter, CSV export), Analytics (sources, weekday, hour; Lagos time).
 
 - **Add a founder:** they sign in to the product once, then `npm run admin:add -- them@example.com`
   (hosted: run the script with that project's `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`).

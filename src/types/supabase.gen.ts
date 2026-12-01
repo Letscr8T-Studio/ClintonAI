@@ -570,6 +570,29 @@ export type Database = {
           withdrawn_at: string;
         }[];
       };
+      owner_users: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          checks_run: number;
+          email: string;
+          emails_cancelled: number;
+          emails_sent: number;
+          first_sent_at: string;
+          gmail: string;
+          gmail_status: string;
+          has_brand: boolean;
+          has_signature: boolean;
+          last_sent_at: string;
+          last_sign_in_at: string;
+          mistakes_caught: number;
+          name: string;
+          onboarded_at: string;
+          safe_sends: number;
+          signed_up_at: string;
+          user_id: string;
+          withdrawn: number;
+        }[];
+      };
       rate_limit_take: { Args: { p_bucket: string; p_window_seconds: number }; Returns: number };
       record_email_open: { Args: { p_token_hash: string }; Returns: undefined };
       save_google_account: {

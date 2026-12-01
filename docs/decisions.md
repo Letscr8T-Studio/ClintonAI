@@ -3,6 +3,11 @@
 Short records of decisions that shape the codebase. Newest first. Add an entry whenever you make a
 choice a future engineer might question. Format: date, decision, why, consequences.
 
+## 2026-12-01: The app is light by default
+
+- **Decision:** Founder decision. With no Appearance choice saved, the signed-in app is light (it used to follow the device). People can still pick Dark or Device in Settings → Appearance, or with the command menu; that choice is kept per device as before.
+- **Consequences:** only the fallback changes (`DEFAULT_THEME` in `lib/validation/theme.ts`). Anyone who already saved "Device" keeps it.
+
 ## 2026-12-01: Sign-ups open to everyone, before Google verification and the launch checklist
 
 - **Decision:** Founder decision (the co-founder has already invited people to try it). Every "early access" button on the landing page (header, mobile menu, hero, announcement bar, footer, closing section) now goes to `/login` ("Try it free"). The waitlist form is gone from the page (the API and component stay). The Google Auth Platform app is published (Testing → In production) so anyone can sign in.

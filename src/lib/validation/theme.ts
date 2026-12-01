@@ -10,10 +10,13 @@ export const themeSchema = z.enum(THEMES);
 export const THEME_COOKIE = "clinton-theme";
 export const THEME_MAX_AGE = 60 * 60 * 24 * 365;
 
-/** Reads a stored value; anything unknown falls back to following the device. */
+/** Light until someone picks otherwise in Settings → Appearance (founder decision, 2026-12-01). */
+export const DEFAULT_THEME: Theme = "light";
+
+/** Reads a stored value; nothing saved (or anything unknown) means the default, light. */
 export function parseTheme(value: string | undefined): Theme {
   const parsed = themeSchema.safeParse(value);
-  return parsed.success ? parsed.data : "system";
+  return parsed.success ? parsed.data : DEFAULT_THEME;
 }
 
 /** The next theme when cycling from the command menu or the T shortcut. */

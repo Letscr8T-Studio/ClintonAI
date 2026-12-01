@@ -12,10 +12,17 @@ const icons = {
     </>
   ),
   analytics: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
+  users: (
+    <>
+      <rect x="3" y="4" width="18" height="16" rx="3" />
+      <path d="M8 10h8M8 14h5" />
+    </>
+  ),
 };
 
 const items = [
   { href: "/owner/dashboard", label: "Overview", icon: icons.overview },
+  { href: "/owner/users", label: "Users", icon: icons.users },
   { href: "/owner/signups", label: "Signups", icon: icons.signups },
   { href: "/owner/analytics", label: "Analytics", icon: icons.analytics },
 ];
@@ -66,7 +73,7 @@ export function TabBar() {
   return (
     <nav
       aria-label="Dashboard"
-      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
     >
       {items.map((it) => {
         const active = path === it.href;
