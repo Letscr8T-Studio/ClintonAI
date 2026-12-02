@@ -1,6 +1,6 @@
 import type { UsersSummary as Summary } from "@/lib/owner-users";
-import { percent } from "../format";
 import { card } from "../styles";
+import { Funnel } from "./Funnel";
 
 function Kpi({ label, value, note }: { label: string; value: number; note?: string }) {
   return (
@@ -26,31 +26,7 @@ export function UsersSummary({ s }: { s: Summary }) {
           note={`${s.totals.cancelled} emails cancelled · ${s.totals.checks} checks run`}
         />
       </section>
-
-      <section aria-labelledby="funnel-h" className={`${card} mt-4 p-4 sm:p-5`}>
-        <h2 id="funnel-h" className="m-0 font-display text-lg font-bold tracking-tight">
-          How far people get
-        </h2>
-        <p className="m-0 text-xs text-muted">Each step out of everyone who signed up</p>
-        <ol className="m-0 mt-4 list-none space-y-3 p-0">
-          {s.funnel.map((step) => {
-            const pct = percent(step.count, s.total);
-            return (
-              <li key={step.key}>
-                <div className="flex items-baseline justify-between gap-3 text-sm">
-                  <span className="font-semibold text-ink">{step.label}</span>
-                  <span className="text-muted tabular-nums">
-                    {step.count} <span className="text-subtle">· {pct}%</span>
-                  </span>
-                </div>
-                <div aria-hidden="true" className="mt-1.5 h-2 overflow-hidden rounded-full bg-brand-wash">
-                  <div className="h-full rounded-full bg-brand" style={{ width: `${pct}%` }} />
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
+      <Funnel steps={s.funnel} total={s.total} className="mt-4" />
     </>
   );
 }

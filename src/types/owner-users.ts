@@ -1,3 +1,19 @@
+/** Emails sent on one Lagos calendar day ("2026-12-01"). */
+export type SentDay = { day: string; sent: number; safeSends: number };
+
+/** App-wide totals the per-user list can't give. */
+export type AppStats = {
+  /** People sent a Safe Send link, and how many of them opened it. */
+  safeSendPeople: number;
+  safeSendOpened: number;
+  checksRun: number;
+  /** Checks that flagged at least one thing. */
+  checksFlagging: number;
+  findingsFlagged: number;
+  findingsFixed: number;
+  findingsDismissed: number;
+};
+
 /** One app user as the founders console sees them: counts and dates only, never email content. */
 export type AppUser = {
   id: string;

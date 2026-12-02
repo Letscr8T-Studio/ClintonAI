@@ -570,6 +570,26 @@ export type Database = {
           withdrawn_at: string;
         }[];
       };
+      owner_app_stats: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          checks_flagging: number;
+          checks_run: number;
+          findings_dismissed: number;
+          findings_fixed: number;
+          findings_flagged: number;
+          safe_send_opened: number;
+          safe_send_people: number;
+        }[];
+      };
+      owner_sent_daily: {
+        Args: { p_since: string };
+        Returns: {
+          day: string;
+          emails_sent: number;
+          safe_sends: number;
+        }[];
+      };
       owner_users: {
         Args: Record<PropertyKey, never>;
         Returns: {
