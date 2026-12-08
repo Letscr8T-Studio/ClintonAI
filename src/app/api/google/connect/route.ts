@@ -16,7 +16,9 @@ export async function POST(request: NextRequest) {
   const user = await getCurrentUser();
   if (!user) return NextResponse.redirect(new URL(appRoutes.login, request.url), 303);
 
-  const saved = createOAuthState(user.id);
+  // The page to come back to (a hidden form field); checked against a fixed list.
+  const form = await request.formData().catch(() => null);
+  const saved = createOAuthState(user.id, form?.get("return"));
   const consentUrl = buildConsentUrl({
     state: saved.state,
     challenge: pkceChallenge(saved.verifier),

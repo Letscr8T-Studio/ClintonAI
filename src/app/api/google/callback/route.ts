@@ -7,15 +7,16 @@ import { exchangeCode } from "@/server/google/oauth";
 import { OAUTH_COOKIE, OAUTH_COOKIE_PATH, decodeOAuthState, stateMatches } from "@/server/google/oauth-state";
 
 // Google → here with a one-time code. Checks state and user, exchanges the code (with the PKCE
-// verifier), stores the refresh token in Vault, and returns home with the outcome.
+// verifier), stores the refresh token in Vault, and returns to the page it started from (Home by
+// default) with the outcome.
 export async function GET(request: NextRequest) {
   const { searchParams } = request.nextUrl;
   const saved = decodeOAuthState(request.cookies.get(OAUTH_COOKIE)?.value);
 
   const finish = (outcome: ConnectOutcome) => {
-    const home = new URL(appRoutes.home, request.url);
-    home.searchParams.set("gmail", outcome);
-    const response = NextResponse.redirect(home);
+    const back = new URL(saved?.returnTo ?? appRoutes.home, request.url);
+    back.searchParams.set("gmail", outcome);
+    const response = NextResponse.redirect(back);
     response.cookies.set(OAUTH_COOKIE, "", { path: OAUTH_COOKIE_PATH, maxAge: 0 });
     return response;
   };

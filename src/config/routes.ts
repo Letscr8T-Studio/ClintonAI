@@ -20,6 +20,19 @@ export const appRoutes = {
   gmailCallback: "/api/google/callback",
 } as const;
 
+/** Where "Connect Gmail" may send people back to afterwards. Anything else goes Home. */
+export const gmailReturnPaths = [
+  appRoutes.home,
+  appRoutes.compose,
+  appRoutes.outbox,
+  appRoutes.settings,
+] as const;
+export type GmailReturnPath = (typeof gmailReturnPaths)[number];
+
+export function gmailReturnPath(value: unknown): GmailReturnPath {
+  return gmailReturnPaths.find((p) => p === value) ?? appRoutes.home;
+}
+
 /** Signed-in pages: the proxy sends visitors without a session to the login page. */
 export const protectedPrefixes = [
   appRoutes.home,

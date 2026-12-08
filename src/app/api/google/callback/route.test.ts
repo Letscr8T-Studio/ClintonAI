@@ -9,7 +9,12 @@ vi.mock("@/server/auth/user", () => ({ getCurrentUser: mocks.user }));
 vi.mock("@/server/google/oauth", () => ({ exchangeCode: mocks.exchange }));
 vi.mock("@/server/accounts/service", () => ({ connectGoogleAccount: mocks.connect }));
 
-const saved = { state: "good-state", verifier: "v".repeat(64), userId: "user-1" };
+const saved = {
+  state: "good-state",
+  verifier: "v".repeat(64),
+  userId: "user-1",
+  returnTo: "/dashboard" as const,
+};
 
 function callback(query: string, cookie: string | null = encodeOAuthState(saved)) {
   const request = new NextRequest(`http://localhost:3000/api/google/callback?${query}`);
@@ -37,6 +42,23 @@ describe("GET /api/google/callback", () => {
     expect(mocks.connect).toHaveBeenCalledWith("user-1", expect.anything());
     expect(location(res)).toBe("http://localhost:3000/dashboard?gmail=connected");
     expect(res.headers.get("set-cookie")).toMatch(new RegExp(`${OAUTH_COOKIE}=;.*Max-Age=0`));
+  });
+
+  it("goes back to the page the flow started from, e.g. Compose", async () => {
+    const res = await callback(
+      "code=abc&state=good-state",
+      encodeOAuthState({ ...saved, returnTo: "/compose" }),
+    );
+    expect(location(res)).toBe("http://localhost:3000/compose?gmail=connected");
+  });
+
+  it("never returns to a page outside the allowed list", async () => {
+    const forged = Buffer.from(JSON.stringify({ ...saved, returnTo: "https://evil.example" })).toString(
+      "base64url",
+    );
+    expect(location(await callback("code=abc&state=good-state", forged))).toBe(
+      "http://localhost:3000/dashboard?gmail=connected",
+    );
   });
 
   it("rejects a forged state (CSRF)", async () => {

@@ -4,21 +4,26 @@ import Link from "next/link";
 import { appRoutes } from "@/config/routes";
 import { outboxCopy as copy } from "@/content/app/outbox";
 import type { OutboxEmail } from "@/types/emails";
+import { FailedList } from "./FailedList";
 import { HistoryList } from "./HistoryList";
 import { useOutboxActions } from "./useOutboxActions";
 import { WaitingCard } from "./WaitingCard";
 
-type Props = { emails: OutboxEmail[] };
+type Props = { emails: OutboxEmail[]; gmailConnected?: boolean };
 
 const sectionTitle = "m-0 mb-3 font-mono text-xs tracking-wider text-muted uppercase";
 
-/** The Outbox: waiting emails with live countdowns, then what was sent and what wasn't. */
-export function OutboxView({ emails }: Props) {
+/**
+ * The Outbox: waiting emails with live countdowns, then any that couldn't be sent (with what to do
+ * next), what was sent, and what was cancelled.
+ */
+export function OutboxView({ emails, gmailConnected = true }: Props) {
   const { busyId, error, act, withdraw } = useOutboxActions(emails);
 
   const waiting = emails.filter((e) => e.status === "held" || e.status === "sending");
   const sent = emails.filter((e) => e.status === "sent");
-  const notSent = emails.filter((e) => e.status === "failed" || e.status === "cancelled");
+  const failed = emails.filter((e) => e.status === "failed");
+  const cancelled = emails.filter((e) => e.status === "cancelled");
 
   return (
     <div className="flex flex-col gap-10">
@@ -68,6 +73,16 @@ export function OutboxView({ emails }: Props) {
         )}
       </section>
 
+      {failed.length ? (
+        <section aria-labelledby="failed-h">
+          <h2 id="failed-h" className={sectionTitle}>
+            {copy.couldntSendTitle}
+          </h2>
+          <p className="m-0 mb-3 text-sm text-muted">{copy.couldntSendBody}</p>
+          <FailedList emails={failed} gmailConnected={gmailConnected} busyId={busyId} onAction={act} />
+        </section>
+      ) : null}
+
       <section aria-labelledby="sent-h">
         <h2 id="sent-h" className={sectionTitle}>
           {copy.sentTitle}
@@ -75,12 +90,12 @@ export function OutboxView({ emails }: Props) {
         <HistoryList emails={sent} empty={copy.sentEmpty} busyId={busyId} onWithdraw={withdraw} />
       </section>
 
-      {notSent.length ? (
-        <section aria-labelledby="not-sent-h">
-          <h2 id="not-sent-h" className={sectionTitle}>
-            {copy.notSentTitle}
+      {cancelled.length ? (
+        <section aria-labelledby="cancelled-h">
+          <h2 id="cancelled-h" className={sectionTitle}>
+            {copy.cancelledTitle}
           </h2>
-          <HistoryList emails={notSent} empty="" />
+          <HistoryList emails={cancelled} empty="" />
         </section>
       ) : null}
     </div>

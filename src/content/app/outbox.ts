@@ -7,7 +7,15 @@ export const outboxCopy = {
   waitingEmpty: "Nothing waiting. Emails appear here for a few minutes after you send them.",
   sentTitle: "Sent",
   sentEmpty: "Nothing sent in the last 7 days.",
-  notSentTitle: "Not sent",
+  couldntSendTitle: "Couldn't send",
+  couldntSendBody:
+    "These never reached anyone. Try again, edit or discard them. Their text is kept for 7 days.",
+  cancelledTitle: "Cancelled",
+  retry: "Try again",
+  discard: "Discard",
+  connectGmail: "Connect Gmail",
+  filesGone: "Its files were removed when it failed, so use Edit to attach them again.",
+  textGone: "Its text was deleted after 7 days, so it can't be sent again.",
   leavingIn: "Leaving in",
   leavesAt: (time: string) => `Leaves at ${time}`,
   scheduledFor: (when: string) => `Scheduled · ${when}`,
@@ -39,12 +47,12 @@ export const badgeCopy = {
 
 /** Why an email could not be sent; stored with the email and shown in the Outbox. */
 export const failureReasons = {
-  noAccount: "Gmail was disconnected before this email left.",
-  revoked: "Google access was removed, so Clinton couldn't send. Reconnect Gmail and write it again.",
+  noAccount: "Gmail was disconnected before this email left. Connect Gmail, then try again.",
+  revoked: "Google access was removed, so Clinton couldn't send. Reconnect Gmail, then try again.",
   unreadable: "This email couldn't be read back securely, so it wasn't sent.",
   refused: "Gmail refused this email. Check the addresses and try again.",
   temporary: "Gmail was busy. Clinton will try again in a moment.",
-  gaveUp: "Gmail kept failing, so Clinton stopped after 3 tries. Write it again when Gmail is back.",
+  gaveUp: "Gmail kept failing, so Clinton stopped after 3 tries. Try again when Gmail is back.",
   attachmentsMissing:
     "An attached file had expired or was too large, so this email wasn't sent. Attach it again.",
 };

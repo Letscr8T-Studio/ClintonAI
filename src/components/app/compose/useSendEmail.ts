@@ -7,6 +7,15 @@ import type { EmailDraft } from "@/types/emails";
 /** Hands a draft from the Outbox ("Edit") to Compose, once, within this browser tab. */
 export const DRAFT_HANDOFF_KEY = "clinton-compose-draft";
 
+/** Keeps a draft for Compose to pick up next time it opens (e.g. after connecting Gmail). */
+export function keepDraftForLater(draft: EmailDraft): void {
+  try {
+    window.sessionStorage.setItem(DRAFT_HANDOFF_KEY, JSON.stringify(draft));
+  } catch {
+    // Private mode or full storage: the email can be written again.
+  }
+}
+
 type SendOptions = {
   delaySeconds: number;
   /** Send later: an ISO time instead of the Smart Delay. */

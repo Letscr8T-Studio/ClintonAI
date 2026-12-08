@@ -3,6 +3,12 @@
 Short records of decisions that shape the codebase. Newest first. Add an entry whenever you make a
 choice a future engineer might question. Format: date, decision, why, consequences.
 
+## 2026-12-08: Emails that couldn't be sent can be tried again, edited or discarded
+
+- **Decision:** Founder request. Failed emails get their own **Couldn't send** section in the Outbox, right after Waiting, with **Try again** (same text, sent now from the Gmail connected now), **Edit** (back to Compose once) and **Discard**. When Gmail isn't connected, a **Connect Gmail** button replaces Try again. Cancelled emails get their own small list at the bottom.
+- **Data:** a failed email now keeps its encrypted text for 7 days (it never reached anyone, so it's still the user's unsent draft). A daily pg_cron job (`clinton-failed-email-cleanup`) wipes it after that. Sent and cancelled still wipe it at once. The trigger allows failed → held (only while the text exists) and failed → cancelled. Attachments are still deleted when an email fails, so those emails offer Edit (to attach again), not Try again. The privacy policy and Settings' "What Clinton keeps" say so.
+- **Connect Gmail from where you are:** the button carries a return page (Home, Compose, Outbox or Settings only, checked against a fixed list and kept in the OAuth state cookie). Google sends you back there. From Compose, the email being written (with its signature) is saved to the session first and reopens on return.
+
 ## 2026-12-08: AvariAI runs the AI check and Rewrite
 
 - **Decision:** Founder decision (OpenAI credit ran out; the team was introduced to AvariAI). `AI_PROVIDER=avari` routes the AI check and Rewrite through AvariAI (`src/server/ai/avari.ts`); `AI_PROVIDER=openai` still works and switching back is one setting.

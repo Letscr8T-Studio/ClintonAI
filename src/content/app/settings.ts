@@ -64,6 +64,7 @@ export const settingsCopy = {
     items: [
       { label: "Your email text, during the AI check", value: "Never stored" },
       { label: "Emails waiting in your Outbox", value: "Encrypted, deleted when they leave" },
+      { label: "Emails that couldn't be sent", value: "Encrypted, deleted after 7 days" },
       { label: "Gmail permission", value: "Send only. Can't read your inbox" },
       { label: "Your Gmail access token", value: "Encrypted in a vault. Deleted on disconnect" },
     ],

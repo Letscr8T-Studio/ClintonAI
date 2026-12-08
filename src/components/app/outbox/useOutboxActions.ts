@@ -6,12 +6,14 @@ import { DRAFT_HANDOFF_KEY } from "@/components/app/compose/useSendEmail";
 import { appRoutes } from "@/config/routes";
 import { emailActionErrors } from "@/content/app/outbox";
 import type { EmailDraft, OutboxEmail } from "@/types/emails";
+import type { FailedAction } from "./FailedList";
 import type { OutboxAction } from "./WaitingCard";
 
 type Json = { ok: boolean; error?: string; draft?: EmailDraft };
 
 /**
- * Outbox actions (send now, edit, cancel, withdraw) and keeping the page in step with the server:
+ * Outbox actions (send now, edit, cancel, withdraw; and for emails that couldn't be sent: try again,
+ * edit, discard) and keeping the page in step with the server:
  * every 5 s while something is waiting, every 30 s while a Safe Send email can still be opened.
  */
 export function useOutboxActions(emails: OutboxEmail[]) {
@@ -49,9 +51,9 @@ export function useOutboxActions(emails: OutboxEmail[]) {
     }
   };
 
-  const act = async (email: OutboxEmail, action: OutboxAction) => {
+  const act = async (email: OutboxEmail, action: OutboxAction | FailedAction) => {
     const json = await run(email.id, `/api/emails/${email.id}/${action}`);
-    if (action === "edit" && json?.draft) {
+    if ((action === "edit" || action === "edit-failed") && json?.draft) {
       window.sessionStorage.setItem(DRAFT_HANDOFF_KEY, JSON.stringify(json.draft));
       router.push(appRoutes.compose);
     }

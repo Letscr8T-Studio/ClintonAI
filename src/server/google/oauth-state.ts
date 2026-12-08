@@ -1,5 +1,6 @@
 import "server-only";
 import { createHash, randomBytes } from "node:crypto";
+import { gmailReturnPath, type GmailReturnPath } from "@/config/routes";
 import { safeEqual } from "@/server/secure-compare";
 
 // The "Connect Gmail" round trip: a random state (CSRF) and a PKCE verifier, kept in a short-lived
@@ -16,13 +17,15 @@ export const oauthCookieOptions = {
   maxAge: 10 * 60,
 };
 
-export type OAuthState = { state: string; verifier: string; userId: string };
+/** returnTo: the app page to come back to afterwards (only the allowed ones; Home otherwise). */
+export type OAuthState = { state: string; verifier: string; userId: string; returnTo: GmailReturnPath };
 
-export function createOAuthState(userId: string): OAuthState {
+export function createOAuthState(userId: string, returnTo?: unknown): OAuthState {
   return {
     state: randomBytes(24).toString("base64url"),
     verifier: randomBytes(48).toString("base64url"),
     userId,
+    returnTo: gmailReturnPath(returnTo),
   };
 }
 
@@ -46,7 +49,12 @@ export function decodeOAuthState(raw: string | undefined): OAuthState | null {
     ) {
       return null;
     }
-    return { state: value.state, verifier: value.verifier, userId: value.userId };
+    return {
+      state: value.state,
+      verifier: value.verifier,
+      userId: value.userId,
+      returnTo: gmailReturnPath(value.returnTo),
+    };
   } catch {
     return null;
   }

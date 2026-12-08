@@ -17,7 +17,7 @@ import { useComposeCheck } from "./useComposeCheck";
 import { useDraft } from "./useDraft";
 import { useFieldFixes } from "./useFieldFixes";
 import { useRewrite } from "./useRewrite";
-import { useSendEmail } from "./useSendEmail";
+import { keepDraftForLater, useSendEmail } from "./useSendEmail";
 import { useSendOptions } from "./useSendOptions";
 import { useSignature } from "./useSignature";
 import { emptyDraft, toDraft, toFields, validateFields } from "./validate";
@@ -34,14 +34,13 @@ type Props = {
 export function ComposeWorkspace(props: Props) {
   const { fromEmail, defaultDelaySeconds, defaultTrackOpens = false } = props;
   const signature = useSignature(props.signature);
-  const { handoff } = signature;
   const { state, flagged, panelRef, check, resolve, sendAnyway, markEdited, checkHistory, reset } =
     useComposeCheck();
-  const draft = useDraft(handoff ? toFields(handoff) : emptyDraft, markEdited);
+  const draft = useDraft(signature.handoff ? toFields(signature.handoff) : emptyDraft, markEdited);
   const { values, setValues, errors, setErrors } = draft;
   const [fixed, setFixed] = useState(0);
   const options = useSendOptions({ delaySeconds: defaultDelaySeconds, trackOpens: defaultTrackOpens });
-  const files = useAttachments(handoff?.attachments);
+  const files = useAttachments(signature.handoff?.attachments);
   const sender = useSendEmail();
   const fixes = useFieldFixes({ values, setValues, resolve, onFixed: () => setFixed((n) => n + 1) });
   const { fix, toRef, subjectRef, bodyRef } = fixes;
@@ -145,6 +144,9 @@ export function ComposeWorkspace(props: Props) {
             onSend: () => void queue(),
             sending: sender.sending,
             error: sender.error,
+            // With the signature on, so it comes back the same way after Google.
+            onBeforeConnect: () =>
+              keepDraftForLater(toDraft({ ...values, body: signature.apply(values.body) }, files.refs())),
           }}
         />
       </div>

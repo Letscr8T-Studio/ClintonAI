@@ -40,6 +40,8 @@ export type OutboxEmail = {
   sentAt: string | null;
   failureReason: string | null;
   createdAt: string;
+  /** Failed emails only: its text is still kept (7 days), so Edit works, and Try again if it has no files. */
+  textKept?: boolean;
 };
 
 /** A file attached in Compose: uploaded to the user's own folder, sent with the email, then deleted. */

@@ -1,8 +1,12 @@
 import { useId } from "react";
+import { ConnectButton } from "@/components/app/gmail/ConnectButton";
 import { Check } from "@/components/ui/icons";
 import { palette } from "@/config/brand";
+import { appRoutes } from "@/config/routes";
 import { panelCopy as copy } from "@/content/app/compose";
 import { scheduleCopy } from "@/content/app/compose-options";
+import { emailActionErrors } from "@/content/app/outbox";
+import { gmailCopy } from "@/content/app/gmail";
 import { delayOptions } from "@/content/app/onboarding";
 import { formatWhen } from "@/lib/schedule";
 import type { CheckState } from "./useComposeCheck";
@@ -15,6 +19,8 @@ export type SendControls = {
   onSend: () => void;
   sending: boolean;
   error: string | null;
+  /** Keeps the email being written, before leaving for Google to connect Gmail. */
+  onBeforeConnect?: () => void;
 };
 
 /** All clear: choose this email's Smart Delay and send it to the Outbox. */
@@ -78,6 +84,16 @@ export function ReadyPanel({ state, send }: { state: CheckState; send: SendContr
             className="mt-4 mb-0 rounded-xl bg-surface px-3.5 py-2.5 text-sm font-medium text-danger-ink"
           >
             {send.error}
+            {send.error === emailActionErrors.noAccount ? (
+              <span className="mt-3 block">
+                <ConnectButton
+                  label={gmailCopy.connectButton}
+                  returnTo={appRoutes.compose}
+                  onBeforeConnect={send.onBeforeConnect}
+                  compact
+                />
+              </span>
+            ) : null}
           </p>
         ) : null}
         <button
