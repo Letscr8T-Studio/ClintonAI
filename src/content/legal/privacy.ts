@@ -26,7 +26,7 @@ export const privacyPolicy: LegalDoc = {
       id: "ai",
       heading: "The AI check and Rewrite",
       paragraphs: [
-        "When you press Check & send, ask Clinton to rewrite, or pause while writing in Gmail with the Chrome extension, the email's recipients, subject and text are sent to our AI provider, AvariAI, to look for mistakes or rewrite it. AvariAI passes it, encrypted in transit, to the AI model behind it (Google's Gemini or Anthropic's Claude), and holds it only in memory while answering: it does not store or log the text, only usage details for billing (time, model and amount used). We never store that text either.",
+        "When you press Check & send, ask Clinton to rewrite, or pause while writing in Gmail with the Chrome extension, the email's recipients, subject and text are sent to our AI provider, AvariAI (Mirakle Labs Ltd), to look for mistakes or rewrite it. AvariAI passes it, encrypted in transit, to the AI model behind it: Google's Gemini, or Anthropic's Claude as a backup. AvariAI holds the text only in memory while answering and doesn't store or log it, only usage details for billing (time, model and amount used). Google and Anthropic may keep requests for up to 30 days to detect abuse, then delete them. None of them use it to train AI models, and we never store that text either.",
         "The AI only advises. Nothing changes in your email unless you choose a fix.",
       ],
     },
@@ -71,7 +71,7 @@ export const privacyPolicy: LegalDoc = {
         "Supabase: database, sign-in and file storage.",
         "Vercel: hosting.",
         "Google: sign-in and sending your email through Gmail.",
-        "AvariAI, with Google (Gemini) and Anthropic (Claude) behind it: the AI check and Rewrite.",
+        "AvariAI (Mirakle Labs Ltd), with Google LLC (Gemini) and Anthropic PBC (Claude) behind it: the AI check and Rewrite.",
         "Sentry: error reports, with email addresses removed.",
         "Tally: the waitlist survey.",
       ],

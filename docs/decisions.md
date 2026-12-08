@@ -9,7 +9,12 @@ choice a future engineer might question. Format: date, decision, why, consequenc
 - **How it works:** AvariAI's OpenAI-compatible Chat Completions endpoint (`/functions/v1/avari-v1/v1/chat/completions`, Bearer key). Their first, single-prompt endpoint returned 503 for every request; they retired it. It accepts `response_format` but doesn't enforce the JSON shape (answers come in ```json fences or with other keys), so the shape is also asked for in words, and every answer is parsed and validated with the same zod schema as before. A wrong or late answer is an error, and the check falls back to the rules, as it does for OpenAI.
 - **Tested live on 2026-12-08** with made-up emails: a typo, a harsh tone, a ₦450,000/₦540,000 contradiction, a time already passed and an unfinished sentence were all caught, and a clean email was left alone, by both avari-lite and avari-smart, in 2–3 s. Rewrite worked too. Default `avari-lite`: avari-smart once took 103 s in a probe.
 - **What AvariAI told us (2026-12-08):** it routes to Google Gemini 2.5 Flash and Anthropic Claude over TLS, keeps prompts and answers in memory only, and logs only billing metadata (time, masked key, model, credits, status). The privacy policy names all three.
-- **Still open (ask AvariAI):** whether Google and Anthropic retain requests made through Avari's accounts (and for how long); training use; a data processing agreement; price.
+- **AvariAI's written answers (2026-12-08), from Mirakle Labs Ltd (RC 9989764):**
+  - avari-lite: Google Gemini 2.5 Flash-Lite, failing over to Anthropic Claude. avari-smart: Gemini 2.5 Flash, same failover.
+  - AvariAI keeps no content, only billing metadata. Google and Anthropic hold requests for up to 30 days for abuse prevention under their paid API terms, then purge them.
+  - No training by AvariAI, Google or Anthropic.
+  - They will sign a data processing agreement. The privacy policy names all three companies and the 30-day window.
+- **Still to do:** sign the DPA (ask for their standard schedule); get the price per 1,000 requests.
 - **Consequences:** email text now passes through two companies (AvariAI and its upstream provider) instead of one, with weaker written guarantees than OpenAI's `store: false`. If AvariAI's answers fall short, switch back to OpenAI.
 
 ## 2026-12-01: The app is light by default
