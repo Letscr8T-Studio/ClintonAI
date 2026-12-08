@@ -3,6 +3,15 @@
 Short records of decisions that shape the codebase. Newest first. Add an entry whenever you make a
 choice a future engineer might question. Format: date, decision, why, consequences.
 
+## 2026-12-08: AvariAI runs the AI check and Rewrite
+
+- **Decision:** Founder decision (OpenAI credit ran out; the team was introduced to AvariAI). `AI_PROVIDER=avari` routes the AI check and Rewrite through AvariAI (`src/server/ai/avari.ts`); `AI_PROVIDER=openai` still works and switching back is one setting.
+- **How it works:** AvariAI's OpenAI-compatible Chat Completions endpoint (`/functions/v1/avari-v1/v1/chat/completions`, Bearer key). Their first, single-prompt endpoint returned 503 for every request; they retired it. It accepts `response_format` but doesn't enforce the JSON shape (answers come in ```json fences or with other keys), so the shape is also asked for in words, and every answer is parsed and validated with the same zod schema as before. A wrong or late answer is an error, and the check falls back to the rules, as it does for OpenAI.
+- **Tested live on 2026-12-08** with made-up emails: a typo, a harsh tone, a ₦450,000/₦540,000 contradiction, a time already passed and an unfinished sentence were all caught, and a clean email was left alone, by both avari-lite and avari-smart, in 2–3 s. Rewrite worked too. Default `avari-lite`: avari-smart once took 103 s in a probe.
+- **What AvariAI told us (2026-12-08):** it routes to Google Gemini 2.5 Flash and Anthropic Claude over TLS, keeps prompts and answers in memory only, and logs only billing metadata (time, masked key, model, credits, status). The privacy policy names all three.
+- **Still open (ask AvariAI):** whether Google and Anthropic retain requests made through Avari's accounts (and for how long); training use; a data processing agreement; price.
+- **Consequences:** email text now passes through two companies (AvariAI and its upstream provider) instead of one, with weaker written guarantees than OpenAI's `store: false`. If AvariAI's answers fall short, switch back to OpenAI.
+
 ## 2026-12-01: The app is light by default
 
 - **Decision:** Founder decision. With no Appearance choice saved, the signed-in app is light (it used to follow the device). People can still pick Dark or Device in Settings → Appearance, or with the command menu; that choice is kept per device as before.

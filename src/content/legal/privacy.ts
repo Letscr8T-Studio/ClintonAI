@@ -4,7 +4,7 @@ import { legalEntity as who, type LegalDoc } from "./types";
 
 export const privacyPolicy: LegalDoc = {
   title: "Privacy policy",
-  updated: "13 November 2026",
+  updated: "8 December 2026",
   intro: `${who.name} helps you write, check and send email safely from your own Gmail. This page explains what we collect, why, who helps us run the service, how long we keep things, and your rights. ${who.name} is run by ${who.operator} (${who.country}).`,
   sections: [
     {
@@ -26,7 +26,7 @@ export const privacyPolicy: LegalDoc = {
       id: "ai",
       heading: "The AI check and Rewrite",
       paragraphs: [
-        "When you press Check & send, ask Clinton to rewrite, or pause while writing in Gmail with the Chrome extension, the email's recipients, subject and text are sent to our AI provider (OpenAI) to look for mistakes or rewrite it. We never store that text, and we tell the provider not to keep it for training (store: false). OpenAI may keep API requests for up to 30 days to detect abuse, then deletes them; it does not use them to train its models.",
+        "When you press Check & send, ask Clinton to rewrite, or pause while writing in Gmail with the Chrome extension, the email's recipients, subject and text are sent to our AI provider, AvariAI, to look for mistakes or rewrite it. AvariAI passes it, encrypted in transit, to the AI model behind it (Google's Gemini or Anthropic's Claude), and holds it only in memory while answering: it does not store or log the text, only usage details for billing (time, model and amount used). We never store that text either.",
         "The AI only advises. Nothing changes in your email unless you choose a fix.",
       ],
     },
@@ -71,7 +71,7 @@ export const privacyPolicy: LegalDoc = {
         "Supabase: database, sign-in and file storage.",
         "Vercel: hosting.",
         "Google: sign-in and sending your email through Gmail.",
-        "OpenAI: the AI check and Rewrite.",
+        "AvariAI, with Google (Gemini) and Anthropic (Claude) behind it: the AI check and Rewrite.",
         "Sentry: error reports, with email addresses removed.",
         "Tally: the waitlist survey.",
       ],

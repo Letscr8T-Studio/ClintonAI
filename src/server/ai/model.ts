@@ -1,6 +1,7 @@
 import "server-only";
 import type { DraftEmail } from "@/lib/check/types";
 import { getAiEnv } from "@/server/env";
+import { createAvariModel } from "./avari";
 import { createOpenAiModel } from "./openai";
 import type { CheckContext, ModelAnswer } from "./prompt";
 
@@ -18,5 +19,7 @@ export function getCheckModel(): CheckModel | null {
   switch (env.provider) {
     case "openai":
       return createOpenAiModel(env.apiKey, env.model);
+    case "avari":
+      return createAvariModel(env);
   }
 }

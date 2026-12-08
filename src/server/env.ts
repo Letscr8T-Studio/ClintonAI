@@ -51,25 +51,38 @@ export function getSupabaseAuthEnv() {
   };
 }
 
-// The deeper AI check. Optional: without it, Clinton runs the deterministic rules only.
-const aiSchema = z.object({
-  AI_PROVIDER: z.literal("openai"),
-  OPENAI_API_KEY: z.string().startsWith("sk-"),
-  OPENAI_MODEL: z.string().min(1).default("gpt-5.4-mini"),
-});
+// The deeper AI check and Rewrite. Optional: without it, Clinton runs the deterministic rules only.
+// AI_PROVIDER picks the service: OpenAI, or AvariAI (founder decision, 2026-12-08).
+/** AvariAI's OpenAI-compatible Chat Completions endpoint (the older single-prompt one is retired). */
+const AVARI_URL = "https://aqvecmybctynuuvdpqgb.supabase.co/functions/v1/avari-v1/v1/chat/completions";
 
-export type AiEnv = { provider: "openai"; apiKey: string; model: string };
+const aiSchema = z.discriminatedUnion("AI_PROVIDER", [
+  z.object({
+    AI_PROVIDER: z.literal("openai"),
+    OPENAI_API_KEY: z.string().startsWith("sk-"),
+    OPENAI_MODEL: z.string().min(1).default("gpt-5.4-mini"),
+  }),
+  z.object({
+    AI_PROVIDER: z.literal("avari"),
+    AVARI_API_KEY: z.string().min(10),
+    AVARI_MODEL: z.string().min(1).default("avari-lite"),
+    AVARI_URL: z.url().startsWith("https://").default(AVARI_URL),
+  }),
+]);
+
+export type AiEnv =
+  | { provider: "openai"; apiKey: string; model: string }
+  | { provider: "avari"; apiKey: string; model: string; url: string };
 
 /** The configured model provider, or null when the AI check is not set up (rules only). */
 export function getAiEnv(): AiEnv | null {
   if (!process.env.AI_PROVIDER) return null;
   const parsed = aiSchema.safeParse(process.env);
   if (!parsed.success) throw new EnvError("AI check", parsed.error);
-  return {
-    provider: parsed.data.AI_PROVIDER,
-    apiKey: parsed.data.OPENAI_API_KEY,
-    model: parsed.data.OPENAI_MODEL,
-  };
+  const d = parsed.data;
+  return d.AI_PROVIDER === "openai"
+    ? { provider: "openai", apiKey: d.OPENAI_API_KEY, model: d.OPENAI_MODEL }
+    : { provider: "avari", apiKey: d.AVARI_API_KEY, model: d.AVARI_MODEL, url: d.AVARI_URL };
 }
 
 // Smart Delay: the key that encrypts held email bodies, and the secret the dispatcher is called with.

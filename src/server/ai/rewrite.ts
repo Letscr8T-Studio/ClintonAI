@@ -2,6 +2,7 @@ import "server-only";
 import { z } from "zod";
 import type { RewriteMode } from "@/lib/validation/rewrite";
 import { getAiEnv } from "@/server/env";
+import { avariChat, jsonInstruction, parseJsonReply } from "./avari";
 
 // "Rewrite with Clinton": the user's own words, rewritten one way, on request. The text goes to
 // the model with store: false and is never kept or logged here (trust rule 6). The user sees the
@@ -37,9 +38,9 @@ const SCHEMA = {
 /** True when Rewrite can run (an AI model is configured). */
 export const canRewrite = () => getAiEnv() !== null;
 
-export async function rewriteEmail(body: string, mode: RewriteMode): Promise<string> {
-  const env = getAiEnv();
-  if (!env) throw new RewriteError("No model configured");
+type Env = NonNullable<ReturnType<typeof getAiEnv>>;
+
+async function viaOpenAi(env: Env, body: string, instructions: string): Promise<unknown> {
   const res = await fetch(URL, {
     method: "POST",
     signal: AbortSignal.timeout(REWRITE_TIMEOUT_MS),
@@ -48,7 +49,7 @@ export async function rewriteEmail(body: string, mode: RewriteMode): Promise<str
       model: env.model,
       store: false,
       messages: [
-        { role: "system", content: `${SYSTEM} ${INSTRUCTIONS[mode]}` },
+        { role: "system", content: instructions },
         { role: "user", content: body },
       ],
       response_format: {
@@ -61,5 +62,30 @@ export async function rewriteEmail(body: string, mode: RewriteMode): Promise<str
   const json = (await res.json()) as { choices?: { message?: { content?: string } }[] };
   const content = json.choices?.[0]?.message?.content;
   if (!content) throw new RewriteError("Rewrite returned no content");
-  return answerSchema.parse(JSON.parse(content)).text.trim();
+  return JSON.parse(content);
+}
+
+/** AvariAI: OpenAI-style, but the JSON shape is also asked for in words and checked here. */
+async function viaAvari(env: Extract<Env, { provider: "avari" }>, body: string, instructions: string) {
+  const answer = await avariChat(
+    env,
+    [
+      { role: "system", content: `${instructions}\n\n${jsonInstruction(SCHEMA)}` },
+      { role: "user", content: body },
+    ],
+    { name: "rewrite", schema: SCHEMA },
+    AbortSignal.timeout(REWRITE_TIMEOUT_MS),
+  );
+  return parseJsonReply(answer);
+}
+
+export async function rewriteEmail(body: string, mode: RewriteMode): Promise<string> {
+  const env = getAiEnv();
+  if (!env) throw new RewriteError("No model configured");
+  const instructions = `${SYSTEM} ${INSTRUCTIONS[mode]}`;
+  const answer =
+    env.provider === "avari"
+      ? await viaAvari(env, body, instructions)
+      : await viaOpenAi(env, body, instructions);
+  return answerSchema.parse(answer).text.trim();
 }

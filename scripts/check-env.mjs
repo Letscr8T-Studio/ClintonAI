@@ -73,8 +73,10 @@ need(
   "32 random bytes, base64: openssl rand -base64 32. Back it up: losing it makes waiting emails unreadable.",
 );
 need("CRON_SECRET", (v) => v.length >= 32, "32+ random characters: openssl rand -base64 32.");
-need("AI_PROVIDER", (v) => v === "openai", 'Must be "openai".');
-need("OPENAI_API_KEY", (v) => v.startsWith("sk-"), "OpenAI → API keys.");
+need("AI_PROVIDER", (v) => v === "openai" || v === "avari", 'Must be "openai" or "avari".');
+if (env.AI_PROVIDER === "avari")
+  need("AVARI_API_KEY", (v) => v.length >= 10, "AvariAI → Projects → your project's API key.");
+else need("OPENAI_API_KEY", (v) => v.startsWith("sk-"), "OpenAI → API keys.");
 
 if (env.APP_URL && env.NEXT_PUBLIC_SITE_URL && env.APP_URL !== env.NEXT_PUBLIC_SITE_URL)
   warnings.push("APP_URL differs from NEXT_PUBLIC_SITE_URL: email links will point somewhere else.");
@@ -83,7 +85,9 @@ if (env.EMAIL_ENCRYPTION_KEY && env.EMAIL_ENCRYPTION_KEY === env.CRON_SECRET)
 if (env.RATE_LIMIT_STORE === "memory") errors.push("RATE_LIMIT_STORE=memory is for tests: remove it.");
 for (const old of ["ADMIN_EMAILS", "ADMIN_PASSWORD", "ADMIN_SESSION_SECRET"])
   if (env[old]) warnings.push(`${old} is no longer used (founders sign in with Google + MFA): remove it.`);
-if (!env.OPENAI_MODEL) warnings.push("OPENAI_MODEL not set: gpt-5.4-mini is used.");
+if (env.AI_PROVIDER === "avari") {
+  if (!env.AVARI_MODEL) warnings.push("AVARI_MODEL not set: avari-lite is used.");
+} else if (!env.OPENAI_MODEL) warnings.push("OPENAI_MODEL not set: gpt-5.4-mini is used.");
 if (!env.NEXT_PUBLIC_TALLY_FORM_ID)
   warnings.push("NEXT_PUBLIC_TALLY_FORM_ID not set: the waitlist survey won't open.");
 if (!env.TALLY_SIGNING_SECRET)
