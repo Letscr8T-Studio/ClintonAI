@@ -3,6 +3,12 @@
 Short records of decisions that shape the codebase. Newest first. Add an entry whenever you make a
 choice a future engineer might question. Format: date, decision, why, consequences.
 
+## 2026-12-10: Extension live, verification submitted, Next.js 16.4.6
+
+- **Chrome extension:** approved and published as **Unlisted** on 2026-12-07 (`site.chromeWebStoreUrl`). "Add to Chrome" sits as an optional, uncounted row at the end of Home's getting started, and as its own Settings section after the Gmail account. Go Public once Google approves the Gmail permission. Phase 3 is marked Live.
+- **Google verification:** branding verified and published (no logo, so no extra brand review; the supabase.co authorised domain didn't block it). The data-access review was submitted on 2026-12-10 with the scope justification, demo video and notes. Until approval: the "unverified app" screen on Connect Gmail and the 100-user cap remain.
+- **Next.js 16.4.2 → 16.4.6:** fixes seven moderate advisories in Next.js ≤16.4.4 (cache disclosure and poisoning, image-optimiser SVG bypass, Edge cookie exposure, response injection). The upgrade notice had been stopping builds and the dev server. `npm audit` still lists `glob`/`minimatch` inside `@sentry/bundler-plugins`: build-time only, never in the running site; left for Sentry to update.
+
 ## 2026-12-08: Emails that couldn't be sent can be tried again, edited or discarded
 
 - **Decision:** Founder request. Failed emails get their own **Couldn't send** section in the Outbox, right after Waiting, with **Try again** (same text, sent now from the Gmail connected now), **Edit** (back to Compose once) and **Discard**. When Gmail isn't connected, a **Connect Gmail** button replaces Try again. Cancelled emails get their own small list at the bottom.

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ExtensionCard } from "@/components/app/ExtensionCard";
 import { Chip, type ChipTone } from "@/components/ui/Chip";
 import { Check } from "@/components/ui/icons";
 import { palette } from "@/config/brand";
@@ -18,7 +19,7 @@ export function stepStatuses({ gmailConnected, hasSent, triedSafeSend }: Progres
   return ["done", "done", triedSafeSend ? "done" : "next"];
 }
 
-/** The three-step "Getting started" checklist. */
+/** The three-step "Getting started" checklist, plus the optional Chrome extension (not counted). */
 export function SetupSteps(progress: Progress) {
   const statuses = stepStatuses(progress);
   const done = statuses.filter((s) => s === "done").length;
@@ -94,6 +95,7 @@ export function SetupSteps(progress: Progress) {
           );
         })}
       </ol>
+      <ExtensionCard variant="row" className="mt-5" />
     </section>
   );
 }

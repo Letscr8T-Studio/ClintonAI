@@ -1,8 +1,10 @@
 # Phase 3: Chrome extension (Clinton AI inside Gmail)
 
-**Status:** In progress (opened 2026-11-13 by founder decision, ahead of the Phase 1 gate; see
-[decisions](../decisions.md)). Phase 1 continues in parallel: Google verification, beta, Yahoo
-deliverability. **Gate to the next phase:** Chrome Web Store approval.
+**Status:** **Live**: approved and published on the Chrome Web Store as Unlisted on 2026-12-07
+([listing](https://chromewebstore.google.com/detail/clinton-ai/gpdaecjkgpoinopkgmccemlpenkaihni)).
+Opened 2026-11-13 by founder decision, ahead of the Phase 1 gate (see [decisions](../decisions.md)).
+Go Public after Google approves the Gmail permission. **Gate to the next phase:** Chrome Web Store
+approval (met).
 
 ## Goal
 
@@ -96,7 +98,7 @@ tokens for colours, axe on the popup.
 4. [x] The check in Gmail (2026-11-13): `POST /api/check` from the service worker (draft validated with `checkRequestSchema` first), 1.5 s after the last change, only with a recipient and some text, never the same content twice; in-browser rules when the site can't answer or rate-limits. The pill shows Checking… / All good / N to check; the panel reuses the web app's `FindingItem` (Fix it or Show me, Ignore). Highlights use the CSS Custom Highlight API, so Gmail's text is never wrapped (the only style added to Gmail's page is the `::highlight` rule). Fix it types through `execCommand("insertText")`, so Gmail saves the draft and Ctrl-Z undoes it; a fixed or ignored finding stays settled for that email. Proven in Chromium on a page built from the captured fixture: highlights drawn, Fix it applied, Ctrl-Z restored, re-check found the next issue.
 5. [x] Send with Clinton AI (2026-11-13): `POST /api/emails` from the service worker (validated with `queueRequestSchema` first; the body with link addresses and the signature; the check's ids and counts for the dashboard), Gmail's draft discarded with its own bin button, the note with Undo (`/api/emails/:id/edit`, then a Gmail `view=cm` window opened during the click so it isn't blocked; past 7,500 characters the body is copied instead). Proven in Chromium against the local app: held in the database, draft gone, Undo cancelled it and reopened it filled in.
 6. [x] Popup Outbox (2026-11-13): `GET /api/outbox` (only what can still be acted on, soonest first: waiting emails and withdrawable Safe Sends; subjects and recipients, never text; `popupOutboxSchema`), live countdowns, Send now, Cancel and Withdraw for everyone (both confirm first) through the Outbox page's own routes, reloaded after each action and when a countdown ends. Proven in Chromium against the local app: two queued emails listed, one cancelled.
-7. [~] Store submission, prepared 2026-11-13: privacy policy section for the extension (with the Chrome Web Store Limited Use statement), `npm run ext:zip` (store build only; refuses dev or local builds), `npm run store-assets` (promo tile, marquee, popup screenshot; Gmail screenshots framed from real ones), and the listing pack in [chrome-web-store.md](../chrome-web-store.md). Status 2026-11-14: developer account paid, publisher name set to Clinton AI, identity verification submitted as an individual (trader); waiting on Google. The contact email is added just before publishing (support@ once set up). Left for the founder: a reviewer test account, real Gmail screenshots, upload (Unlisted for the beta), then Edge Add-ons.
+7. [x] Store submission (approved and published Unlisted 2026-12-07; "Add to Chrome" on Home's getting started and in Settings), prepared 2026-11-13: privacy policy section for the extension (with the Chrome Web Store Limited Use statement), `npm run ext:zip` (store build only; refuses dev or local builds), `npm run store-assets` (promo tile, marquee, popup screenshot; Gmail screenshots framed from real ones), and the listing pack in [chrome-web-store.md](../chrome-web-store.md). Status 2026-11-14: developer account paid, publisher name set to Clinton AI, identity verification submitted as an individual (trader); waiting on Google. The contact email is added just before publishing (support@ once set up). Left for the founder: a reviewer test account, real Gmail screenshots, upload (Unlisted for the beta), then Edge Add-ons.
 
 ## Open questions
 

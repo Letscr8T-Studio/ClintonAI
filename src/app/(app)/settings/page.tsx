@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { GmailCard } from "@/components/app/gmail/GmailCard";
 import { AppearanceSetting } from "@/components/app/settings/AppearanceSetting";
+import { ExtensionCard } from "@/components/app/ExtensionCard";
 import { BrandSetting } from "@/components/app/settings/BrandSetting";
 import { DelaySetting } from "@/components/app/settings/DelaySetting";
 import { NameSetting } from "@/components/app/settings/NameSetting";
@@ -9,6 +10,7 @@ import { PrivacySummary } from "@/components/app/settings/PrivacySummary";
 import { SettingsSection } from "@/components/app/settings/SettingsSection";
 import { SignatureSetting } from "@/components/app/settings/SignatureSetting";
 import { brandCopy } from "@/content/app/brand";
+import { extensionCopy } from "@/content/app/extension";
 import { settingsCopy as copy } from "@/content/app/settings";
 import { listAccounts } from "@/server/accounts/repository";
 import { requireProfile } from "@/server/auth/user";
@@ -81,6 +83,15 @@ export default async function SettingsPage() {
 
       <SettingsSection id={copy.gmail.id} title={copy.gmail.title} delay={180}>
         <GmailCard accounts={accounts} outcome={null} />
+      </SettingsSection>
+
+      <SettingsSection
+        id={extensionCopy.id}
+        title={extensionCopy.title}
+        body={extensionCopy.settingsBody}
+        delay={200}
+      >
+        <ExtensionCard />
       </SettingsSection>
 
       <SettingsSection id={copy.privacy.id} title={copy.privacy.title} delay={240}>

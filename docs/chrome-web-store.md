@@ -5,10 +5,10 @@ written to be pasted as they are; keep them true of the code (and of [the privac
 
 ## 1. Before you start
 
-- [ ] **Developer account:** chrome.google.com/webstore/devconsole with the dedicated Clinton AI Google account (not a personal one: the item belongs to the account that pays). One-time $5. Google requires 2-Step Verification on it.
-- [ ] **Publisher name:** `Clinton AI`. Contact email: support@tryclinton.com (it must be verified by email).
-- [ ] **Trader or non-trader** (asked for the EU): **non-trader** while it's free. Once Clinton AI charges, switch to trader (contact email, phone and address shown to EU users).
-- [ ] **Reviewer account.** Reviewers sign in to test. Google sign-in is in Testing until verification, so create a Google account for reviewers (e.g. `clintonai.review@gmail.com`), add it as a **test user** in Google Cloud, sign in once at tryclinton.com, and connect its Gmail. Turn off 2-Step Verification on that account only, so reviewers can sign in.
+- [x] **Developer account:** chrome.google.com/webstore/devconsole with the dedicated Clinton AI Google account (not a personal one: the item belongs to the account that pays). One-time $5. Google requires 2-Step Verification on it.
+- [x] **Publisher name:** `Clinton AI`. Contact email: ayibakep@gmail.com for now (verified), support@tryclinton.com once it exists.
+- [x] **Trader or non-trader** (asked for the EU): **non-trader** while it's free. Once Clinton AI charges, switch to trader (contact email, phone and address shown to EU users).
+- [x] **Reviewer account.** (an existing spare Gmail with Clinton AI connected and 2-Step Verification off during review) Reviewers sign in to test. Google sign-in is in Testing until verification, so create a Google account for reviewers (e.g. `clintonai.review@gmail.com`), add it as a **test user** in Google Cloud, sign in once at tryclinton.com, and connect its Gmail. Turn off 2-Step Verification on that account only, so reviewers can sign in.
 
 ## 2. The package
 
@@ -97,6 +97,7 @@ It refuses development or local builds. **Every upload needs a higher version**:
 
 ## 6. After approval
 
-- [ ] Put the store link on tryclinton.com (Home's getting started, Settings) and in the beta invite.
-- [ ] Phase 3 gate met: mark it Live in [the roadmap](product/roadmap.md) and the phase plan.
+- [x] Put the store link on tryclinton.com (Home's getting started, Settings: `site.chromeWebStoreUrl`) and in the beta invite.
+      Listing: https://chromewebstore.google.com/detail/clinton-ai/gpdaecjkgpoinopkgmccemlpenkaihni
+- [x] Phase 3 gate met: mark it Live in [the roadmap](product/roadmap.md) and the phase plan.
 - [ ] Publish to Microsoft Edge Add-ons with the same zip (free account at partner.microsoft.com).

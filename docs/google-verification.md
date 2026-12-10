@@ -11,16 +11,16 @@ new decision: that brings CASA.
 
 ## 1. Prove we own the domain
 
-- [ ] search.google.com/search-console → Add property → **Domain** → `tryclinton.com`.
-- [ ] Google shows a `TXT` record (`google-site-verification=…`). Add it in Hostinger → DNS records (Type TXT, Name `@`). Leave it there for good.
-- [ ] Click Verify (minutes to a few hours). Use the **same Google account** that owns the Cloud project.
+- [x] search.google.com/search-console → Add property → **Domain** → `tryclinton.com`.
+- [x] Google shows a `TXT` record (`google-site-verification=…`). Add it in Hostinger → DNS records (Type TXT, Name `@`). Leave it there for good.
+- [x] Click Verify (minutes to a few hours). Use the **same Google account** that owns the Cloud project.
 
 ## 2. Check the consent screen (Google Auth Platform)
 
-- [ ] **Branding:** app name `Clinton AI`; support email; logo `brand/google-oauth-logo-120.png` (120×120); home page `https://tryclinton.com`; privacy `https://tryclinton.com/privacy`; terms `https://tryclinton.com/terms`; developer contact email.
-- [ ] **Authorised domains:** `tryclinton.com`. See the Supabase note below about `supabase.co`.
-- [ ] **Data access:** exactly the four scopes above, nothing else.
-- [ ] **Audience:** External. Click **Publish app** (Testing → In production). This is what starts verification; until it's approved, users see the unverified warning, so keep using test users for the beta.
+- [x] **Branding:** (verified and published 2026-12; no logo yet, add it after approval) app name `Clinton AI`; support email; logo `brand/google-oauth-logo-120.png` (120×120); home page `https://tryclinton.com`; privacy `https://tryclinton.com/privacy`; terms `https://tryclinton.com/terms`; developer contact email.
+- [x] **Authorised domains:** (the supabase.co domain stayed listed; branding passed anyway) `tryclinton.com`. See the Supabase note below about `supabase.co`.
+- [x] **Data access:** exactly the four scopes above, nothing else.
+- [x] **Audience:** (published 2026-12-01) External. Click **Publish app** (Testing → In production). This is what starts verification; until it's approved, users see the unverified warning, so keep using test users for the beta.
 
 **Supabase note.** Sign-in returns through `mvpplxsjkmsnririkwnq.supabase.co`, so the consent screen
 can say "to continue to mvpplxsjkmsnririkwnq.supabase.co", and Google may ask us to prove ownership
@@ -67,7 +67,7 @@ Upload as **Unlisted**, and paste the link in the verification form.
 
 ## 5. Submit and follow up
 
-- [ ] Google Cloud → Google Auth Platform → **Verification Center** → fix anything listed, then submit with the video link and the justification.
+- [x] Submitted 2026-12-10. Google Cloud → Google Auth Platform → **Verification Center** → fix anything listed, then submit with the video link and the justification.
 - [ ] Watch the **developer contact email** daily. Google replies by email, often asking for a small change; answer in the same thread within a few days or the request closes.
 - [ ] After approval: tick the launch checklist item; the 100-user test limit no longer applies.
 

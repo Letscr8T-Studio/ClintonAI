@@ -26,6 +26,8 @@ export const site = {
     "Smart Delay",
     "personalised outreach",
   ],
+  /** The Chrome extension's store page (Unlisted for now: only people with the link find it). */
+  chromeWebStoreUrl: "https://chromewebstore.google.com/detail/clinton-ai/gpdaecjkgpoinopkgmccemlpenkaihni",
   themeColor: "#2E4CF6",
   backgroundColor: "#FBFBF9",
 } as const;

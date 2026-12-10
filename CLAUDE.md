@@ -20,12 +20,12 @@ Full vision: [docs/product/vision.md](docs/product/vision.md).
 
 ## Where we are now
 
-| Phase  | Name                                                                | Status                                                                     |
-| ------ | ------------------------------------------------------------------- | -------------------------------------------------------------------------- |
-| 0      | Validation: waitlist, survey, founders console                      | **Live**, this codebase                                                    |
-| 1      | v1 safety platform: Gmail connect, AI check, Smart Delay, Safe Send | **In progress**, see [phase plan](docs/phases/phase-1-safety-platform.md)  |
-| 3      | Chrome extension: Clinton AI inside Gmail                           | **In progress**, see [phase plan](docs/phases/phase-3-chrome-extension.md) |
-| 2, 4-8 | Outreach, providers, inbox AI, mobile, agent API, teams             | Planned, [roadmap](docs/product/roadmap.md)                                |
+| Phase  | Name                                                                | Status                                                                                                            |
+| ------ | ------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| 0      | Validation: waitlist, survey, founders console                      | **Live**, this codebase                                                                                           |
+| 1      | v1 safety platform: Gmail connect, AI check, Smart Delay, Safe Send | **Open beta**; Google verification submitted 2026-12-10, see [phase plan](docs/phases/phase-1-safety-platform.md) |
+| 3      | Chrome extension: Clinton AI inside Gmail                           | **Live** (Chrome Web Store, Unlisted, 2026-12-07), see [phase plan](docs/phases/phase-3-chrome-extension.md)      |
+| 2, 4-8 | Outreach, providers, inbox AI, mobile, agent API, teams             | Planned, [roadmap](docs/product/roadmap.md)                                                                       |
 
 Build **only** the current phases. Each phase opens when its gate is met, or by a founder decision
 recorded in [docs/decisions.md](docs/decisions.md) (Phase 3 opened early on 2026-11-13). Never build ahead.
