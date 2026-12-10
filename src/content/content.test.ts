@@ -23,6 +23,15 @@ describe("content integrity", () => {
     expect(primaryCta.href).toBe("/login");
   });
 
+  it("marks live features only on partly-live pillars, and only ones the pillar lists", () => {
+    for (const p of pillars) {
+      const live = p.livePoints ?? [];
+      if (p.status !== "partly") expect(live, p.title).toEqual([]);
+      else expect(live.length, p.title).toBeGreaterThan(0);
+      for (const point of live) expect(p.points, p.title).toContain(point);
+    }
+  });
+
   it("has no duplicate pillars, questions or compare rows", () => {
     expect(unique(pillars.map((p) => p.num))).toBe(true);
     expect(unique(faqs.map((f) => f.question))).toBe(true);

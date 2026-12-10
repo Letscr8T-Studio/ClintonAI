@@ -17,7 +17,6 @@ export const compareColumns = { feature: "Feature", them: "Undo Send", us: "Clin
 export const compareRows: { feature: string; them: CompareValue; us: CompareValue }[] = [
   { feature: "Time to take it back", them: "~30 seconds", us: "24 hours" },
   { feature: "Works after it’s opened", them: false, us: true },
-  { feature: "Removes attachments too", them: false, us: true },
   { feature: "AI check before sending", them: false, us: true },
   { feature: "Shows when it’s opened", them: false, us: true },
   { feature: "Writes and personalises emails", them: false, us: "Soon" },

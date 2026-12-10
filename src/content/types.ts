@@ -1,7 +1,10 @@
 // Shared shapes for marketing content. Components render these; they never hard-code copy.
 
-/** Whether a feature ships in Phase 1 ("live") or later ("soon"). */
+/** Whether a feature is live today ("live") or still to come ("soon"). */
 export type Availability = "live" | "soon";
+
+/** A product area can be part-way there: some of its features live, the rest to come. */
+export type PillarStatus = Availability | "partly";
 
 export type NavLink = { href: string; label: string };
 

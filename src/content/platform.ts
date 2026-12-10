@@ -1,5 +1,5 @@
 import { sectionIds } from "./navigation";
-import type { Availability, SectionCopy } from "./types";
+import type { PillarStatus, SectionCopy } from "./types";
 
 /** Keys of the illustrations in components/marketing/visuals/platform. */
 export type PlatformVisual = "safety" | "assistant" | "outreach" | "inbox" | "agent" | "team" | "reach";
@@ -9,7 +9,9 @@ export type PlatformPillar = {
   title: string;
   body: string;
   points: string[];
-  status: Availability;
+  status: PillarStatus;
+  /** For a "partly" pillar: the points that are live today (highlighted). */
+  livePoints?: string[];
   visual: PlatformVisual;
   /** Columns spanned on the 6-column desktop grid. */
   span: 2 | 3 | 4;
@@ -23,7 +25,7 @@ export const platformSection: SectionCopy = {
   title: "One AI for all your email.",
   accent: "Starting with safety.",
   description:
-    "The safety tools are live on day one. The rest is on the way, and early users help decide what comes first.",
+    "The safety tools are live now, with Rewrite and the Chrome extension for Gmail. The rest is on the way, and early users help decide what comes first.",
 };
 
 /** The seven product pillars (docs/product/features.md). */
@@ -41,8 +43,9 @@ export const pillars: PlatformPillar[] = [
     num: "02",
     title: "Writes with you",
     body: "Draft from a few words, fix the tone, summarise long threads and ask what you're behind on.",
-    points: ["Draft", "Rewrite", "Summarise", "Translate"],
-    status: "soon",
+    points: ["Rewrite", "Draft", "Summarise", "Translate"],
+    status: "partly",
+    livePoints: ["Rewrite"],
     visual: "assistant",
     span: 2,
   },
@@ -86,9 +89,10 @@ export const pillars: PlatformPillar[] = [
   {
     num: "07",
     title: "Wherever you write",
-    body: "It starts as a web app. Next it comes inside Gmail with the Chrome extension, to more inboxes, and to your phone.",
+    body: "Use it on the web, or right inside Gmail with the Chrome extension. Next: more inboxes, and your phone.",
     points: ["Chrome extension", "Outlook", "Yahoo", "iOS", "Android"],
-    status: "soon",
+    status: "partly",
+    livePoints: ["Chrome extension"],
     visual: "reach",
     span: 2,
   },

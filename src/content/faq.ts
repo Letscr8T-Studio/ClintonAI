@@ -20,17 +20,17 @@ export const faqs: FaqItem[] = [
   {
     question: "What if they already opened it?",
     answer:
-      "With Safe Send you can still take it back for 24 hours. The message and any attachments disappear, so it can’t be reread, forwarded or downloaded from that point. The subject line stays, and nobody can stop a screenshot, so Clinton never promises that.",
+      "With Safe Send you can still take it back for 24 hours. The message stops opening, so it can’t be reread or passed on from that point (Safe Send doesn’t carry attachments yet). The subject line stays, and nobody can stop a screenshot, so Clinton never promises that.",
   },
   {
     question: "Does Clinton read my inbox?",
     answer:
-      "Not at launch. Clinton only asks Google for permission to send email for you. Inbox features like reminders and summaries come later, only with your permission, after Google’s security review.",
+      "Not today. Clinton only asks Google for permission to send email for you. Inbox features like reminders and summaries come later, only with your permission, after Google’s security review.",
   },
   {
     question: "Which email accounts does it work with?",
     answer:
-      "Gmail and Google Workspace at launch. Outlook and Microsoft 365 are next, then Yahoo Mail and your own domain.",
+      "Gmail and Google Workspace today, on the web and inside Gmail with our Chrome extension. Outlook and Microsoft 365 are next, then Yahoo Mail and your own domain.",
   },
   {
     question: "How is this different from Undo Send?",

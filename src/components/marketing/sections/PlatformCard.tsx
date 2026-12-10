@@ -12,7 +12,7 @@ const spans = {
 
 /** One product pillar: number, status, illustration, title, description and feature tags. */
 export function PlatformCard({ pillar }: { pillar: PlatformPillar }) {
-  const { num, title, body, points, status, visual, span, dark = false } = pillar;
+  const { num, title, body, points, status, livePoints = [], visual, span, dark = false } = pillar;
   const Visual = platformVisuals[visual];
 
   return (
@@ -36,17 +36,26 @@ export function PlatformCard({ pillar }: { pillar: PlatformPillar }) {
         </h3>
         <p className={cn("m-0 text-[15px] leading-[1.6]", dark ? "text-navy-text" : "text-muted")}>{body}</p>
         <ul className="m-0 mt-1.5 flex list-none flex-wrap gap-1.5 p-0" aria-label={`${title} features`}>
-          {points.map((point) => (
-            <li
-              key={point}
-              className={cn(
-                "rounded-full px-2.5 py-1 text-[12.5px]",
-                dark ? "bg-white/10 text-white" : "bg-brand-wash text-body",
-              )}
-            >
-              {point}
-            </li>
-          ))}
+          {points.map((point) => {
+            // In a partly-live area, the features you can use today stand out.
+            const live = livePoints.includes(point);
+            return (
+              <li
+                key={point}
+                className={cn(
+                  "rounded-full px-2.5 py-1 text-[12.5px]",
+                  live
+                    ? "bg-brand font-semibold text-white"
+                    : dark
+                      ? "bg-white/10 text-white"
+                      : "bg-brand-wash text-body",
+                )}
+              >
+                {point}
+                {live ? <span className="sr-only"> (live now)</span> : null}
+              </li>
+            );
+          })}
         </ul>
       </div>
     </li>

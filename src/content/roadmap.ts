@@ -15,13 +15,15 @@ export const roadmapSection: SectionCopy = {
 export const roadmapStages: { when: string; label: string; items: string[]; current?: boolean }[] = [
   {
     when: "Now",
-    label: "Live at launch",
+    label: "Live now",
     current: true,
     items: [
-      "AI check before sending",
-      "Smart Delay",
+      "AI check before sending, and Rewrite",
+      "Smart Delay and Send later",
       "Safe Send and Unsend (24 hours)",
+      "Chrome extension inside Gmail",
       "Your dashboard and read status",
+      "Signatures and a branded private page",
       "Gmail and Google Workspace",
     ],
   },
@@ -30,8 +32,7 @@ export const roadmapStages: { when: string; label: string; items: string[]; curr
     label: "Coming soon",
     items: [
       "Personalised outreach and follow-ups",
-      "Chrome extension inside Gmail",
-      "AI writing assistant",
+      "AI writing assistant: drafts and summaries",
       "Outlook and Microsoft 365",
     ],
   },
