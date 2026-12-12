@@ -5,6 +5,8 @@ export type LegalSection = {
   heading: string;
   paragraphs: string[];
   list?: string[];
+  /** Paragraphs that follow the list. */
+  after?: string[];
 };
 
 export type LegalDoc = {

@@ -55,6 +55,11 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
                 ))}
               </ul>
             ) : null}
+            {s.after?.map((p) => (
+              <p key={p} className="mt-3 mb-0 leading-relaxed text-body">
+                {p}
+              </p>
+            ))}
           </section>
         ))}
       </main>

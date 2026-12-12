@@ -3,6 +3,12 @@
 Short records of decisions that shape the codebase. Newest first. Add an entry whenever you make a
 choice a future engineer might question. Format: date, decision, why, consequences.
 
+## 2026-12-12: Privacy policy names who receives Google user data
+
+- **Why:** Google's verification review said the policy "does not state with whom you share, transfer, or disclose Google user data".
+- **Change:** the "Google user data" section now lists what we receive (name, email and profile picture; gmail.send), how it's used, and the only recipients: Google (Gmail API), the people the user emails, Supabase and Vercel as our processors, and authorities when the law requires. It also states no sale, no advertising, no data brokers and no AI/ML training on Google user data. Legal sections can now have paragraphs after their list (`after`).
+- **Also needed for the resubmission:** a new demo video (scopes expanded; every gmail.send feature, including Safe Send and the extension), plus test credentials. See the verification pack.
+
 ## 2026-12-10: Extension live, verification submitted, Next.js 16.4.6
 
 - **Chrome extension:** approved and published as **Unlisted** on 2026-12-07 (`site.chromeWebStoreUrl`). "Add to Chrome" sits as an optional, uncounted row at the end of Home's getting started, and as its own Settings section after the Gmail account. Go Public once Google approves the Gmail permission. Phase 3 is marked Live.

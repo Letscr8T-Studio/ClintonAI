@@ -44,6 +44,16 @@ redirect URI in Google and in Supabase. Decide when Supabase moves to Pro.
 Why a narrower scope won't do: `gmail.send` is already the narrowest scope that can send email as
 the user. `gmail.compose` would also allow reading drafts.
 
+## 2026-12-12: Google's first reply (fixed, resubmit)
+
+Google asked for three things. What we changed:
+
+1. **Privacy policy:** it didn't say with whom we share Google user data. The "Google user data" section now lists exactly what we receive, how it's used, and who receives it (Google's Gmail API, the people you email, Supabase, Vercel, authorities if required). It also says no sale, no advertising, no AI training.
+2. **Video:** must show **both consent screens with every scope expanded** ("Show all services" / the scope details), and **every feature that uses gmail.send**: Compose with Smart Delay, Send later, Safe Send, and Send with Clinton AI in the Chrome extension. Also say on camera why gmail.send is the narrowest scope.
+3. **Test credentials and step-by-step instructions**, in the reply and in Additional info.
+
+Before recording, remove any earlier grant at myaccount.google.com/permissions, so both consent screens appear.
+
 ## 4. Demo video (unlisted YouTube, 2 to 3 minutes, English)
 
 Record the screen in one take on tryclinton.com, with the browser's **address bar visible** the whole

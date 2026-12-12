@@ -4,7 +4,7 @@ import { legalEntity as who, type LegalDoc } from "./types";
 
 export const privacyPolicy: LegalDoc = {
   title: "Privacy policy",
-  updated: "8 December 2026",
+  updated: "12 December 2026",
   intro: `${who.name} helps you write, check and send email safely from your own Gmail. This page explains what we collect, why, who helps us run the service, how long we keep things, and your rights. ${who.name} is run by ${who.operator} (${who.country}).`,
   sections: [
     {
@@ -50,7 +50,19 @@ export const privacyPolicy: LegalDoc = {
       heading: "Google user data",
       paragraphs: [
         `${who.name}'s use and transfer to any other app of information received from Google APIs will adhere to the Google API Services User Data Policy, including the Limited Use requirements.`,
-        "We use Gmail access only to send the emails you ask us to send, from your own address. We do not read your inbox, use your Gmail data for advertising, sell it, or let people read it, except where you ask us to for support, for security, or where the law requires. You can disconnect Gmail at any time in Settings; we then revoke the access and delete the token.",
+        "What we receive from Google: your name, email address and profile picture when you sign in with Google (scopes: openid, email, profile), and, if you connect Gmail, permission to send email as you (gmail.send). We do not receive, read or store the contents of your mailbox: gmail.send can only send.",
+        "How we use it: your name and email address identify your account and appear as the sender of your emails; the Gmail permission is used only to send the emails you write and choose to send in Clinton AI, from your own address, at the time you choose (including Smart Delay, Send later and Safe Send). Nothing else.",
+        "With whom we share, transfer or disclose Google user data. Only these, and only to run the service for you:",
+      ],
+      list: [
+        "Google (Gmail API): the emails you send, so Gmail can deliver them from your address.",
+        "The people you email: they receive the email you chose to send them.",
+        "Supabase (our database and sign-in provider): stores your name, email address and the Gmail token, encrypted, on our behalf.",
+        "Vercel (our hosting provider): runs the app that sends your email, on our behalf.",
+        "Authorities, only if the law requires it.",
+      ],
+      after: [
+        "We do not sell Google user data, use it for advertising, or transfer it to data brokers or information resellers. We do not use Google user data to develop, improve or train generalised AI or machine-learning models. No person at Clinton AI reads it, except with your permission for support, for security investigations, or where the law requires. You can disconnect Gmail at any time in Settings; we then revoke the access with Google and delete the token.",
       ],
     },
     {
