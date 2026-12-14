@@ -1,13 +1,15 @@
 import { lastActive, stageOf } from "@/lib/owner-users";
 import { timeAgo } from "@/lib/time";
 import type { AppUser } from "@/types/owner-users";
+import { planPassCopy } from "@/content/owner";
 import { card } from "../styles";
+import { PlanCell } from "./PlanCell";
 
 const th = "px-3 py-2.5 text-left text-xs font-semibold whitespace-nowrap text-muted";
 const td = "px-3 py-3 align-top text-sm whitespace-nowrap";
 const num = `${td} text-right tabular-nums`;
 
-/** Everyone who signed up, newest first: who they are, how far they got, and how much they use it. */
+/** Everyone who signed up, newest first: who they are, their plan, how far they got, and how much they use it. */
 export function UsersTable({ users, now }: { users: AppUser[]; now: number }) {
   if (!users.length) {
     return <p className={`${card} mt-4 p-6 text-sm text-muted`}>Nobody has signed up to the app yet.</p>;
@@ -29,6 +31,9 @@ export function UsersTable({ users, now }: { users: AppUser[]; now: number }) {
             <tr>
               <th scope="col" className={th}>
                 Person
+              </th>
+              <th scope="col" className={th}>
+                {planPassCopy.column}
               </th>
               <th scope="col" className={th}>
                 Stage
@@ -65,6 +70,9 @@ export function UsersTable({ users, now }: { users: AppUser[]; now: number }) {
                 <td className={td}>
                   <span className="block font-semibold text-ink">{u.name || u.email.split("@")[0]}</span>
                   <span className="block text-xs text-muted">{u.email}</span>
+                </td>
+                <td className={td}>
+                  <PlanCell user={u} now={now} />
                 </td>
                 <td className={td}>{stageOf(u)}</td>
                 <td className={`${td} text-muted`}>

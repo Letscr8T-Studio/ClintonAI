@@ -1,7 +1,7 @@
 import "server-only";
 import { NextResponse } from "next/server";
 import type { z } from "zod";
-import { MESSAGES, type ApiResult } from "@/lib/validation/waitlist";
+import { MESSAGES, type ApiResult } from "@/lib/validation/api";
 
 // Small helpers so every API route answers in the same { ok, error } shape.
 

@@ -88,10 +88,8 @@ for (const old of ["ADMIN_EMAILS", "ADMIN_PASSWORD", "ADMIN_SESSION_SECRET"])
 if (env.AI_PROVIDER === "avari") {
   if (!env.AVARI_MODEL) warnings.push("AVARI_MODEL not set: avari-lite is used.");
 } else if (!env.OPENAI_MODEL) warnings.push("OPENAI_MODEL not set: gpt-5.4-mini is used.");
-if (!env.NEXT_PUBLIC_TALLY_FORM_ID)
-  warnings.push("NEXT_PUBLIC_TALLY_FORM_ID not set: the waitlist survey won't open.");
-if (!env.TALLY_SIGNING_SECRET)
-  warnings.push("TALLY_SIGNING_SECRET not set: survey answers won't be recorded.");
+for (const old of ["NEXT_PUBLIC_TALLY_FORM_ID", "TALLY_SIGNING_SECRET"])
+  if (env[old]) warnings.push(`${old} is no longer used (the waitlist is gone): remove it.`);
 if (!env.NEXT_PUBLIC_SENTRY_DSN)
   warnings.push("NEXT_PUBLIC_SENTRY_DSN not set: errors won't be reported (launch checklist item).");
 else if (!env.SENTRY_AUTH_TOKEN || !env.SENTRY_ORG || !env.SENTRY_PROJECT)

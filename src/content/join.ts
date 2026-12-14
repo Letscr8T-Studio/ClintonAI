@@ -42,22 +42,3 @@ export const joinStatusCards: {
     tilt: "rotate(-1deg)",
   },
 ];
-
-/** Copy for the waitlist form and its states. */
-export const waitlistCopy = {
-  storageKey: "clinton-waitlist-email",
-  /** Key used before the rename, still read so returning visitors stay recognised. */
-  legacyStorageKey: "unsend-waitlist-email",
-  label: "Your email",
-  placeholder: "you@company.com",
-  submit: "Join the waitlist",
-  submitting: "Joining…",
-  joined: "You're on the list. Want to skip the line?",
-  surveyed: "Thanks! You're at the front of the line.",
-  surveyCta: "Get priority access",
-  errors: {
-    invalid: "That email doesn't look right. Try again?",
-    network: "Couldn't reach the server. Check your connection and try again.",
-    generic: "Something went wrong. Please try again.",
-  },
-};

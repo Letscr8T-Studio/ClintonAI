@@ -36,4 +36,8 @@ export type AppUser = {
   lastSentAt: string | null;
   hasBrand: boolean;
   hasSignature: boolean;
+  /** The plan as stored, when a given plan ends (null: no end) and why it was given. */
+  plan: string;
+  planUntil: string | null;
+  planNote: string | null;
 };

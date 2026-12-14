@@ -6,17 +6,25 @@ import { POST as attachments, DELETE as removeAttachment } from "../attachments/
 import { POST } from "./route";
 
 const USER = "11111111-1111-4111-8111-111111111111";
-const m = vi.hoisted(() => ({ rewrite: vi.fn(), can: vi.fn(), upload: vi.fn(), remove: vi.fn() }));
+const m = vi.hoisted(() => ({
+  rewrite: vi.fn(),
+  can: vi.fn(),
+  upload: vi.fn(),
+  remove: vi.fn(),
+  allowance: vi.fn(),
+}));
 let seq = 0;
 vi.mock("@/server/auth/user", () => ({
   getCurrentUser: async () => ({ id: USER, email: `u${++seq}@x.co` }),
 }));
 vi.mock("@/server/ai/rewrite", () => ({ rewriteEmail: m.rewrite, canRewrite: m.can }));
+vi.mock("@/server/usage/service", () => ({ takeAllowance: m.allowance }));
 vi.mock("@/server/emails/attachments", () => ({ createUpload: m.upload, removeAttachments: m.remove }));
 
 beforeEach(() => {
   Object.values(m).forEach((fn) => fn.mockReset());
   m.can.mockReturnValue(true);
+  m.allowance.mockResolvedValue({ allowed: true, used: 1, limit: 10, plan: "free" });
 });
 
 describe("POST /api/rewrite", () => {
@@ -44,6 +52,16 @@ describe("POST /api/rewrite", () => {
     expect((await POST(jsonRequest("http://localhost/api/rewrite", { body: " ", mode: "fix" }))).status).toBe(
       400,
     );
+  });
+});
+
+describe("POST /api/rewrite limits", () => {
+  it("refuses past the month's free rewrites, without calling the model", async () => {
+    m.allowance.mockResolvedValue({ allowed: false, used: 10, limit: 10, plan: "free" });
+    const res = await POST(jsonRequest("http://localhost/api/rewrite", { body: "Hi", mode: "fix" }));
+    expect(res.status).toBe(402);
+    expect((await res.json()).error).toMatch(/10 free rewrites/);
+    expect(m.rewrite).not.toHaveBeenCalled();
   });
 });
 

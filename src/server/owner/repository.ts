@@ -2,7 +2,7 @@ import "server-only";
 import type { AppStats, AppUser, SentDay } from "@/types/owner-users";
 import { getSupabaseAdmin } from "@/server/supabase";
 
-// Founders console data about app users (not the waitlist). Service role: callers must have
+// Founders console data about app users. Service role: callers must have
 // passed requireAdmin() first. Counts and dates only, from owner_users().
 
 /** Emails sent per Lagos day since `since`, for the Overview charts. */
@@ -50,5 +50,8 @@ export async function listAppUsers(): Promise<AppUser[]> {
     lastSentAt: r.last_sent_at,
     hasBrand: r.has_brand,
     hasSignature: r.has_signature,
+    plan: r.plan,
+    planUntil: r.plan_until,
+    planNote: r.plan_note,
   }));
 }

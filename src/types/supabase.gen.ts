@@ -303,6 +303,9 @@ export type Database = {
           display_name: string | null;
           onboarded_at: string | null;
           open_tracking: boolean;
+          plan: string;
+          plan_note: string | null;
+          plan_until: string | null;
           signature: string | null;
           updated_at: string;
           user_id: string;
@@ -315,6 +318,9 @@ export type Database = {
           display_name?: string | null;
           onboarded_at?: string | null;
           open_tracking?: boolean;
+          plan?: string;
+          plan_note?: string | null;
+          plan_until?: string | null;
           signature?: string | null;
           updated_at?: string;
           user_id: string;
@@ -326,6 +332,9 @@ export type Database = {
           display_name?: string | null;
           onboarded_at?: string | null;
           open_tracking?: boolean;
+          plan?: string;
+          plan_note?: string | null;
+          plan_until?: string | null;
           signature?: string | null;
           updated_at?: string;
           user_id?: string;
@@ -443,6 +452,31 @@ export type Database = {
             referencedColumns: ["id"];
           },
         ];
+      };
+      usage_events: {
+        Row: {
+          account_key: string;
+          created_at: string;
+          kind: string;
+          period: string;
+          ref: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          account_key: string;
+          created_at?: string;
+          kind: string;
+          period: string;
+          ref: string;
+        };
+        Update: {
+          account_key?: string;
+          created_at?: string;
+          kind?: string;
+          period?: string;
+          ref?: string;
+        };
+        Relationships: [];
       };
       waitlist: {
         Row: {
@@ -607,6 +641,9 @@ export type Database = {
           mistakes_caught: number;
           name: string;
           onboarded_at: string;
+          plan: string;
+          plan_note: string;
+          plan_until: string;
           safe_sends: number;
           signed_up_at: string;
           user_id: string;
@@ -629,6 +666,20 @@ export type Database = {
         }[];
       };
       stale_attachments: { Args: { p_limit?: number }; Returns: string[] };
+      usage_summary: {
+        Args: { p_account_key: string };
+        Returns: {
+          kind: string;
+          used: number;
+        }[];
+      };
+      usage_take: {
+        Args: { p_account_key: string; p_kind: string; p_limit: number; p_ref: string };
+        Returns: {
+          allowed: boolean;
+          used: number;
+        }[];
+      };
     };
     Enums: {
       account_status: "active" | "revoked" | "error";

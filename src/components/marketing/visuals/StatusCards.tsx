@@ -1,7 +1,7 @@
 import { Chip } from "@/components/ui/Chip";
 import { joinStatusCards } from "@/content/join";
 
-/** Stack of email status cards beside the waitlist form. Decorative. */
+/** Stack of email status cards beside the closing call to action. Decorative. */
 export function StatusCards() {
   return (
     <ul aria-hidden="true" className="anim-stagger m-0 flex list-none flex-col items-center gap-3 p-0">

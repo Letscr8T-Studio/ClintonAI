@@ -12,9 +12,11 @@ const m = vi.hoisted(() => ({
   cancel: vi.fn(),
   sendNow: vi.fn(),
   edit: vi.fn(),
+  allowance: vi.fn(),
 }));
 vi.mock("@/server/auth/user", () => ({ getCurrentUser: m.user }));
 vi.mock("@/server/profiles/repository", () => ({ getProfile: m.profile }));
+vi.mock("@/server/usage/service", () => ({ takeAllowance: m.allowance }));
 vi.mock("@/server/emails/service", () => ({
   queueEmail: m.queue,
   cancelEmail: m.cancel,
@@ -35,6 +37,20 @@ beforeEach(() => {
   m.user.mockResolvedValue({ id: `u${++seq}`, email: "ada@example.com" });
   m.profile.mockResolvedValue({ default_delay_seconds: 600 });
   m.queue.mockResolvedValue({ id: ID, sendAt: new Date("2026-10-30T10:10:00Z") });
+  m.allowance.mockResolvedValue({ allowed: true, used: 1, limit: 3, plan: "free" });
+});
+
+describe("POST /api/emails Safe Send limit", () => {
+  it("counts Safe Send emails, and past the limit refuses Safe Send but not normal email", async () => {
+    m.allowance.mockResolvedValue({ allowed: false, used: 3, limit: 3, plan: "free" });
+    const refused = await queue(jsonRequest("http://localhost/api/emails", { ...draft, safeSend: true }));
+    expect(refused.status).toBe(402);
+    expect((await refused.json()).error).toMatch(/3 free Safe Sends/);
+    expect(m.queue).not.toHaveBeenCalled();
+    const normal = await queue(jsonRequest("http://localhost/api/emails", draft));
+    expect(normal.status).toBe(200);
+    expect(m.allowance).toHaveBeenCalledTimes(1);
+  });
 });
 
 describe("POST /api/emails", () => {

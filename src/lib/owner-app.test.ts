@@ -24,6 +24,9 @@ const user = (over: Partial<AppUser> = {}): AppUser => ({
   lastSentAt: null,
   hasBrand: false,
   hasSignature: false,
+  plan: "free",
+  planUntil: null,
+  planNote: null,
   ...over,
 });
 

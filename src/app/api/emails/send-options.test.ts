@@ -14,6 +14,9 @@ vi.mock("@/server/auth/user", () => ({
 }));
 vi.mock("@/server/profiles/repository", () => ({ getProfile: async () => ({ default_delay_seconds: 0 }) }));
 vi.mock("@/server/emails/service", () => ({ queueEmail: m.queue, sendNow: m.sendNow }));
+vi.mock("@/server/usage/service", () => ({
+  takeAllowance: async () => ({ allowed: true, used: 1, limit: 3, plan: "free" }),
+}));
 
 const draft = { to: ["dami@x.co"], bcc: ["boss@me.co"], subject: "Deck", body: "Attached." };
 const file = (folder = USER) => ({

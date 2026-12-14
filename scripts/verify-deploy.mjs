@@ -69,17 +69,12 @@ await check("signed-in pages send visitors to sign in", async () => {
   }
   return null;
 });
-await check("founders export refuses visitors", async () =>
-  expect((await get("/api/owner/export")).status === 401, "export not 401"),
+await check("founders plan API refuses visitors", async () =>
+  expect((await get("/api/owner/plan", { method: "POST", body: "{}" })).status === 401, "plan API not 401"),
 );
 await check("dispatcher refuses calls without the secret", async () =>
   expect((await get("/api/cron/dispatch", { method: "POST" })).status === 401, "dispatcher not 401"),
 );
-await check("Tally webhook refuses unsigned calls", async () => {
-  const res = await get("/api/webhooks/tally", { method: "POST", body: "{}" });
-  if (res.status === 503) return "TALLY_SIGNING_SECRET isn't set in Vercel";
-  return expect(res.status === 401, `status ${res.status}`);
-});
 await check("Likely opened pixel answers with an image", async () => {
   const res = await get(`/api/o/${"x".repeat(43)}`);
   return expect(

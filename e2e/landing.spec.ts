@@ -83,7 +83,7 @@ test.describe("Platform", () => {
   }) => {
     await page.goto("/owner/dashboard");
     await expect(page).toHaveURL(/\/login\?next=%2Fowner/);
-    expect((await request.get("/api/owner/export")).status()).toBe(401);
+    expect((await request.post("/api/owner/plan", { data: {} })).status()).toBe(401);
     expect((await request.get("/owner/mfa")).url()).toContain("/login");
   });
 });

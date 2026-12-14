@@ -1,11 +1,14 @@
 import { NextResponse } from "next/server";
 import { emailActionErrors as errors } from "@/content/app/outbox";
+import { usageCopy } from "@/content/app/usage";
+import { formatReset } from "@/lib/plans";
 import { queueRequestSchema, scheduleError } from "@/lib/validation/compose";
 import { getCurrentUser } from "@/server/auth/user";
 import { queueEmail, sendNow } from "@/server/emails/service";
 import { fail, parseJson } from "@/server/http";
 import { getProfile } from "@/server/profiles/repository";
 import { createRateLimiter } from "@/server/rate-limit";
+import { takeAllowance } from "@/server/usage/service";
 
 /** 20 emails per user per minute. */
 const limiter = createRateLimiter({ name: "emails", max: 20, windowMs: 60_000 });
@@ -26,6 +29,11 @@ export async function POST(request: Request) {
   const scheduledAt = sendAt ? new Date(sendAt) : null;
   const tooSoon = scheduledAt ? scheduleError(scheduledAt) : null;
   if (tooSoon) return fail(tooSoon, 400);
+  // Safe Send is counted per email. At the limit the user can still send it normally.
+  if (rest.safeSend) {
+    const allowance = await takeAllowance(user, "safe_send");
+    if (!allowance.allowed) return fail(usageCopy.safeSendLimit(allowance.limit, formatReset()), 402);
+  }
 
   try {
     const delay = delaySeconds ?? (await getProfile(user.id))?.default_delay_seconds ?? 300;

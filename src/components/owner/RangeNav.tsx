@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { cn } from "@/lib/cn";
-import { RANGES, type Range } from "@/types/waitlist";
+import { RANGES, type Range } from "@/lib/range";
 
 /** The 7 / 30 / 90 day switcher above the Overview charts. One range for the whole page. */
 export function RangeNav({ range, label = "Chart range" }: { range: Range; label?: string }) {

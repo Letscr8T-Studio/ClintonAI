@@ -6,16 +6,19 @@ import { BrandSetting } from "@/components/app/settings/BrandSetting";
 import { DelaySetting } from "@/components/app/settings/DelaySetting";
 import { NameSetting } from "@/components/app/settings/NameSetting";
 import { OpenTrackingSetting } from "@/components/app/settings/OpenTrackingSetting";
+import { PlanUsage } from "@/components/app/settings/PlanUsage";
 import { PrivacySummary } from "@/components/app/settings/PrivacySummary";
 import { SettingsSection } from "@/components/app/settings/SettingsSection";
 import { SignatureSetting } from "@/components/app/settings/SignatureSetting";
 import { brandCopy } from "@/content/app/brand";
 import { extensionCopy } from "@/content/app/extension";
 import { settingsCopy as copy } from "@/content/app/settings";
+import { planCopy } from "@/content/app/usage";
 import { listAccounts } from "@/server/accounts/repository";
 import { requireProfile } from "@/server/auth/user";
 import { getBrand } from "@/server/brand/repository";
 import { getTheme } from "@/server/theme";
+import { getUsageReport } from "@/server/usage/service";
 
 export const metadata: Metadata = { title: "Settings" };
 
@@ -25,7 +28,7 @@ export default async function SettingsPage() {
     listAccounts(),
     getTheme(),
   ]);
-  const brand = await getBrand(user.id);
+  const [brand, usage] = await Promise.all([getBrand(user.id), getUsageReport(user)]);
   const sender = accounts.find((a) => a.status === "active")?.email ?? user.email;
 
   return (
@@ -36,6 +39,10 @@ export default async function SettingsPage() {
         </h1>
         <p className="mt-2 mb-0 max-w-[560px] text-muted">{copy.body}</p>
       </header>
+
+      <SettingsSection id={planCopy.id} title={planCopy.title} body={planCopy.body} delay={40}>
+        <PlanUsage plan={usage.plan} items={usage.items} />
+      </SettingsSection>
 
       <SettingsSection id={copy.delay.id} title={copy.delay.title} body={copy.delay.body} delay={60}>
         <DelaySetting initialSeconds={profile.default_delay_seconds} />

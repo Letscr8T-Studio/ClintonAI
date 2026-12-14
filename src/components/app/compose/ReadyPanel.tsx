@@ -46,6 +46,11 @@ export function ReadyPanel({ state, send }: { state: CheckState; send: SendContr
         <p className="mt-1.5 mb-0 text-sm text-on-brand">
           {reviewed ? copy.readyAfterReview : copy.readyBody}
         </p>
+        {state.notice ? (
+          <p className="mt-3 mb-0 rounded-xl bg-white/10 px-3.5 py-2.5 text-[13px] text-on-brand">
+            {state.notice}
+          </p>
+        ) : null}
 
         {send.scheduledFor ? (
           <p className="mt-5 mb-0 rounded-2xl bg-white/10 px-4 py-3 text-sm font-semibold">

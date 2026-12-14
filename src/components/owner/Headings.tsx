@@ -42,6 +42,6 @@ export function SectionTitle({ title, sub, href, cta = "View all" }: SectionTitl
 }
 
 /** Empty-state line used inside cards. */
-export function Empty({ children = "No signups yet." }: { children?: ReactNode }) {
+export function Empty({ children = "Nothing yet." }: { children?: ReactNode }) {
   return <p className="text-sm text-muted">{children}</p>;
 }

@@ -20,9 +20,9 @@ describe("buildCsp", () => {
     expect(scripts).not.toContain("'unsafe-eval'");
   });
 
-  it("allows only what the product uses: Supabase uploads and sign-in, the Tally survey", () => {
-    expect(directive(csp, "connect-src")).toEqual(["'self'", "https://proj.supabase.co", "https://tally.so"]);
-    expect(directive(csp, "frame-src")).toEqual(["https://tally.so"]);
+  it("allows only what the product uses: Supabase uploads and sign-in, no third-party frames", () => {
+    expect(directive(csp, "connect-src")).toEqual(["'self'", "https://proj.supabase.co"]);
+    expect(directive(csp, "frame-src")).toEqual(["'none'"]);
     expect(directive(csp, "form-action")).toContain("https://accounts.google.com");
   });
 

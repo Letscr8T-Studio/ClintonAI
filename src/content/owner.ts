@@ -3,7 +3,7 @@
 export const mfaCopy = {
   title: "One more step",
   enrollBody:
-    "The founders console holds everyone's waitlist details, so it needs a code from an authenticator app (Google Authenticator, 1Password, Authy…) as well as your sign-in.",
+    "The founders console holds every user's account details, so it needs a code from an authenticator app (Google Authenticator, 1Password, Authy…) as well as your sign-in.",
   verifyBody: "Enter the 6-digit code from your authenticator app.",
   start: "Set up my authenticator",
   starting: "Preparing…",
@@ -18,4 +18,29 @@ export const mfaCopy = {
   failed: "That didn't work. Refresh the page and try again.",
   notNeeded: "You don't need this step. Refresh the page.",
   signOut: "Sign out",
+};
+
+/** Founders console → Users → Plan: give someone Pro or Business (a pass), or put them back on Free. */
+export const planPassCopy = {
+  column: "Plan",
+  names: { free: "Free", pro: "Pro", business: "Business" },
+  until: (date: string) => `until ${date}`,
+  noEnd: "no end date",
+  ended: "pass ended",
+  change: "Change",
+  changeFor: (who: string) => `Change plan for ${who}`,
+  planLabel: "Plan",
+  lengthLabel: "For",
+  lengths: [
+    { label: "30 days", days: 30 },
+    { label: "90 days", days: 90 },
+    { label: "1 year", days: 365 },
+    { label: "No end date", days: null },
+  ],
+  noteLabel: "Why (optional)",
+  notePlaceholder: "Team member",
+  save: "Save",
+  saving: "Saving…",
+  cancel: "Cancel",
+  failed: "Couldn't change the plan. Please try again.",
 };

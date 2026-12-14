@@ -119,9 +119,3 @@ export function getGoogleEnv() {
   if (!parsed.success) throw new EnvError("Google OAuth", parsed.error);
   return { clientId: parsed.data.GOOGLE_CLIENT_ID, clientSecret: parsed.data.GOOGLE_CLIENT_SECRET };
 }
-
-/** Tally's webhook signing secret (Form → Integrations → Webhooks), or null until it's set. */
-export function getTallySigningSecret(): string | null {
-  const secret = process.env.TALLY_SIGNING_SECRET?.trim();
-  return secret ? secret : null;
-}

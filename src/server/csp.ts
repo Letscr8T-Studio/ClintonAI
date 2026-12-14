@@ -4,7 +4,6 @@ import "server-only";
 // nonce ('strict-dynamic' lets Next.js's own trusted scripts load their chunks), so injected
 // scripts can't run. Everything else is limited to what we actually use.
 
-const TALLY = "https://tally.so";
 const GOOGLE_SIGN_IN = "https://accounts.google.com";
 
 type Options = {
@@ -19,19 +18,13 @@ export function buildCsp({ nonce, supabaseUrl, dev = false }: Options): string {
   const supabase = supabaseUrl ? [new URL(supabaseUrl).origin] : [];
   const directives: Record<string, string[]> = {
     "default-src": ["'self'"],
-    "script-src": [
-      "'self'",
-      `'nonce-${nonce}'`,
-      "'strict-dynamic'",
-      TALLY,
-      ...(dev ? ["'unsafe-eval'"] : []),
-    ],
-    // React style attributes (and the Tally popup) need inline styles; styles can't run code.
-    "style-src": ["'self'", "'unsafe-inline'", TALLY],
-    "img-src": ["'self'", "data:", "blob:", TALLY],
+    "script-src": ["'self'", `'nonce-${nonce}'`, "'strict-dynamic'", ...(dev ? ["'unsafe-eval'"] : [])],
+    // React style attributes need inline styles; styles can't run code.
+    "style-src": ["'self'", "'unsafe-inline'"],
+    "img-src": ["'self'", "data:", "blob:"],
     "font-src": ["'self'", "data:"],
-    "connect-src": ["'self'", ...supabase, TALLY, ...(dev ? ["ws:"] : [])],
-    "frame-src": [TALLY],
+    "connect-src": ["'self'", ...supabase, ...(dev ? ["ws:"] : [])],
+    "frame-src": ["'none'"],
     "frame-ancestors": ["'none'"],
     // Sign-in posts to our server, which redirects on to Supabase and Google.
     "form-action": ["'self'", ...supabase, GOOGLE_SIGN_IN],

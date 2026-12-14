@@ -16,7 +16,7 @@ export type CheckState = {
   modelUsed: boolean;
   /** The email changed after the check; the result no longer describes it. */
   stale: boolean;
-  /** Shown when the server check failed and only the in-browser rules ran. */
+  /** Shown when only the rules ran: the server check failed, or the month's AI checks are used. */
   notice: string | null;
 };
 
@@ -30,7 +30,7 @@ const initial: CheckState = {
 };
 
 type CheckResponse =
-  | { ok: true; findings: Finding[]; modelUsed: boolean; checkId: string | null }
+  | { ok: true; findings: Finding[]; modelUsed: boolean; checkId: string | null; notice?: string | null }
   | { ok: false; error: string };
 
 /** What every check while writing this email found, for the dashboard (counts and ids only). */
@@ -67,7 +67,7 @@ export function useComposeCheck() {
       });
       const json = (await res.json()) as CheckResponse;
       if (json.ok) {
-        next = settle(json.findings, json.modelUsed, null);
+        next = settle(json.findings, json.modelUsed, json.notice ?? null);
         if (json.checkId) history.current.checkIds.push(json.checkId);
       } else if (res.status === 429)
         next = settle(toRuleFindings(runRules(draft), describeHit), false, json.error);

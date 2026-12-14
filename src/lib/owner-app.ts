@@ -1,6 +1,6 @@
 import { DAY_MS, lagosDay } from "@/lib/time";
 import type { AppStats, AppUser, SentDay } from "@/types/owner-users";
-import type { Range } from "@/types/waitlist";
+import type { Range } from "@/lib/range";
 
 // The founders console Overview for the app: headline numbers, rates and daily series. Pure, so
 // it's tested without a database. Days are Lagos calendar days, like the rest of the console.

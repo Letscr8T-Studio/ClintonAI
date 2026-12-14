@@ -7,7 +7,6 @@ import type { Database, Enums, Tables } from "./supabase.gen";
 
 export type { Database, Enums, Tables };
 
-export type WaitlistRow = Tables<"waitlist">;
 export type Profile = Tables<"profiles">;
 export type ConnectedAccount = Tables<"connected_accounts">;
 export type EmailRow = Tables<"emails">;

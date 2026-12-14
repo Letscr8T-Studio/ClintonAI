@@ -91,13 +91,12 @@ src/
   components/
     ui/           Design-system primitives, no business copy
     marketing/    Landing page: layout/, sections/, visuals/ (illustrations)
-    waitlist/     Waitlist form + hook
     owner/        Founders console UI
     app/          Signed-in product UI (shell, sign-in, onboarding, home, gmail, compose, outbox)
     seo/          Structured data
   content/        All marketing copy and sample data (typed)
   config/         Brand + site config (names, URLs, palette)
-  lib/            Pure, isomorphic helpers (email, time, validation, browser, tally)
+  lib/            Pure, isomorphic helpers (email, time, validation, browser, plans)
   server/         Server-only: env, Supabase client, auth, rate limit, repositories
   styles/         tokens.css, base.css, keyframes.css, animations.css
   types/          Shared types, including the Supabase Database type

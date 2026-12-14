@@ -1,10 +1,15 @@
-import { render, screen, within } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { summarizeUsers } from "@/lib/owner-users";
 import { a11yViolations } from "@/test/a11y";
 import type { AppUser } from "@/types/owner-users";
 import { UsersSummary } from "./UsersSummary";
 import { UsersTable } from "./UsersTable";
+
+const refresh = vi.fn();
+vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
+
+afterEach(() => vi.unstubAllGlobals());
 
 const NOW = Date.parse("2026-12-01T12:00:00Z");
 const ada: AppUser = {
@@ -26,6 +31,9 @@ const ada: AppUser = {
   lastSentAt: "2026-12-01T09:00:00Z",
   hasBrand: true,
   hasSignature: true,
+  plan: "free",
+  planUntil: null,
+  planNote: null,
 };
 
 describe("Users page", () => {
@@ -43,6 +51,30 @@ describe("Users page", () => {
     expect(within(row).getByText("ada@gmail.com")).toBeInTheDocument();
     expect(within(row).getByText("Signature · Branded page")).toBeInTheDocument();
     expect(await a11yViolations(container)).toEqual([]);
+  });
+
+  it("shows a pass and when it ends, and a lapsed pass as ended", () => {
+    const pro = { ...ada, plan: "pro", planUntil: "2027-01-14T00:00:00Z", planNote: "Team member" };
+    const lapsed = { ...ada, id: "u2", name: "Ben", plan: "pro", planUntil: "2026-11-01T00:00:00Z" };
+    render(<UsersTable users={[pro, lapsed]} now={NOW} />);
+    const row = screen.getByRole("row", { name: /Ada Obi/ });
+    expect(within(row).getByText("Pro")).toBeInTheDocument();
+    expect(within(row).getByText(/until 14 Jan 2027/)).toBeInTheDocument();
+    expect(within(row).getByText("Team member")).toBeInTheDocument();
+    expect(within(screen.getByRole("row", { name: /Ben/ })).getByText(/pass ended/)).toBeInTheDocument();
+  });
+
+  it("gives someone Pro from the table, then refreshes the list", async () => {
+    const fetchMock = vi.fn(async () => new Response(JSON.stringify({ ok: true })));
+    vi.stubGlobal("fetch", fetchMock);
+    render(<UsersTable users={[ada]} now={NOW} />);
+    fireEvent.click(screen.getByRole("button", { name: "Change plan for ada@obi.studio" }));
+    fireEvent.change(screen.getByLabelText("For"), { target: { value: "2" } });
+    fireEvent.change(screen.getByLabelText("Why (optional)"), { target: { value: "Partner" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    await waitFor(() => expect(refresh).toHaveBeenCalled());
+    const body = JSON.parse((fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1].body as string);
+    expect(body).toEqual({ userId: "u1", plan: "pro", days: 365, note: "Partner" });
   });
 
   it("says so when nobody has signed up yet", () => {

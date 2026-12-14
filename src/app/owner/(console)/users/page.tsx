@@ -9,7 +9,7 @@ import { listAppUsers } from "@/server/owner/repository";
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Users" };
 
-/** Everyone who signed up to the app (the waitlist is under Signups). */
+/** Everyone who signed up to the app, and the plan each one is on. */
 export default async function UsersPage() {
   await requireAdmin("view users");
   const users = await listAppUsers();

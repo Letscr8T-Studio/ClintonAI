@@ -4,7 +4,7 @@ import { legalEntity as who, type LegalDoc } from "./types";
 
 export const privacyPolicy: LegalDoc = {
   title: "Privacy policy",
-  updated: "12 December 2026",
+  updated: "14 December 2026",
   intro: `${who.name} helps you write, check and send email safely from your own Gmail. This page explains what we collect, why, who helps us run the service, how long we keep things, and your rights. ${who.name} is run by ${who.operator} (${who.country}).`,
   sections: [
     {
@@ -92,7 +92,7 @@ export const privacyPolicy: LegalDoc = {
       id: "retention",
       heading: "How long we keep things",
       paragraphs: [
-        "Email text and attachments: until the email leaves or is cancelled. If an email couldn't be sent, its text stays encrypted for at most 7 days so you can try again or edit it (its attachments are deleted at once; others you didn't send: at most 24 hours). Safe Send content: at most 24 hours. Your email history (subjects, recipients, status) and account: until you delete your account. Error reports: at most 90 days. Waitlist entries: until launch, or until you ask us to remove you.",
+        "Email text and attachments: until the email leaves or is cancelled. If an email couldn't be sent, its text stays encrypted for at most 7 days so you can try again or edit it (its attachments are deleted at once; others you didn't send: at most 24 hours). Safe Send content: at most 24 hours. Your email history (subjects, recipients, status) and account: until you delete your account. Error reports: at most 90 days. Monthly usage counts (how many Safe Sends, AI checks and rewrites you used, stored against a one-way fingerprint of your sign-in email, never your email text): this month and last month only, kept even if you delete your account so the monthly free limits work. Waitlist entries: until launch, or until you ask us to remove you.",
       ],
     },
     {

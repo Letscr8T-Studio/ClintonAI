@@ -1,6 +1,6 @@
 import type { Series } from "@/lib/owner-app";
 import { longDay, shortDay } from "@/lib/time";
-import type { Range } from "@/types/waitlist";
+import type { Range } from "@/lib/range";
 import { BarChart } from "../BarChart";
 import { Delta } from "../Indicators";
 import { card } from "../styles";

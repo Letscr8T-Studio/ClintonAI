@@ -4,12 +4,10 @@
 
 | Variable                                              | Scope  | Required   | Purpose                                                                                                                        |
 | ----------------------------------------------------- | ------ | ---------- | ------------------------------------------------------------------------------------------------------------------------------ |
-| `TALLY_SIGNING_SECRET`                                | server | webhook    | Tally form → Integrations → Webhooks → signing secret. Unset: `/api/webhooks/tally` answers 503                                |
 | `NEXT_PUBLIC_SENTRY_DSN`                              | public | errors     | Sentry project DSN. Unset: Sentry is off                                                                                       |
 | `SENTRY_ORG` / `SENTRY_PROJECT` / `SENTRY_AUTH_TOKEN` | build  | errors     | Source map upload on build (Vercel only). Never sent to the browser                                                            |
 | `RATE_LIMIT_STORE`                                    | server | limits     | Leave unset (limits shared through the database). `memory` is for unit tests only                                              |
 | `NEXT_PUBLIC_SITE_URL`                                | public | prod       | Canonical URL, sitemap, social cards. Default `https://tryclinton.com`                                                         |
-| `NEXT_PUBLIC_TALLY_FORM_ID`                           | public | yes        | Tally survey form ID (`tally.so/r/XXXXXX`)                                                                                     |
 | `NEXT_PUBLIC_SUPABASE_URL`                            | public | app        | Supabase URL for user sign-in. Local: `http://127.0.0.1:54721`                                                                 |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`                | public | app        | Publishable key (`sb_publishable_…`); RLS protects the data. Set at **build** time                                             |
 | `SUPABASE_URL`                                        | server | yes        | Supabase project URL                                                                                                           |
@@ -92,16 +90,17 @@ Flow: `/login` → server action `signInWithGoogle` → Google → Supabase Auth
 (exchanges the code, sets cookies) → `/dashboard`, or `/onboarding` until it is finished. `src/proxy.ts`
 refreshes the session on app routes.
 
-**Tally:** add a Hidden field block named exactly `email`; remove the visible email question; publish
-and copy the form ID.
-
 ## Founders console
 
 `/owner` (not linked from the site). Founders sign in with the normal Google sign-in, must be in
 the `admins` table, and must pass a second step with an authenticator app (TOTP MFA). Every visit
-and export is written to `admin_access_log`. Pages: Overview (`/owner/dashboard`), Users (everyone
-who signed up to the app: activation funnel, per-person counts from `owner_users()`, never email
-content), Signups (the waitlist: search, filter, CSV export), Analytics (sources, weekday, hour; Lagos time).
+and export is written to `admin_access_log`. Pages: Overview (`/owner/dashboard`: app users,
+sending, Safe Send, mistakes caught) and Users (`/owner/users`: everyone who signed up, the activation
+funnel, per-person counts from `owner_users()`, never email content, and each person's **plan**).
+
+- **Give someone Pro (a pass):** Users → the person's Plan → Change → Pro or Business, for 30 days,
+  90 days, 1 year or no end date, with an optional note ("Team member"). Free takes it back. After the
+  end date the account is Free again automatically. Every change is logged.
 
 - **Add a founder:** they sign in to the product once, then `npm run admin:add -- them@example.com`
   (hosted: run the script with that project's `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY`).

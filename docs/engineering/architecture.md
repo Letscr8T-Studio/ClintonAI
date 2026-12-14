@@ -52,8 +52,6 @@ types/        Shared types (Database schema type, domain types).
 ```
 
 Dependency direction: `app → components → (content, config, lib, types)` and `app → server → (lib, types)`.
-`server/waitlist/analytics.ts` and `csv.ts` are pure (no `server-only`) so they can be unit-tested,
-but they are still only imported from server code.
 
 ## Request flows today
 
@@ -66,16 +64,13 @@ but they are still only imported from server code.
   Google token refresh (`invalid_grant` marks the account revoked) → `google/mime` builds the message
   → `google/gmail` sends from the user's own address.
 
-- **Join waitlist:** `WaitlistForm` → `useWaitlist` → `POST /api/waitlist` → rate limit → zod parse →
-  honeypot check → `repository.addToWaitlist` (upsert, duplicates ignored) → `{ ok: true }`.
-- **Survey done:** Tally sends a signed webhook → `POST /api/webhooks/tally` (HMAC-SHA256 checked with `TALLY_SIGNING_SECRET`; reads the hidden `email` field) → `markSurveyDone` (only flips false → true).
-- **Founders console:** `proxy.ts` checks the signed cookie for `/owner/*` and `/api/owner/*`; each page also calls `requireAdmin()`. Pages fetch via repositories and compute with pure `buildAnalytics()`. Errors render `(console)/error.tsx`.
+- **Founders console:** each page calls `requireAdmin()` (admin row + MFA); `POST /api/owner/plan` checks `getAdminAccess()` the same way. Pages fetch via `server/owner/` repositories and compute with pure helpers in `lib/owner-*.ts`. Errors render `(console)/error.tsx`.
+- **Limits:** `/api/check`, `/api/rewrite` and `/api/emails` (Safe Send) call `server/usage/takeAllowance()` → `usage_take()`; numbers in `lib/plans.ts`.
 
 ## Data model today
 
-`supabase/migrations/20261023000000_create_waitlist.sql`: table `waitlist` (id, email unique, source,
-did_survey, survey_completed_at, created_at), RLS on with **no policies** (only the service role can
-read/write), view `waitlist_stats`.
+The Phase 0 `waitlist` table (`20261023000000_create_waitlist.sql`) is still in the database, but no
+code reads or writes it any more (removed 2026-12-14).
 
 Phase 1 tables (`profiles`, `connected_accounts`, `emails`, `safe_send_messages`,
 `safe_send_recipients`, `ai_check_events`, `activity_log`) are in place: users read their own rows
