@@ -64,7 +64,8 @@ export default async function OpengraphImage() {
         <div
           style={{ fontSize: 34, fontWeight: 500, color: palette.brandTint, maxWidth: 920, lineHeight: 1.3 }}
         >
-          AI check before you send. Take any email back for 24 hours, even after it&apos;s opened.
+          Sent the wrong email? Unsend it. Take your email back for up to 24 hours, even after it&apos;s
+          opened.
         </div>
       </div>
       <div style={{ fontSize: 28, fontWeight: 500, color: palette.brandTint }}>{site.domain}</div>

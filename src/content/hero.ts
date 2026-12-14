@@ -5,7 +5,7 @@ export const hero = {
   badge: "Meet Clinton, your AI for email",
   title: "Sent the wrong email?",
   accent: "Unsend it.",
-  body: "With Clinton AI you can take an email back for up to 24 hours, even after it's been opened. It also catches mistakes before you hit send and rewrites your email in one tap.",
+  body: "Send with Clinton AI and take your email back for up to 24 hours, even after it's opened. It also catches mistakes before you hit send.",
   primaryCta,
   secondaryCta: { href: anchor("product"), label: "See everything it does" },
   reassurance: "Free to start · Sends from your own inbox · Works right inside Gmail",
