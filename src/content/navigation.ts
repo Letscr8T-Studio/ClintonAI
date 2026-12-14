@@ -26,7 +26,7 @@ export const signUpHref = appRoutes.login;
 export const announcement = {
   label: "Announcement",
   href: signUpHref,
-  text: "Clinton AI early access is open.",
+  text: "Clinton AI is live, and now inside Gmail too.",
   cta: "Try it free →",
 };
 

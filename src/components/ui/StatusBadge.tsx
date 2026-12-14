@@ -2,13 +2,13 @@ import { cn } from "@/lib/cn";
 import type { PillarStatus } from "@/content/types";
 import { Chip } from "./Chip";
 
-const LABELS: Record<PillarStatus, string> = { live: "Live now", partly: "Partly live", soon: "Coming soon" };
+const LABELS: Record<PillarStatus, string> = { live: "Live now", partly: "Live now", soon: "Coming soon" };
 
-/** "Live now" / "Partly live" / "Coming soon". Keep claims honest: only what users can use today is live. */
+/** "Live now" or "Coming soon". A partly-live area also says "Live now"; its card marks the features still to come. */
 export function StatusBadge({ status, dark = false }: { status: PillarStatus; dark?: boolean }) {
   if (status === "live" || status === "partly") {
     return (
-      <Chip tone={status === "live" ? "brand" : "tint"} dot className="self-start text-[11.5px]">
+      <Chip tone="brand" dot className="self-start text-[11.5px]">
         {LABELS[status]}
       </Chip>
     );

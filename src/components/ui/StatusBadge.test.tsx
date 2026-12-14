@@ -5,7 +5,7 @@ import { StatusBadge } from "./StatusBadge";
 describe("StatusBadge", () => {
   it.each([
     ["live", "Live now"],
-    ["partly", "Partly live"],
+    ["partly", "Live now"],
     ["soon", "Coming soon"],
   ] as const)("shows %s as %s", (status, label) => {
     render(<StatusBadge status={status} />);

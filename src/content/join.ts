@@ -6,7 +6,7 @@ export const joinSection = {
   titleStart: "Never write",
   accent: "“please ignore my last email”",
   titleEnd: "again.",
-  body: "Early access is open and free, anywhere in the world. Sign in with Google, connect your Gmail, and tell us what you think.",
+  body: "Sign in with Google, connect your Gmail, and send your next email with Clinton. Free to start, anywhere in the world.",
   cta: "Try Clinton AI free",
 };
 

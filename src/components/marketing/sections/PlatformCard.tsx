@@ -37,8 +37,9 @@ export function PlatformCard({ pillar }: { pillar: PlatformPillar }) {
         <p className={cn("m-0 text-[15px] leading-[1.6]", dark ? "text-navy-text" : "text-muted")}>{body}</p>
         <ul className="m-0 mt-1.5 flex list-none flex-wrap gap-1.5 p-0" aria-label={`${title} features`}>
           {points.map((point) => {
-            // In a partly-live area, the features you can use today stand out.
+            // In a partly-live area, the features you can use today stand out; the rest say "soon".
             const live = livePoints.includes(point);
+            const later = status === "partly" && !live;
             return (
               <li
                 key={point}
@@ -53,6 +54,7 @@ export function PlatformCard({ pillar }: { pillar: PlatformPillar }) {
               >
                 {point}
                 {live ? <span className="sr-only"> (live now)</span> : null}
+                {later ? <span className={dark ? "text-navy-text" : "text-muted"}> · soon</span> : null}
               </li>
             );
           })}

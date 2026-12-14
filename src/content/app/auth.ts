@@ -1,7 +1,7 @@
 // Copy for sign-in.
 
 export const loginCopy = {
-  eyebrow: "Private beta",
+  eyebrow: "Welcome",
   title: "Sign in to Clinton AI",
   body: "Use the Google account you send email from.",
   button: "Continue with Google",

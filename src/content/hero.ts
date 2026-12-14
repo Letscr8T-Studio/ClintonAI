@@ -3,12 +3,12 @@ import { anchor, primaryCta } from "./navigation";
 export const hero = {
   headingId: "hero-h",
   badge: "Meet Clinton, your AI for email",
-  title: "Email that thinks",
-  accent: "before you send.",
-  body: "Clinton AI checks every email for mistakes, holds it while you think, and lets you take it back for 24 hours, even after it's opened. Soon it will write, personalise and follow up for you too.",
+  title: "Sent the wrong email?",
+  accent: "Unsend it.",
+  body: "With Clinton AI you can take an email back for up to 24 hours, even after it's been opened. It also catches mistakes before you hit send and rewrites your email in one tap.",
   primaryCta,
   secondaryCta: { href: anchor("product"), label: "See everything it does" },
-  reassurance: "Free during early access · Sends from your own inbox · Recipients install nothing",
+  reassurance: "Free to start · Sends from your own inbox · Works right inside Gmail",
 };
 
 /** The two decorative cards floating beside the hero on wide screens. */

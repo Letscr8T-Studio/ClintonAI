@@ -5,7 +5,7 @@ import { joinSection as j } from "@/content/join";
 import { signUpHref } from "@/content/navigation";
 import { StatusCards } from "../visuals/StatusCards";
 
-/** The closing call to action: early access is open, so it goes straight to sign-in. */
+/** The closing call to action: it goes straight to sign-in. */
 export function Join() {
   return (
     <Section

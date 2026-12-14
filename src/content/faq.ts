@@ -35,11 +35,11 @@ export const faqs: FaqItem[] = [
   {
     question: "How is this different from Undo Send?",
     answer:
-      "Undo Send gives you a few seconds before the email leaves. Clinton gives you 24 hours after it’s delivered, an AI check before you send, and soon an assistant that writes and follows up for you.",
+      "Undo Send gives you a few seconds before the email leaves. Clinton gives you 24 hours after it’s delivered, an AI check before you send, and one-tap rewrites to get the words right.",
   },
   {
     question: "When can I start, and what does it cost?",
     answer:
-      "Now. Early access is open anywhere in the world and free while it lasts: sign in with Google and connect your Gmail. After that there will be a free plan, with paid plans for heavier use and outreach.",
+      "Right now, anywhere in the world. Sign in with Google, connect your Gmail and send your first email in a minute. It’s free to start; if we add paid plans for heavier use, we’ll tell you before anything changes.",
   },
 ];

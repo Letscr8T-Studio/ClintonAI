@@ -8,6 +8,7 @@ choice a future engineer might question. Format: date, decision, why, consequenc
 - **What:** Google approved the OAuth verification for `gmail.send` (project `clinton-ai`) after the resubmission (new video, test account, privacy policy sharing section).
 - **Consequences:** the "unverified app" notes are removed from the Gmail card and the landing page; the 100-user cap is gone. Phase 1 is marked Live. Any change to the consent screen (name, logo, domains, scopes) now triggers a new review, so the logo is still left off until there's a reason to resubmit. The extension can now go from Unlisted to Public.
 - **To do:** change the test account's password (it was shared with the reviewers).
+- **Landing page for launch:** the hero leads with the take-back ("Sent the wrong email? Unsend it."). No more "early access" or "Private beta" wording. Coming-soon features stay on the page, but "Partly live" is gone: those cards say "Live now", highlight the live feature and mark the rest "· soon".
 
 ## 2026-12-12: Privacy policy names who receives Google user data
 

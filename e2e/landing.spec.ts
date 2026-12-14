@@ -13,7 +13,7 @@ test.describe("Landing page", () => {
     expect(await axeViolations(page)).toEqual([]);
   });
 
-  test("every try-it button goes to sign-in, now that early access is open", async ({ page }) => {
+  test("every try-it button goes to sign-in", async ({ page }) => {
     await page.goto("/");
     const hero = page.getByRole("main").getByRole("link", { name: "Try it free" }).first();
     await expect(hero).toHaveAttribute("href", "/login");
