@@ -3,6 +3,12 @@
 Short records of decisions that shape the codebase. Newest first. Add an entry whenever you make a
 choice a future engineer might question. Format: date, decision, why, consequences.
 
+## 2026-12-14: Google verification approved
+
+- **What:** Google approved the OAuth verification for `gmail.send` (project `clinton-ai`) after the resubmission (new video, test account, privacy policy sharing section).
+- **Consequences:** the "unverified app" notes are removed from the Gmail card and the landing page; the 100-user cap is gone. Phase 1 is marked Live. Any change to the consent screen (name, logo, domains, scopes) now triggers a new review, so the logo is still left off until there's a reason to resubmit. The extension can now go from Unlisted to Public.
+- **To do:** change the test account's password (it was shared with the reviewers).
+
 ## 2026-12-12: Privacy policy names who receives Google user data
 
 - **Why:** Google's verification review said the policy "does not state with whom you share, transfer, or disclose Google user data".

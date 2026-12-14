@@ -28,7 +28,6 @@ export function Join() {
               {j.cta} <ArrowRight />
             </ButtonLink>
           </div>
-          <p className="m-0 max-w-[460px] text-[13px] leading-relaxed text-muted">{j.googleNote}</p>
         </div>
         <StatusCards />
       </div>

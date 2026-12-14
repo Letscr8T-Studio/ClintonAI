@@ -36,7 +36,8 @@ disclosure; domain verified in Search Console; written reason per scope; unliste
 showing the consent screen and every feature using each scope.
 
 **Before verification:** max 100 test users, "unverified app" warning, re-login every 7 days. The count
-cannot be reset.
+cannot be reset. **Verified 2026-12-14** for `gmail.send`, so these limits no longer apply; a change
+to the consent screen or scopes needs a new review.
 
 Other approvals: Microsoft publisher verification + `Mail.Send` (Phase 4); Chrome Web Store ($5, review
 of a few days, Phase 3); AMP for Email sender registration (later).

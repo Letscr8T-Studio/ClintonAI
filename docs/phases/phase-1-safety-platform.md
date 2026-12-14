@@ -1,7 +1,7 @@
 # Phase 1: v1 safety platform (launch product)
 
-**Status:** Open beta (started 2026-10-28; sign-ups opened to everyone 2026-12-01; Google verification
-submitted 2026-12-10). **Gate to Phase 2:** Google verification approved and the beta is used weekly.
+**Status:** Live (beta started 2026-10-28; sign-ups opened to everyone 2026-12-01; Google verification
+approved 2026-12-14). **Gate to Phase 2:** Google verification approved and the beta is used weekly.
 
 ## Goal
 

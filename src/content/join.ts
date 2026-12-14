@@ -8,9 +8,6 @@ export const joinSection = {
   titleEnd: "again.",
   body: "Early access is open and free, anywhere in the world. Sign in with Google, connect your Gmail, and tell us what you think.",
   cta: "Try Clinton AI free",
-  /** Until Google finishes verifying the app, it shows a warning on the Gmail step. */
-  googleNote:
-    "While Google finishes reviewing Clinton AI, it may say the app isn't verified yet. Choose Advanced, then continue to tryclinton.com.",
 };
 
 export type StatusCardTone = "brand" | "tint" | "ink";

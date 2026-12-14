@@ -1,5 +1,9 @@
 # Google verification pack
 
+> **Approved 2026-12-14** for `gmail.send` (project `clinton-ai`). No more "unverified app" screen and
+> no 100-user cap. Any change to the consent screen (name, logo, domains, scopes) needs a new review,
+> so batch such changes and resubmit deliberately. The rest of this file is kept as the record.
+
 Everything needed to get the OAuth consent screen verified, so more than 100 people can connect Gmail
 and nobody sees "Google hasn't verified this app". Phase 1, milestone 10.
 
