@@ -18,6 +18,13 @@ describe("verifyBachsSignature", () => {
     expect(verifyBachsSignature(body, rotating, secret, now)).toBe(true);
   });
 
+  it("accepts the same signature under the dashboard's Bachs-Signature name", () => {
+    const h = new Headers({ "bachs-signature": `t=${now},v1=${sign(now)}` });
+    expect(verifyBachsSignature(body, h, secret, now)).toBe(true);
+    const wrong = new Headers({ "bachs-signature": `t=${now},v1=${sign(now, body, "other")}` });
+    expect(verifyBachsSignature(body, wrong, secret, now)).toBe(false);
+  });
+
   it("accepts the older timestamp and signature headers", () => {
     const h = new Headers({ "x-bachs-timestamp": String(now), "x-bachs-signature": sign(now) });
     expect(verifyBachsSignature(body, h, secret, now)).toBe(true);

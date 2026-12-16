@@ -23,7 +23,9 @@ export function verifyBachsSignature(
 ): boolean {
   let timestamp: string | null = null;
   let signatures: string[] = [];
-  const v2 = headers.get("x-bachs-signature-v2");
+  // The dashboard calls it "Bachs-Signature"; the API docs "X-Bachs-Signature-V2". Accept both.
+  const plain = headers.get("bachs-signature") ?? headers.get("x-bachs-signature");
+  const v2 = headers.get("x-bachs-signature-v2") ?? (plain?.includes("t=") ? plain : null);
   if (v2) {
     for (const part of v2.split(",")) {
       const [key, value] = part.trim().split("=", 2);
