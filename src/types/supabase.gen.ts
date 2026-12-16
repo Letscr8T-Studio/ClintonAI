@@ -209,6 +209,7 @@ export type Database = {
           track_opens: boolean;
           updated_at: string;
           user_id: string;
+          via: string;
         };
         ComputedFields: never;
         Insert: {
@@ -238,6 +239,7 @@ export type Database = {
           track_opens?: boolean;
           updated_at?: string;
           user_id: string;
+          via?: string;
         };
         Update: {
           account_id?: string | null;
@@ -266,6 +268,7 @@ export type Database = {
           track_opens?: boolean;
           updated_at?: string;
           user_id?: string;
+          via?: string;
         };
         Relationships: [
           {
@@ -327,6 +330,7 @@ export type Database = {
           created_at: string;
           default_delay_seconds: number;
           display_name: string | null;
+          extension_seen_at: string | null;
           onboarded_at: string | null;
           open_tracking: boolean;
           plan: string;
@@ -349,6 +353,7 @@ export type Database = {
           created_at?: string;
           default_delay_seconds?: number;
           display_name?: string | null;
+          extension_seen_at?: string | null;
           onboarded_at?: string | null;
           open_tracking?: boolean;
           plan?: string;
@@ -370,6 +375,7 @@ export type Database = {
           created_at?: string;
           default_delay_seconds?: number;
           display_name?: string | null;
+          extension_seen_at?: string | null;
           onboarded_at?: string | null;
           open_tracking?: boolean;
           plan?: string;
@@ -589,6 +595,7 @@ export type Database = {
           track_opens: boolean;
           updated_at: string;
           user_id: string;
+          via: string;
         }[];
         SetofOptions: {
           from: "*";
@@ -644,6 +651,13 @@ export type Database = {
           withdrawn_at: string;
         }[];
       };
+      owner_active_weeks: {
+        Args: Record<PropertyKey, never>;
+        Returns: {
+          user_id: string;
+          week: string;
+        }[];
+      };
       owner_app_stats: {
         Args: Record<PropertyKey, never>;
         Returns: {
@@ -656,6 +670,33 @@ export type Database = {
           safe_send_people: number;
         }[];
       };
+      owner_daily: {
+        Args: { p_since: string };
+        Returns: {
+          active_users: number;
+          cancelled: number;
+          checks: number;
+          day: string;
+          emails_sent: number;
+          gmail_connected: number;
+          safe_sends: number;
+          signups: number;
+          via_extension: number;
+          withdrawn: number;
+        }[];
+      };
+      owner_recent: {
+        Args: { p_limit: number };
+        Returns: {
+          at: string;
+          email: string;
+          kind: string;
+          name: string;
+          safe_send: boolean;
+          user_id: string;
+          via: string;
+        }[];
+      };
       owner_sent_daily: {
         Args: { p_since: string };
         Returns: {
@@ -664,21 +705,35 @@ export type Database = {
           safe_sends: number;
         }[];
       };
+      owner_usage: {
+        Args: { p_period: string };
+        Returns: {
+          account_key: string;
+          kind: string;
+          used: number;
+        }[];
+      };
       owner_users: {
         Args: Record<PropertyKey, never>;
         Returns: {
+          billing_cancel_at_period_end: boolean;
           billing_period_end: string;
           billing_plan: string;
           billing_status: string;
           checks_run: number;
           email: string;
           emails_cancelled: number;
+          emails_failed: number;
           emails_sent: number;
+          emails_waiting: number;
+          extension_seen_at: string;
           first_sent_at: string;
           gmail: string;
+          gmail_connected_at: string;
           gmail_status: string;
           has_brand: boolean;
           has_signature: boolean;
+          last_check_at: string;
           last_sent_at: string;
           last_sign_in_at: string;
           mistakes_caught: number;
@@ -688,8 +743,11 @@ export type Database = {
           plan_note: string;
           plan_until: string;
           safe_sends: number;
+          scheduled: number;
           signed_up_at: string;
+          tracked: number;
           user_id: string;
+          via_extension: number;
           withdrawn: number;
         }[];
       };

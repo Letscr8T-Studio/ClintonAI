@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { AppStats, AppUser } from "@/types/owner-users";
 import { buildAppOverview, lastDays, series } from "./owner-app";
+import { appUserExtras } from "@/test/owner-fixtures";
 
 const NOW = Date.parse("2026-12-01T12:00:00Z"); // 13:00 in Lagos
 const iso = (daysAgo: number) => new Date(NOW - daysAgo * 86_400_000).toISOString();
@@ -27,6 +28,7 @@ const user = (over: Partial<AppUser> = {}): AppUser => ({
   plan: "free",
   planUntil: null,
   planNote: null,
+  ...appUserExtras,
   ...over,
 });
 

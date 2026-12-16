@@ -5,6 +5,7 @@ import { a11yViolations } from "@/test/a11y";
 import type { AppUser } from "@/types/owner-users";
 import { UsersSummary } from "./UsersSummary";
 import { UsersTable } from "./UsersTable";
+import { appUserExtras } from "@/test/owner-fixtures";
 
 const refresh = vi.fn();
 vi.mock("next/navigation", () => ({ useRouter: () => ({ refresh }) }));
@@ -34,6 +35,7 @@ const ada: AppUser = {
   plan: "free",
   planUntil: null,
   planNote: null,
+  ...appUserExtras,
 };
 
 describe("Users page", () => {
@@ -47,9 +49,10 @@ describe("Users page", () => {
     expect(screen.getByText("People signed up")).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: "How far people get" })).toBeInTheDocument();
     const row = screen.getByRole("row", { name: /Ada Obi/ });
-    expect(within(row).getByText("Used Safe Send")).toBeInTheDocument();
-    expect(within(row).getByText("ada@gmail.com")).toBeInTheDocument();
-    expect(within(row).getByText("Signature · Branded page")).toBeInTheDocument();
+    expect(within(row).getByText("Sent 1–4")).toBeInTheDocument();
+    expect(within(row).getByText("Trying it out")).toBeInTheDocument();
+    expect(within(row).getByText("Web")).toBeInTheDocument();
+    expect(within(row).getByRole("link", { name: /Ada Obi/ })).toHaveAttribute("href", "/owner/users/u1");
     expect(await a11yViolations(container)).toEqual([]);
   });
 

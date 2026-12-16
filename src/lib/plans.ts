@@ -15,6 +15,9 @@ export const PLAN_LIMITS: Record<Plan, Record<UsageKind, number>> = {
   business: { safe_send: 3000, check: 3000, rewrite: 1000 },
 };
 
+/** Pro's price in US dollars a month, the only currency (Bachs). */
+export const PRO_MONTHLY_USD = 9;
+
 /** Paid limits are fair-use ceilings, shown as "Unlimited". */
 export const isUnlimited = (plan: Plan) => plan !== "free";
 

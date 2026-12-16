@@ -22,6 +22,8 @@ export type QueueInput = {
   safeSend: boolean;
   /** The AI checks run while writing it. */
   checkIds?: string[];
+  /** Written in Compose on the web, or in Gmail through the extension (console counts only). */
+  via?: "web" | "extension";
 };
 
 /** Puts an email in the Outbox: encrypted, held until now + its Smart Delay (or the time picked). */
@@ -49,6 +51,7 @@ export async function queueEmail(
     trackOpens: Boolean(input.trackOpens) && !input.safeSend,
     findingsCount: input.findingsCount,
     findingsAccepted: Math.min(input.findingsAccepted, input.findingsCount),
+    via: input.via ?? "web",
   });
   await repo.recordActivity([{ userId: user.id, emailId: id, action: "held", recipient: input.draft.to[0] }]);
   // The dashboard's "caught" list only; never worth failing a send over.

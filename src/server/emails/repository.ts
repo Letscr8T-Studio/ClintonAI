@@ -23,6 +23,7 @@ export async function insertHeldEmail(row: {
   trackOpens: boolean;
   findingsCount: number;
   findingsAccepted: number;
+  via: "web" | "extension";
 }): Promise<string> {
   const { data, error } = await getSupabaseAdmin()
     .from("emails")
@@ -41,6 +42,7 @@ export async function insertHeldEmail(row: {
       track_opens: row.trackOpens,
       findings_count: row.findingsCount,
       findings_accepted: row.findingsAccepted,
+      via: row.via,
     })
     .select("id")
     .single();

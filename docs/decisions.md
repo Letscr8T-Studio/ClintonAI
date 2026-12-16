@@ -3,6 +3,13 @@
 Short records of decisions that shape the codebase. Newest first. Add an entry whenever you make a
 choice a future engineer might question. Format: date, decision, why, consequences.
 
+## 2026-12-16: Founders console, second version
+
+- **What:** four screens: Overview (nudges and a live feed), Analytics (daily charts, step-by-step funnel, retention, feature use), Users (stages a founder can act on, filters, search, a page per person) and Revenue (MRR, paying, passes, upgrade leads).
+- **New tracking:** `emails.via` (`web` or `extension`, from the `chrome-extension://` Origin of the extension's POST) and `profiles.extension_seen_at` (set at most hourly when the extension calls `/api/me`). Both server-only. Emails sent before 2026-12-16 all count as `web`.
+- **Privacy:** the feed (`owner_recent()`) carries kinds and dates only, never a recipient or subject. Per-person monthly usage is matched by hashing each sign-in email the same way `usage_take()` keys it.
+- **Stages:** "Onboarded" was ambiguous (it meant "finished the welcome tour", not "connected Gmail"). Stages are now: Signed up → Tour done · no Gmail → Gmail connected · not sent → Sent 1–4 → Sent 5+, plus Gmail disconnected and a "Gone quiet" flag (sent before, nothing for 14 days).
+
 ## 2026-12-16: Extension first
 
 - **Decision (founder):** the landing page's main buttons say "Add to Chrome" and go to the Chrome Web Store (`addToChromeHref`). People create their account when they first use Clinton AI: the extension opens `/login?from=extension` right after it's added, and in Gmail a signed-out pill says "Set up Clinton AI, free" and opens sign-in. "Use it on the web" and "Sign in" stay for people not on Chrome and for existing users.

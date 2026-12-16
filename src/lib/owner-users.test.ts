@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { AppUser } from "@/types/owner-users";
-import { lastActive, stageOf, summarizeUsers } from "./owner-users";
+import { summarizeUsers } from "./owner-users";
+import { appUserExtras } from "@/test/owner-fixtures";
 
 const NOW = Date.parse("2026-12-01T12:00:00Z");
 const daysAgo = (d: number) => new Date(NOW - d * 86_400_000).toISOString();
@@ -27,6 +28,7 @@ const user = (over: Partial<AppUser> = {}): AppUser => ({
   plan: "free",
   planUntil: null,
   planNote: null,
+  ...appUserExtras,
   ...over,
 });
 
@@ -76,21 +78,5 @@ describe("summarizeUsers", () => {
 
   it("copes with nobody", () => {
     expect(summarizeUsers([], NOW).funnel[0]!.share).toBe(0);
-  });
-});
-
-describe("per person", () => {
-  it("shows the furthest stage reached", () => {
-    expect(stageOf(user())).toBe("Signed up");
-    expect(stageOf(user({ onboardedAt: daysAgo(1) }))).toBe("Onboarded");
-    expect(stageOf(user({ gmail: "x@gmail.com", gmailStatus: "revoked" }))).toBe("Gmail needs reconnecting");
-    expect(stageOf(user({ gmail: "x@gmail.com", gmailStatus: "active" }))).toBe("Gmail connected");
-    expect(stageOf(user({ emailsSent: 1 }))).toBe("Sending");
-    expect(stageOf(user({ emailsSent: 1, safeSends: 1 }))).toBe("Used Safe Send");
-  });
-
-  it("is active as of the later of signing in and sending", () => {
-    expect(lastActive(user({ lastSignInAt: daysAgo(5), lastSentAt: daysAgo(2) }))).toBe(daysAgo(2));
-    expect(lastActive(user())).toBeNull();
   });
 });

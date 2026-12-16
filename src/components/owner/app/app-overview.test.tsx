@@ -5,6 +5,7 @@ import { a11yViolations } from "@/test/a11y";
 import { ActivityChartCard } from "./ActivityChartCard";
 import { AppHero } from "./AppHero";
 import { AppKpis } from "./AppKpis";
+import { appUserExtras } from "@/test/owner-fixtures";
 
 const NOW = Date.parse("2026-12-01T12:00:00Z");
 const o = buildAppOverview(
@@ -31,6 +32,8 @@ const o = buildAppOverview(
       plan: "free",
       planUntil: null,
       planNote: null,
+      ...appUserExtras,
+      ...appUserExtras,
     },
   ],
   [{ day: "2026-12-01", sent: 2, safeSends: 1 }],

@@ -97,9 +97,19 @@ refreshes the session on app routes.
 
 `/owner` (not linked from the site). Founders sign in with the normal Google sign-in, must be in
 the `admins` table, and must pass a second step with an authenticator app (TOTP MFA). Every visit
-and export is written to `admin_access_log`. Pages: Overview (`/owner/dashboard`: app users,
-sending, Safe Send, mistakes caught) and Users (`/owner/users`: everyone who signed up, the activation
-funnel, per-person counts from `owner_users()`, never email content, and each person's **plan**).
+and export is written to `admin_access_log`. Counts, dates and kinds only, never email text,
+subjects or recipients. Pages:
+
+- **Overview** (`/owner/dashboard`): headline numbers, **Needs a nudge** (people stuck at a step,
+  failing payments, broken Gmail, with an Email button) and the latest activity.
+- **Analytics** (`/owner/analytics`): daily sign-ups, active people, emails and AI checks; where
+  people drop off step by step, with typical time to connect Gmail and send; what senders use
+  (extension, Safe Send, Send later…); weekly retention by sign-up week.
+- **Users** (`/owner/users`): everyone, filterable by stage ("Tour done · no Gmail", "Gmail
+  connected · not sent"…) and searchable, with plan, where they use it (Gmail extension or web) and
+  this month's use. Each person has a page (`/owner/users/<id>`) with their timeline and numbers.
+- **Revenue** (`/owner/revenue`): monthly revenue, paying, cancelling, failing payments, passes,
+  and **upgrade leads** (Free people at or near a monthly limit).
 
 - **Give someone Pro (a pass):** Users → the person's Plan → Change → Pro or Business, for 30 days,
   90 days, 1 year or no end date, with an optional note ("Team member"). Free takes it back. After the

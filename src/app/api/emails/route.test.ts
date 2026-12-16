@@ -57,7 +57,17 @@ describe("POST /api/emails", () => {
   it("queues with the user's default Smart Delay", async () => {
     const res = await queue(jsonRequest("http://localhost/api/emails", draft));
     expect(await res.json()).toEqual({ ok: true, id: ID, sendAt: "2026-10-30T10:10:00.000Z" });
-    expect(m.queue.mock.calls[0]![1]).toMatchObject({ delaySeconds: 600, draft: { ...draft, cc: [] } });
+    expect(m.queue.mock.calls[0]![1]).toMatchObject({
+      delaySeconds: 600,
+      draft: { ...draft, cc: [] },
+      via: "web",
+    });
+  });
+
+  it("notes emails written in Gmail through the extension", async () => {
+    const fromGmail = jsonRequest("http://localhost/api/emails", draft, { origin: "chrome-extension://abc" });
+    await queue(fromGmail);
+    expect(m.queue.mock.calls[0]![1]).toMatchObject({ via: "extension" });
   });
 
   it("uses a delay chosen for this email", async () => {

@@ -3,7 +3,8 @@
 import { useId, useState } from "react";
 import { useRouter } from "next/navigation";
 import { planPassCopy as copy } from "@/content/owner";
-import { effectivePlan, PLANS, type Plan } from "@/lib/plans";
+import { paidLabel } from "@/lib/owner-revenue";
+import { currentPlan, effectivePlan, PLANS, type Plan } from "@/lib/plans";
 import type { AppUser } from "@/types/owner-users";
 import { consoleButton } from "../styles";
 
@@ -22,11 +23,14 @@ export function PlanCell({ user, now }: { user: AppUser; now: number }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const current = effectivePlan(user.plan, user.planUntil, new Date(now));
-  const lapsed = user.plan !== "free" && current === "free";
+  const paid = paidLabel(user);
+  const current = paid
+    ? currentPlan(user, new Date(now))
+    : effectivePlan(user.plan, user.planUntil, new Date(now));
+  const lapsed = !paid && user.plan !== "free" && current === "free";
   const detail = lapsed
     ? copy.ended
-    : current === "free"
+    : current === "free" || paid
       ? null
       : user.planUntil
         ? copy.until(day(user.planUntil))
@@ -58,7 +62,8 @@ export function PlanCell({ user, now }: { user: AppUser; now: number }) {
         <span className="font-semibold text-ink">{copy.names[current]}</span>
         {detail ? <span className="text-xs text-muted"> · {detail}</span> : null}
       </span>
-      {user.planNote && current !== "free" ? (
+      {paid ? <span className="text-xs font-semibold text-brand-ink">{paid}</span> : null}
+      {!paid && user.planNote && current !== "free" ? (
         <span className="text-xs text-muted">{user.planNote}</span>
       ) : null}
       {open ? (

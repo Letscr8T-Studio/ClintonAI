@@ -58,3 +58,17 @@ export async function getSenderName(userId: string): Promise<string | null> {
   if (error) throw new Error(`Could not load profile: ${error.message}`);
   return data?.display_name ?? null;
 }
+
+/**
+ * The Chrome extension was used (GET /api/me). Written at most hourly, by the server: the founders
+ * console shows who uses Clinton AI inside Gmail. Never fails the caller.
+ */
+export async function markExtensionSeen(userId: string, now = new Date()): Promise<void> {
+  const hourAgo = new Date(now.getTime() - 3_600_000).toISOString();
+  const { error } = await getSupabaseAdmin()
+    .from("profiles")
+    .update({ extension_seen_at: now.toISOString() })
+    .eq("user_id", userId)
+    .or(`extension_seen_at.is.null,extension_seen_at.lt.${hourAgo}`);
+  if (error) console.error("Could not record extension use", error.message);
+}

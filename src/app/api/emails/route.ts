@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { emailActionErrors as errors } from "@/content/app/outbox";
 import { usageCopy } from "@/content/app/usage";
+import { viaOf } from "@/lib/extension-origin";
 import { formatReset } from "@/lib/plans";
 import { queueRequestSchema, scheduleError } from "@/lib/validation/compose";
 import { getCurrentUser } from "@/server/auth/user";
@@ -46,6 +47,7 @@ export async function POST(request: Request) {
       safeSend: rest.safeSend,
       trackOpens: rest.trackOpens,
       checkIds: rest.checkIds,
+      via: viaOf(request),
     });
     if (!queued) return fail(errors.noAccount, 409);
     // Smart Delay off: send it now instead of waiting for the dispatcher. If this fails, the

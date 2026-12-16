@@ -5,18 +5,30 @@ import { usePathname } from "next/navigation";
 
 const icons = {
   overview: <path d="M3 3h7v9H3zM14 3h7v5h-7zM14 12h7v9h-7zM3 16h7v5H3z" />,
+  analytics: <path d="M4 20V10M10 20V4M16 20v-7M22 20H2" />,
   users: (
     <>
-      <rect x="3" y="4" width="18" height="16" rx="3" />
-      <path d="M8 10h8M8 14h5" />
+      <circle cx="9" cy="8" r="3.5" />
+      <path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.6.8 2.6 2.5 3 5.2" />
+    </>
+  ),
+  revenue: (
+    <>
+      <rect x="2.5" y="5" width="19" height="14" rx="3" />
+      <path d="M2.5 10h19M7 15h4" />
     </>
   ),
 };
 
 const items = [
   { href: "/owner/dashboard", label: "Overview", icon: icons.overview },
+  { href: "/owner/analytics", label: "Analytics", icon: icons.analytics },
   { href: "/owner/users", label: "Users", icon: icons.users },
+  { href: "/owner/revenue", label: "Revenue", icon: icons.revenue },
 ];
+
+/** A person's own page counts as Users. */
+const isActive = (path: string, href: string) => path === href || path.startsWith(`${href}/`);
 
 function Icon({ children }: { children: React.ReactNode }) {
   return (
@@ -40,7 +52,7 @@ export function SideNav() {
   return (
     <nav aria-label="Dashboard" className="space-y-1">
       {items.map((it) => {
-        const active = path === it.href;
+        const active = isActive(path, it.href);
         return (
           <Link
             key={it.href}
@@ -64,10 +76,10 @@ export function TabBar() {
   return (
     <nav
       aria-label="Dashboard"
-      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-2 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
     >
       {items.map((it) => {
-        const active = path === it.href;
+        const active = isActive(path, it.href);
         return (
           <Link
             key={it.href}

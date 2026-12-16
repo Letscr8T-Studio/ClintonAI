@@ -3,7 +3,9 @@ import { cn } from "@/lib/cn";
 import { RANGES, type Range } from "@/lib/range";
 
 /** The 7 / 30 / 90 day switcher above the Overview charts. One range for the whole page. */
-export function RangeNav({ range, label = "Chart range" }: { range: Range; label?: string }) {
+type Props = { range: Range; label?: string; path?: string };
+
+export function RangeNav({ range, label = "Chart range", path = "/owner/dashboard" }: Props) {
   return (
     <nav
       aria-label={label}
@@ -12,7 +14,7 @@ export function RangeNav({ range, label = "Chart range" }: { range: Range; label
       {RANGES.map((r) => (
         <Link
           key={r}
-          href={`/owner/dashboard?range=${r}`}
+          href={`${path}?range=${r}`}
           scroll={false}
           aria-current={r === range ? "true" : undefined}
           className={cn(

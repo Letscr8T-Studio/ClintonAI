@@ -40,4 +40,53 @@ export type AppUser = {
   plan: string;
   planUntil: string | null;
   planNote: string | null;
+  gmailConnectedAt: string | null;
+  emailsFailed: number;
+  /** Held in the Outbox now (Smart Delay or Send later). */
+  emailsWaiting: number;
+  /** Sent emails that used Send later, and open tracking. */
+  scheduled: number;
+  tracked: number;
+  /** Sent emails written in Gmail through the Chrome extension. */
+  viaExtension: number;
+  lastCheckAt: string | null;
+  /** Last time the Chrome extension was used while signed in (hourly). */
+  extensionSeenAt: string | null;
+  billingPlan: string | null;
+  billingStatus: string | null;
+  billingPeriodEnd: string | null;
+  billingCancelAtPeriodEnd: boolean;
+  /** This month's counted uses, matched by the hashed sign-in email. */
+  usage: { safe_send: number; check: number; rewrite: number };
+};
+
+/** One Lagos day of app activity, for Analytics. */
+export type DailyRow = {
+  day: string;
+  signups: number;
+  gmailConnected: number;
+  sent: number;
+  safeSends: number;
+  viaExtension: number;
+  cancelled: number;
+  withdrawn: number;
+  checks: number;
+  activeUsers: number;
+};
+
+/** A week (its Lagos Monday, "2026-12-14") in which someone wrote or checked an email. */
+export type ActiveWeek = { userId: string; week: string };
+
+export type RecentKind =
+  "signed_up" | "finished_tour" | "connected_gmail" | "sent" | "cancelled" | "withdrawn" | "failed";
+
+/** One line of the activity feed: who and what, never to whom or about what. */
+export type RecentEvent = {
+  at: string;
+  userId: string;
+  email: string;
+  name: string | null;
+  kind: RecentKind;
+  safeSend: boolean | null;
+  via: string | null;
 };

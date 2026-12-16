@@ -4,15 +4,16 @@ import { meSchema } from "@/lib/validation/extension";
 import { GET } from "./route";
 
 const USER = "11111111-1111-4111-8111-111111111111";
-const m = vi.hoisted(() => ({ user: vi.fn(), profile: vi.fn(), accounts: vi.fn() }));
+const m = vi.hoisted(() => ({ user: vi.fn(), profile: vi.fn(), accounts: vi.fn(), seen: vi.fn() }));
 vi.mock("@/server/auth/user", () => ({ getCurrentUser: m.user }));
-vi.mock("@/server/profiles/repository", () => ({ getProfile: m.profile }));
+vi.mock("@/server/profiles/repository", () => ({ getProfile: m.profile, markExtensionSeen: m.seen }));
 vi.mock("@/server/accounts/repository", () => ({ listAccounts: m.accounts }));
 
 beforeEach(() => {
   m.user.mockResolvedValue({ id: USER, email: "ada@example.com" });
   m.profile.mockResolvedValue({ display_name: "Ada", default_delay_seconds: 120 });
   m.accounts.mockResolvedValue([]);
+  m.seen.mockResolvedValue(undefined);
 });
 
 describe("GET /api/me", () => {
@@ -37,6 +38,7 @@ describe("GET /api/me", () => {
       gmail: { email: "ada@gmail.com", status: "active" },
       defaultDelaySeconds: 120,
     });
+    expect(m.seen).toHaveBeenCalledWith(USER);
   });
 
   it("reports no Gmail before Connect Gmail, and a revoked one when that's all there is", async () => {
