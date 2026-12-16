@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import {
   checkRefSource,
+  currentPlan,
   effectivePlan,
   formatReset,
   isUnlimited,
@@ -30,6 +31,16 @@ describe("plans", () => {
     expect(effectivePlan("pro", "2027-01-14T00:00:00Z", now)).toBe("pro");
     expect(effectivePlan("pro", "2026-12-01T00:00:00Z", now)).toBe("free");
     expect(effectivePlan("business", null, now)).toBe("business");
+  });
+
+  it("puts a paid subscription before a pass, and stops counting it once cancelled", () => {
+    const base = { plan: "free", planUntil: null, billingPlan: "pro", billingStatus: "active" };
+    expect(currentPlan(base)).toBe("pro");
+    expect(currentPlan({ ...base, billingStatus: "past_due" })).toBe("pro");
+    expect(currentPlan({ ...base, billingStatus: "canceled" })).toBe("free");
+    expect(currentPlan({ ...base, billingStatus: "canceled", plan: "business", planUntil: null })).toBe(
+      "business",
+    );
   });
 
   it("resets on the 1st of next month, also across the year end", () => {

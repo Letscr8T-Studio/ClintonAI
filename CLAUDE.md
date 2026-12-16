@@ -97,7 +97,7 @@ src/
   content/        All marketing copy and sample data (typed)
   config/         Brand + site config (names, URLs, palette)
   lib/            Pure, isomorphic helpers (email, time, validation, browser, plans)
-  server/         Server-only: env, Supabase client, auth, rate limit, repositories
+  server/         Server-only: env, Supabase client, auth, rate limit, repositories, billing (Bachs)
   styles/         tokens.css, base.css, keyframes.css, animations.css
   types/          Shared types, including the Supabase Database type
   test/           Test setup, fixtures, axe helper

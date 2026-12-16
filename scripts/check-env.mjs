@@ -88,6 +88,18 @@ for (const old of ["ADMIN_EMAILS", "ADMIN_PASSWORD", "ADMIN_SESSION_SECRET"])
 if (env.AI_PROVIDER === "avari") {
   if (!env.AVARI_MODEL) warnings.push("AVARI_MODEL not set: avari-lite is used.");
 } else if (!env.OPENAI_MODEL) warnings.push("OPENAI_MODEL not set: gpt-5.4-mini is used.");
+if (env.BACHS_SECRET_KEY || env.BACHS_PRO_PRODUCT_ID) {
+  if (!/^sk_(sandbox|live)_/.test(env.BACHS_SECRET_KEY ?? ""))
+    errors.push(
+      "BACHS_SECRET_KEY must start with sk_sandbox_ or sk_live_ (Bachs → Developer Portal → API keys).",
+    );
+  if (!(env.BACHS_PRO_PRODUCT_ID ?? "").startsWith("prod_"))
+    errors.push("BACHS_PRO_PRODUCT_ID must be the Pro product id (prod_…).");
+  if (!env.BACHS_WEBHOOK_SECRET)
+    warnings.push("BACHS_WEBHOOK_SECRET not set: cancellations and failed renewals won't update plans.");
+  if ((env.BACHS_SECRET_KEY ?? "").startsWith("sk_sandbox_") && /tryclinton\.com/.test(env.APP_URL ?? ""))
+    warnings.push("BACHS_SECRET_KEY is a sandbox key on production: nobody can really pay.");
+} else warnings.push("BACHS_SECRET_KEY not set: Upgrade to Pro is hidden.");
 for (const old of ["NEXT_PUBLIC_TALLY_FORM_ID", "TALLY_SIGNING_SECRET"])
   if (env[old]) warnings.push(`${old} is no longer used (the waitlist is gone): remove it.`);
 if (!env.NEXT_PUBLIC_SENTRY_DSN)

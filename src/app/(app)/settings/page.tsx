@@ -6,7 +6,7 @@ import { BrandSetting } from "@/components/app/settings/BrandSetting";
 import { DelaySetting } from "@/components/app/settings/DelaySetting";
 import { NameSetting } from "@/components/app/settings/NameSetting";
 import { OpenTrackingSetting } from "@/components/app/settings/OpenTrackingSetting";
-import { PlanUsage } from "@/components/app/settings/PlanUsage";
+import { PlanUsage, type Returned } from "@/components/app/settings/PlanUsage";
 import { PrivacySummary } from "@/components/app/settings/PrivacySummary";
 import { SettingsSection } from "@/components/app/settings/SettingsSection";
 import { SignatureSetting } from "@/components/app/settings/SignatureSetting";
@@ -16,19 +16,28 @@ import { settingsCopy as copy } from "@/content/app/settings";
 import { planCopy } from "@/content/app/usage";
 import { listAccounts } from "@/server/accounts/repository";
 import { requireProfile } from "@/server/auth/user";
+import { billingEnabled, loadPlanStatus } from "@/server/billing/service";
 import { getBrand } from "@/server/brand/repository";
 import { getTheme } from "@/server/theme";
 import { getUsageReport } from "@/server/usage/service";
 
 export const metadata: Metadata = { title: "Settings" };
 
-export default async function SettingsPage() {
-  const [{ user, profile }, accounts, theme] = await Promise.all([
+type Props = { searchParams: Promise<{ billing?: string | string[] }> };
+
+export default async function SettingsPage({ searchParams }: Props) {
+  const [{ user, profile }, accounts, theme, { billing }] = await Promise.all([
     requireProfile(),
     listAccounts(),
     getTheme(),
+    searchParams,
   ]);
+  const back = billing === "success" || billing === "cancelled" ? billing : null;
+  // Sync before reading usage, so a fresh Pro shows with Pro's limits.
+  const status = await loadPlanStatus(user, back === "success");
   const [brand, usage] = await Promise.all([getBrand(user.id), getUsageReport(user)]);
+  const returned: Returned | null =
+    back === "success" ? (status?.source === "paid" ? "success" : "pending") : back;
   const sender = accounts.find((a) => a.status === "active")?.email ?? user.email;
 
   return (
@@ -41,7 +50,13 @@ export default async function SettingsPage() {
       </header>
 
       <SettingsSection id={planCopy.id} title={planCopy.title} body={planCopy.body} delay={40}>
-        <PlanUsage plan={usage.plan} items={usage.items} />
+        <PlanUsage
+          plan={usage.plan}
+          items={usage.items}
+          status={status}
+          billing={billingEnabled()}
+          returned={returned}
+        />
       </SettingsSection>
 
       <SettingsSection id={copy.delay.id} title={copy.delay.title} body={copy.delay.body} delay={60}>

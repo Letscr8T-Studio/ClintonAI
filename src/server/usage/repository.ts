@@ -1,19 +1,24 @@
 import "server-only";
-import { effectivePlan, type Plan, type UsageKind } from "@/lib/plans";
+import { currentPlan, type Plan, type UsageKind } from "@/lib/plans";
 import { getSupabaseAdmin } from "@/server/supabase";
 
 // Plans and monthly usage. Service role: usage_events and the usage functions are closed to
 // users, and the plan column has no user grant (supabase/migrations/20261214100000_usage_limits.sql).
 
-/** The plan in force now: a pass past its end date counts as Free. */
+/** The plan in force now: paid, else a pass (until its end date), else Free. */
 export async function getPlan(userId: string): Promise<Plan> {
   const { data, error } = await getSupabaseAdmin()
     .from("profiles")
-    .select("plan, plan_until")
+    .select("plan, plan_until, billing_plan, billing_status")
     .eq("user_id", userId)
     .maybeSingle();
   if (error) throw new Error(`Could not load plan: ${error.message}`);
-  return effectivePlan(data?.plan, data?.plan_until ?? null);
+  return currentPlan({
+    plan: data?.plan,
+    planUntil: data?.plan_until ?? null,
+    billingPlan: data?.billing_plan ?? null,
+    billingStatus: data?.billing_status ?? null,
+  });
 }
 
 /** Counts one use if under the limit (a ref counted already this month is free). */

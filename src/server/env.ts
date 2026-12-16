@@ -119,3 +119,35 @@ export function getGoogleEnv() {
   if (!parsed.success) throw new EnvError("Google OAuth", parsed.error);
   return { clientId: parsed.data.GOOGLE_CLIENT_ID, clientSecret: parsed.data.GOOGLE_CLIENT_SECRET };
 }
+
+// Paid plans through Bachs (US dollars only). Optional: without it the Upgrade button is hidden.
+// The key's prefix picks the API: sk_sandbox_ → sandbox, sk_live_ → live.
+const billingSchema = z.object({
+  BACHS_SECRET_KEY: z.string().regex(/^sk_(sandbox|live)_/),
+  BACHS_PRO_PRODUCT_ID: z.string().startsWith("prod_"),
+  BACHS_WEBHOOK_SECRET: z.string().min(8).optional(),
+});
+
+export type BillingEnv = {
+  secretKey: string;
+  apiUrl: string;
+  proProductId: string;
+  /** Null until the webhook is set up: payments still sync when people come back from checkout. */
+  webhookSecret: string | null;
+};
+
+export function getBillingEnv(): BillingEnv | null {
+  const parsed = billingSchema.safeParse({
+    BACHS_SECRET_KEY: process.env.BACHS_SECRET_KEY?.trim() || undefined,
+    BACHS_PRO_PRODUCT_ID: process.env.BACHS_PRO_PRODUCT_ID?.trim() || undefined,
+    BACHS_WEBHOOK_SECRET: process.env.BACHS_WEBHOOK_SECRET?.trim() || undefined,
+  });
+  if (!parsed.success) return null;
+  const { BACHS_SECRET_KEY: key } = parsed.data;
+  return {
+    secretKey: key,
+    apiUrl: key.startsWith("sk_live_") ? "https://api.bachs.io" : "https://sandbox-api.bachs.io",
+    proProductId: parsed.data.BACHS_PRO_PRODUCT_ID,
+    webhookSecret: parsed.data.BACHS_WEBHOOK_SECRET ?? null,
+  };
+}

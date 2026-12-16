@@ -85,7 +85,8 @@ export const privacyPolicy: LegalDoc = {
         "Google: sign-in and sending your email through Gmail.",
         "AvariAI (Mirakle Labs Ltd), with Google LLC (Gemini) and Anthropic PBC (Claude) behind it: the AI check and Rewrite.",
         "Sentry: error reports, with email addresses removed.",
-        "Tally: the waitlist survey.",
+        "Bachs: payments for Pro, in US dollars. Bachs holds your card details; we keep only your plan, its status and renewal date.",
+        "Tally: the waitlist survey (now closed).",
       ],
     },
     {

@@ -27,6 +27,9 @@
 Server vars are validated by `src/server/env.ts`. A missing Supabase var fails the request that needs it
 with a clear message; missing admin vars disable console login. Add every new var to this table,
 `.env.example` and `env.ts`.
+| `BACHS_SECRET_KEY` | server | optional | Bachs API key. `sk_sandbox_…` uses the sandbox API, `sk_live_…` the live one. Unset: no Upgrade button |
+| `BACHS_PRO_PRODUCT_ID` | server | with Bachs | The Pro product (`prod_…`, $9 a month, USD). Bachs → Products |
+| `BACHS_WEBHOOK_SECRET` | server | with Bachs | Signing secret of the webhook to `/api/webhooks/bachs`. Unset: the webhook answers 503 (plans still sync on return from checkout) |
 
 ## Local setup
 

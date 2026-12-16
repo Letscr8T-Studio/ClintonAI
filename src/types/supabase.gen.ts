@@ -125,6 +125,25 @@ export type Database = {
           },
         ];
       };
+      billing_events: {
+        Row: {
+          id: string;
+          received_at: string;
+          type: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          id: string;
+          received_at?: string;
+          type: string;
+        };
+        Update: {
+          id?: string;
+          received_at?: string;
+          type?: string;
+        };
+        Relationships: [];
+      };
       connected_accounts: {
         Row: {
           created_at: string;
@@ -298,6 +317,13 @@ export type Database = {
       profiles: {
         Row: {
           avatar_url: string | null;
+          bachs_customer_id: string | null;
+          billing_cancel_at_period_end: boolean;
+          billing_period_end: string | null;
+          billing_plan: string | null;
+          billing_status: string | null;
+          billing_subscription_id: string | null;
+          billing_updated_at: string | null;
           created_at: string;
           default_delay_seconds: number;
           display_name: string | null;
@@ -313,6 +339,13 @@ export type Database = {
         ComputedFields: never;
         Insert: {
           avatar_url?: string | null;
+          bachs_customer_id?: string | null;
+          billing_cancel_at_period_end?: boolean;
+          billing_period_end?: string | null;
+          billing_plan?: string | null;
+          billing_status?: string | null;
+          billing_subscription_id?: string | null;
+          billing_updated_at?: string | null;
           created_at?: string;
           default_delay_seconds?: number;
           display_name?: string | null;
@@ -327,6 +360,13 @@ export type Database = {
         };
         Update: {
           avatar_url?: string | null;
+          bachs_customer_id?: string | null;
+          billing_cancel_at_period_end?: boolean;
+          billing_period_end?: string | null;
+          billing_plan?: string | null;
+          billing_status?: string | null;
+          billing_subscription_id?: string | null;
+          billing_updated_at?: string | null;
           created_at?: string;
           default_delay_seconds?: number;
           display_name?: string | null;
@@ -627,6 +667,9 @@ export type Database = {
       owner_users: {
         Args: Record<PropertyKey, never>;
         Returns: {
+          billing_period_end: string;
+          billing_plan: string;
+          billing_status: string;
           checks_run: number;
           email: string;
           emails_cancelled: number;

@@ -28,6 +28,23 @@ export function effectivePlan(plan: unknown, until: string | null, now: Date = n
   return toPlan(plan);
 }
 
+/** Bachs subscription statuses that still count as paid (past_due: Bachs is retrying the card). */
+export const PAID_STATUSES = ["active", "trialing", "past_due"] as const;
+
+export type PlanSources = {
+  plan: unknown;
+  planUntil: string | null;
+  billingPlan: string | null;
+  billingStatus: string | null;
+};
+
+/** The plan in force: a paid subscription first, then a founder's pass, then Free. */
+export function currentPlan(s: PlanSources, now: Date = new Date()): Plan {
+  const paid = (PAID_STATUSES as readonly string[]).includes(s.billingStatus ?? "");
+  if (paid && s.billingPlan) return toPlan(s.billingPlan);
+  return effectivePlan(s.plan, s.planUntil, now);
+}
+
 export function limitFor(plan: Plan, kind: UsageKind): number {
   return PLAN_LIMITS[plan][kind];
 }

@@ -3,6 +3,14 @@
 Short records of decisions that shape the codebase. Newest first. Add an entry whenever you make a
 choice a future engineer might question. Format: date, decision, why, consequences.
 
+## 2026-12-14: Paid Pro through Bachs
+
+- **Decision:** Pro is sold through Bachs checkout at $9 a month in US dollars, USD cards only (`payment_method_types: ["USD_CARD"]`). Business stays "Contact us".
+- **How it works:** Settings → Upgrade asks `POST /api/billing/checkout` for a Bachs checkout page (a Bachs customer is created the first time; `profiles.bachs_customer_id`). Back on `/settings?billing=success`, the page asks Bachs for the customer's subscriptions before it renders, so Pro shows at once even if the webhook is late. `POST /api/webhooks/bachs` (HMAC-SHA256 over the raw body, 5-minute window, each event id once in `billing_events`) only means "something changed": we always re-read the subscriptions from Bachs, so repeated or out-of-order events can't leave a wrong plan.
+- **Plan order:** a paid subscription (active, trialing or past_due) beats a founder's pass, which beats Free (`currentPlan()`). Cancelling keeps Pro to the end of the paid period. Manage billing opens Bachs's own portal (card, invoices); its URL is a session credential and is never logged.
+- **Data:** we keep the Bachs customer and subscription ids, status, period end and cancel flag. Card details stay with Bachs. The privacy policy lists Bachs as a processor.
+- **To do:** the Bachs fee shows on top of $9 at checkout; find the setting that makes the merchant pay it, or ask Bachs. Live keys need a verified Bachs account.
+
 ## 2026-12-14: Waitlist and Tally removed; Pro passes in the console
 
 - **Why:** the validation phase is over and the app is live. The console should show real users only.
@@ -11,12 +19,12 @@ choice a future engineer might question. Format: date, decision, why, consequenc
 
 ## 2026-12-14: Plans and monthly usage limits
 
-- **Decision (founder):** Free, Pro ($9/mo) and Business ($15 per person/mo). Branding is in every plan. Free gets **3 Safe Sends, 20 AI-checked emails and 10 rewrites a month**; Pro and Business are "unlimited" with fair-use ceilings (3,000 Safe Sends, 3,000 checks, 1,000 rewrites). Numbers live in `src/lib/plans.ts`.
+- **Decision (founder):** Free and Pro ($9/mo) at launch. Business is shown as "Contact us" with no price until its team features exist (invites, one shared team brand, one bill for the team); founders can still give Business as a pass. Branding is in every plan. Free gets **3 Safe Sends, 20 AI-checked emails and 10 rewrites a month**; Pro and Business are "unlimited" with fair-use ceilings (3,000 Safe Sends, 3,000 checks, 1,000 rewrites). Numbers live in `src/lib/plans.ts`.
 - **How it's enforced:** on the server only (`src/server/usage/`), so the web app, the extension and scripts all hit the same limit. `usage_take()` counts and checks in one locked step. Usage is keyed on a SHA-256 of the sign-in email, so deleting the account and signing up again doesn't reset the month. Rows hold hashes only, never email text (trust rule 6), and are kept for this month and last month.
 - **What counts:** a Safe Send email when it's queued; a _checked email_ = the same recipients on the same day (the extension re-checks while typing, and that stays one); every rewrite.
 - **At the limit:** Safe Send is refused but the email can still go as a normal email; the AI check falls back to the built-in rules with a notice (advise, never block: trust rule 4); Rewrite says when it comes back. Fails open if the database is down. The per-minute rate limits stay.
 - **Plan** is `profiles.plan`, settable by the server only (no user grant). Settings shows "Your plan" with this month's counts. Until billing exists, a founder can set a plan by hand: `update public.profiles set plan = 'pro' where user_id = '…'`.
-- **Billing: Bachs** (bachs.io), **US dollars only** (founder decision; Bachs subscriptions bill USD cards). Not built yet.
+- **Billing: Bachs** (bachs.io), **US dollars only** (founder decision; Bachs subscriptions bill USD cards). Built: see "Paid Pro through Bachs" above.
 
 ## 2026-12-14: Google verification approved
 

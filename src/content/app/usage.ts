@@ -26,6 +26,7 @@ export const planCopy = {
   of: (used: number, limit: number) => `${used} of ${limit}`,
   unlimited: (used: number) => `${used} · unlimited`,
   resets: (date: string) => `Resets on ${date}`,
+  passUntil: (date: string) => `Until ${date}.`,
   /** Until paid plans open. */
   upgradeSoon: "Pro, with unlimited Safe Send, checks and rewrites, is coming very soon.",
 };
