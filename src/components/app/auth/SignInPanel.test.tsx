@@ -20,6 +20,12 @@ describe("SignInPanel", () => {
     }
   });
 
+  it("welcomes people the extension sent here right after it was added", () => {
+    render(<SignInPanel next="/home" error={null} fromExtension />);
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(loginCopy.extension.title);
+    expect(screen.getByText(loginCopy.extension.eyebrow)).toBeInTheDocument();
+  });
+
   it("shows an error as an alert", () => {
     render(<SignInPanel next="/dashboard" error="Sign-in was cancelled." />);
     expect(screen.getByRole("alert")).toHaveTextContent("cancelled");

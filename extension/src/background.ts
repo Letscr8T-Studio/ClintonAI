@@ -1,6 +1,6 @@
 import { fetchAccount } from "./account";
 import { runCheck } from "./check";
-import { CLINTON_URL } from "./config";
+import { CLINTON_URL, links } from "./config";
 import { isExtensionRequest, type ExtensionRequest } from "./messages";
 import { fetchOutbox, runOutboxAction } from "./outbox";
 import { queueEmail, takeBack } from "./send";
@@ -29,4 +29,10 @@ chrome.runtime.onMessage.addListener((message: unknown, sender, reply) => {
   if (sender.id !== chrome.runtime.id || !isExtensionRequest(message)) return false;
   handle(message).then(reply);
   return true; // the reply comes later
+});
+
+// Added from the Chrome Web Store: open sign-in once, so the account is made right away (signing in
+// also signs new people up). Not on updates, and not when Chrome or the extension is reloaded.
+chrome.runtime.onInstalled.addListener(({ reason }) => {
+  if (reason === chrome.runtime.OnInstalledReason.INSTALL) void chrome.tabs.create({ url: links.welcome });
 });

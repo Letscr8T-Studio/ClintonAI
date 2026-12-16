@@ -7,23 +7,24 @@ import { SignInForm } from "./SignInForm";
 
 const at = (ms: number) => ({ animationDelay: `${ms}ms` });
 
-type Props = { next: string; error: string | null };
+type Props = { next: string; error: string | null; fromExtension?: boolean };
 
 /** The sign-in column: heading, Google button and a plain account of what is shared. */
-export function SignInPanel({ next, error }: Props) {
+export function SignInPanel({ next, error, fromExtension = false }: Props) {
+  const head = fromExtension ? copy.extension : copy;
   return (
     <div className="mx-auto flex w-full max-w-[420px] flex-col">
       <Chip tone="tint" size="md" dot className="cl-rise self-start">
-        {copy.eyebrow}
+        {head.eyebrow}
       </Chip>
       <h1
         className="cl-rise mt-5 mb-0 font-display text-[clamp(30px,4vw,48px)] leading-[1.02] font-bold tracking-[-0.04em]"
         style={at(80)}
       >
-        {copy.title}
+        {head.title}
       </h1>
       <p className="cl-rise mt-3 mb-6 text-base text-muted sm:mb-8 sm:text-[17px]" style={at(160)}>
-        {copy.body}
+        {head.body}
       </p>
 
       {error ? (

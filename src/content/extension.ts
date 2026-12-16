@@ -54,6 +54,8 @@ export const composeBarCopy = {
   toCheck: (n: number) => (n === 1 ? "1 to check" : `${n} to check`),
   /** The findings panel's own name, for screen readers. */
   panelLabel: "What Clinton AI found",
+  /** Signed out: the pill opens sign-in, which also makes the account. */
+  setUp: "Set up Clinton AI, free",
   signIn: "Sign in to Clinton AI",
   connectGmail: "Connect Gmail to Clinton AI",
   offline: "Clinton AI is offline",

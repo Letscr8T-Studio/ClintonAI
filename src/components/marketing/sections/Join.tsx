@@ -2,7 +2,7 @@ import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRight } from "@/components/ui/icons";
 import { Section } from "@/components/ui/Section";
 import { joinSection as j } from "@/content/join";
-import { signUpHref } from "@/content/navigation";
+import { addToChromeHref, signUpHref } from "@/content/navigation";
 import { StatusCards } from "../visuals/StatusCards";
 
 /** The closing call to action: it goes straight to sign-in. */
@@ -23,10 +23,16 @@ export function Join() {
             {j.titleStart} <span className="text-brand">{j.accent}</span> {j.titleEnd}
           </h2>
           <p className="m-0 text-[17px] leading-[1.6] text-muted">{j.body}</p>
-          <div className="mt-2">
-            <ButtonLink href={signUpHref} size="lg" className="px-[26px] shadow-cta">
+          <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <ButtonLink href={addToChromeHref} size="lg" className="px-[26px] shadow-cta">
               {j.cta} <ArrowRight />
             </ButtonLink>
+            <a
+              href={signUpHref}
+              className="text-sm font-medium text-brand underline-offset-4 hover:underline"
+            >
+              {j.web}
+            </a>
           </div>
         </div>
         <StatusCards />

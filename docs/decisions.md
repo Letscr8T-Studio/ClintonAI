@@ -3,6 +3,11 @@
 Short records of decisions that shape the codebase. Newest first. Add an entry whenever you make a
 choice a future engineer might question. Format: date, decision, why, consequences.
 
+## 2026-12-16: Extension first
+
+- **Decision (founder):** the landing page's main buttons say "Add to Chrome" and go to the Chrome Web Store (`addToChromeHref`). People create their account when they first use Clinton AI: the extension opens `/login?from=extension` right after it's added, and in Gmail a signed-out pill says "Set up Clinton AI, free" and opens sign-in. "Use it on the web" and "Sign in" stay for people not on Chrome and for existing users.
+- **Consequences:** the extension must be Public on the Chrome Web Store (not Unlisted). Extension 0.1.1 carries the install welcome. Visitors on Safari, Firefox or phones land on a store page they can't use, so the web-app link stays next to every Add to Chrome button.
+
 ## 2026-12-14: Paid Pro through Bachs
 
 - **Decision:** Pro is sold through Bachs checkout at $9 a month in US dollars, USD cards only (`payment_method_types: ["USD_CARD"]`). Business stays "Contact us".

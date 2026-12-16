@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { Close, Menu } from "@/components/ui/icons";
-import { mainNav, primaryCta } from "@/content/navigation";
+import { headerCta, mainNav, signInLink } from "@/content/navigation";
 
 /** Disclosure menu for narrow screens. Closes on Escape, on link click and on outside click. */
 export function MobileNav() {
@@ -29,7 +29,7 @@ export function MobileNav() {
     };
   }, [open]);
 
-  const links = [...mainNav, primaryCta];
+  const links = [...mainNav, headerCta, signInLink];
 
   return (
     <div ref={root} className="relative min-[821px]:hidden">

@@ -2,7 +2,15 @@ import { describe, expect, it } from "vitest";
 import { site } from "@/config/site";
 import { compareRows } from "./compare";
 import { faqs } from "./faq";
-import { footerNav, legalLinks, mainNav, primaryCta, sectionIds, signUpHref } from "./navigation";
+import {
+  addToChromeHref,
+  footerNav,
+  legalLinks,
+  mainNav,
+  primaryCta,
+  sectionIds,
+  signUpHref,
+} from "./navigation";
 import { pillars } from "./platform";
 import { roadmapStages } from "./roadmap";
 
@@ -13,14 +21,14 @@ const ids = new Set<string>(Object.values(sectionIds));
 const unique = (values: string[]) => new Set(values).size === values.length;
 
 describe("content integrity", () => {
-  it("every nav link points at a known section id, a legal page, or sign-in", () => {
-    const pages = [...legalLinks.map((l) => l.href), signUpHref];
+  it("every nav link points at a known section id, a legal page, sign-in or the Chrome Web Store", () => {
+    const pages = [...legalLinks.map((l) => l.href), signUpHref, addToChromeHref];
     for (const link of [...mainNav, ...footerNav.flat(), primaryCta]) {
       if (pages.includes(link.href)) continue;
       expect(ids, link.href).toContain(link.href.replace(/^#/, ""));
     }
-    expect(pages).toEqual(["/privacy", "/terms", "/login"]);
-    expect(primaryCta.href).toBe("/login");
+    expect(pages.slice(0, 3)).toEqual(["/privacy", "/terms", "/login"]);
+    expect(primaryCta.href).toMatch(/^https:\/\/chromewebstore\.google\.com\/detail\//);
   });
 
   it("marks live features only on partly-live pillars, and only ones the pillar lists", () => {

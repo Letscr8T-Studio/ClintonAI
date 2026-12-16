@@ -1,4 +1,5 @@
 import { appRoutes } from "@/config/routes";
+import { site } from "@/config/site";
 import type { Cta, NavLink } from "./types";
 
 /**
@@ -20,14 +21,20 @@ export const sectionIds = {
 
 const anchor = (id: keyof typeof sectionIds) => `#${sectionIds[id]}`;
 
-/** Where every "try it" button goes: Google sign-in, which also signs new people up. */
+/** Google sign-in, which also signs new people up: the web app's way in. */
 export const signUpHref = appRoutes.login;
+
+/**
+ * Where every main "get it" button goes: the Chrome Web Store. People add the extension first and
+ * create their account the first time they use Clinton AI in Gmail (the extension opens sign-in).
+ */
+export const addToChromeHref = site.chromeWebStoreUrl;
 
 export const announcement = {
   label: "Announcement",
-  href: signUpHref,
-  text: "Clinton AI is live, and now inside Gmail too.",
-  cta: "Try it free →",
+  href: addToChromeHref,
+  text: "Clinton AI is live, right inside Gmail.",
+  cta: "Add to Chrome →",
 };
 
 export const mainNav: NavLink[] = [
@@ -37,7 +44,13 @@ export const mainNav: NavLink[] = [
   { href: anchor("faq"), label: "FAQ" },
 ];
 
-export const primaryCta: Cta = { href: signUpHref, label: "Try it free" };
+export const primaryCta: Cta = { href: addToChromeHref, label: "Add to Chrome, it's free" };
+
+/** The header's shorter button, and the web app for people not on Chrome. */
+export const headerCta: Cta = { href: addToChromeHref, label: "Add to Chrome" };
+export const webAppCta: Cta = { href: signUpHref, label: "Use it on the web" };
+/** For people who already have an account. */
+export const signInLink: Cta = { href: signUpHref, label: "Sign in" };
 
 /** The legal pages; real routes, so they work from any page. */
 export const legalLinks: NavLink[] = [
@@ -54,7 +67,8 @@ export const footerNav: NavLink[][] = [
   [
     { href: anchor("roadmap"), label: "Roadmap" },
     { href: anchor("faq"), label: "FAQ" },
-    { href: signUpHref, label: "Try it free" },
+    { href: addToChromeHref, label: "Add to Chrome" },
+    signInLink,
   ],
   legalLinks,
 ];

@@ -1,7 +1,7 @@
 import { ButtonLink } from "@/components/ui/Button";
 import { ArrowRight } from "@/components/ui/icons";
 import { Logo } from "@/components/ui/Logo";
-import { anchor, mainNav, primaryCta } from "@/content/navigation";
+import { anchor, headerCta, mainNav, signInLink } from "@/content/navigation";
 import { MobileNav } from "./MobileNav";
 
 export function SiteHeader() {
@@ -20,8 +20,14 @@ export function SiteHeader() {
         ))}
       </nav>
       <div className="flex items-center gap-2">
-        <ButtonLink href={primaryCta.href} className="max-[380px]:hidden">
-          {primaryCta.label} <ArrowRight />
+        <a
+          href={signInLink.href}
+          className="hidden px-3 py-2.5 text-[15px] text-body no-underline hover:text-brand min-[821px]:inline"
+        >
+          {signInLink.label}
+        </a>
+        <ButtonLink href={headerCta.href} className="max-[380px]:hidden">
+          {headerCta.label} <ArrowRight />
         </ButtonLink>
         <MobileNav />
       </div>

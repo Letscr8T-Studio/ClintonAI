@@ -6,8 +6,10 @@ export const joinSection = {
   titleStart: "Never write",
   accent: "“please ignore my last email”",
   titleEnd: "again.",
-  body: "Sign in with Google, connect your Gmail, and send your next email with Clinton. Free to start, anywhere in the world.",
-  cta: "Try Clinton AI free",
+  body: "Add Clinton AI to Chrome and open Gmail. The first time you use it, sign in with Google and you're set. Free to start, anywhere in the world.",
+  cta: "Add Clinton AI to Chrome",
+  /** For people not on Chrome (Safari, Firefox, phones). */
+  web: "Not on Chrome? Use Clinton AI on the web",
 };
 
 export type StatusCardTone = "brand" | "tint" | "ink";

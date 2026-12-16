@@ -98,7 +98,7 @@ describe("compose bar: the check", () => {
 
   it("doesn't check for signed-out people: it sends them to sign in", async () => {
     const { api, open } = setup({ kind: "signed-out" });
-    await openPanel(copy.signIn);
+    await openPanel(copy.setUp);
     expect(open).toHaveBeenCalledWith("http://localhost:3000/login");
     await new Promise((r) => setTimeout(r, 1700));
     expect(api.requestCheck).not.toHaveBeenCalled();

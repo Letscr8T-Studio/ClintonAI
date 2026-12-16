@@ -4,6 +4,12 @@ export const loginCopy = {
   eyebrow: "Welcome",
   title: "Sign in to Clinton AI",
   body: "Use the Google account you send email from.",
+  /** Opened by the Chrome extension right after it's added (/login?from=extension). */
+  extension: {
+    eyebrow: "Clinton AI is added to Chrome",
+    title: "One step: sign in",
+    body: "Use the Google account you send email from. It's free to start. Then open Gmail: Clinton AI sits next to Send.",
+  },
   button: "Continue with Google",
   pending: "Opening Google…",
   sharesTitle: "Signing in shares",

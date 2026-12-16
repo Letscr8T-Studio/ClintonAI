@@ -1,4 +1,4 @@
-import { anchor, primaryCta } from "./navigation";
+import { primaryCta, webAppCta } from "./navigation";
 
 export const hero = {
   headingId: "hero-h",
@@ -7,8 +7,8 @@ export const hero = {
   accent: "Unsend it.",
   body: "Send with Clinton AI and take your email back for up to 24 hours, even after it's opened. It also catches mistakes before you hit send.",
   primaryCta,
-  secondaryCta: { href: anchor("product"), label: "See everything it does" },
-  reassurance: "Free to start · Sends from your own inbox · Works right inside Gmail",
+  secondaryCta: webAppCta,
+  reassurance: "Free to start · Works right inside Gmail · Sends from your own inbox",
 };
 
 /** The two decorative cards floating beside the hero on wide screens. */

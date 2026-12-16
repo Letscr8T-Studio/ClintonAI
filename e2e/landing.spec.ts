@@ -13,18 +13,18 @@ test.describe("Landing page", () => {
     expect(await axeViolations(page)).toEqual([]);
   });
 
-  test("every try-it button goes to sign-in", async ({ page }) => {
+  test("the main buttons go to the Chrome Web Store, and the web app to sign-in", async ({ page }) => {
     await page.goto("/");
-    const hero = page.getByRole("main").getByRole("link", { name: "Try it free" }).first();
-    await expect(hero).toHaveAttribute("href", "/login");
-    await expect(page.locator("#join").getByRole("link", { name: /Try Clinton AI free/ })).toHaveAttribute(
+    const store = /^https:\/\/chromewebstore\.google\.com\/detail\//;
+    const main = page.getByRole("main");
+    await expect(main.getByRole("link", { name: "Add to Chrome, it's free" }).first()).toHaveAttribute(
       "href",
-      "/login",
+      store,
     );
-    await page
-      .locator("#join")
-      .getByRole("link", { name: /Try Clinton AI free/ })
-      .click();
+    await expect(
+      page.locator("#join").getByRole("link", { name: /Add Clinton AI to Chrome/ }),
+    ).toHaveAttribute("href", store);
+    await main.getByRole("link", { name: "Use it on the web" }).first().click();
     await expect(page).toHaveURL(/\/login$/);
   });
 

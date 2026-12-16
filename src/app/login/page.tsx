@@ -9,7 +9,7 @@ import { getCurrentUser } from "@/server/auth/user";
 
 export const metadata: Metadata = { title: "Sign in", robots: { index: false } };
 
-type Props = { searchParams: Promise<{ next?: string; error?: string }> };
+type Props = { searchParams: Promise<{ next?: string; error?: string; from?: string }> };
 
 export default async function LoginPage({ searchParams }: Props) {
   const params = await searchParams;
@@ -23,7 +23,11 @@ export default async function LoginPage({ searchParams }: Props) {
         id="main"
         className="stage-paper relative z-10 -mt-7 flex items-start rounded-t-[28px] px-5 pt-8 pb-10 shadow-[0_-24px_48px_-24px_rgba(10,20,90,0.45)] sm:items-center sm:px-10 sm:pt-12 lg:mt-0 lg:items-center lg:rounded-none lg:py-16 lg:shadow-none"
       >
-        <SignInPanel next={next} error={loginErrorMessage(params.error)} />
+        <SignInPanel
+          next={next}
+          error={loginErrorMessage(params.error)}
+          fromExtension={params.from === "extension"}
+        />
       </main>
     </div>
   );

@@ -16,7 +16,7 @@ export type PillStatus = {
 
 export function pillStatus(account: AccountState | null, check: CheckStatus, found: number): PillStatus {
   if (!account) return { label: copy.loading, tone: "off" };
-  if (account.kind === "signed-out") return { label: copy.signIn, tone: "off", action: links.login };
+  if (account.kind === "signed-out") return { label: copy.setUp, tone: "off", action: links.login };
   if (account.kind === "offline") return { label: copy.offline, tone: "off" };
   if (account.me.gmail?.status !== "active")
     return { label: copy.connectGmail, tone: "off", action: links.home };
