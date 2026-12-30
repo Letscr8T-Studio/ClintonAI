@@ -3,7 +3,7 @@ import type { EmailRow } from "@/types/database";
 import { getBrandForSender } from "@/server/brand/repository";
 import { getSenderSignature } from "@/server/profiles/repository";
 import { sendRawMessage } from "@/server/google/gmail";
-import { buildPlainEmail } from "@/server/google/mime";
+import { type MailFile, buildPlainEmail } from "@/server/google/mime";
 import { buildCard } from "./card";
 import { deleteUnsent, withdrawRecipients } from "./repository";
 import { prepareSafeSend } from "./service";
@@ -25,8 +25,10 @@ export async function sendSafeSendCopies(
   body: string,
   from: Sender,
   accessToken: string,
+  files: MailFile[] = [],
 ): Promise<SafeSendDelivery> {
-  const prepared = await prepareSafeSend(email, body);
+  // Attachments go behind the link with the text, never into the card email.
+  const prepared = await prepareSafeSend(email, body, files);
   // The card wears the sender's colours, business name and headline. Never worth failing a send over.
   const orNull = (what: string) => (error: unknown) => {
     console.error(`${what} not loaded`, error instanceof Error ? error.message : error);

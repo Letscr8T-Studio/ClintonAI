@@ -16,12 +16,16 @@ type Props = {
   banner?: ReactNode;
   /** Inside Settings: no landmarks or h1 of its own, and no full-screen height. */
   embedded?: boolean;
+  /** The link token, so attachments can be opened (the live page only). */
+  token?: string;
 };
 
-function Message({ view, embedded }: { view: SafeSendViewModel; embedded: boolean }) {
+type MessageProps = { view: SafeSendViewModel; embedded: boolean; token?: string };
+
+function Message({ view, embedded, token }: MessageProps) {
   switch (view.kind) {
     case "readable":
-      return <SafeSendLetter view={view} embedded={embedded} />;
+      return <SafeSendLetter view={view} embedded={embedded} token={token} />;
     case "withdrawn":
       return (
         <Notice
@@ -62,7 +66,7 @@ function Message({ view, embedded }: { view: SafeSendViewModel; embedded: boolea
  * that overlaps it, or why it can no longer be read. The badge, the real sender address and the
  * Clinton AI footer stay whatever the brand.
  */
-export function RecipientView({ view, banner, embedded = false }: Props) {
+export function RecipientView({ view, banner, embedded = false, token }: Props) {
   const brand = "brand" in view ? view.brand : null;
   const scope = accentScope(brand);
   const Main = embedded ? "div" : "main";
@@ -77,7 +81,7 @@ export function RecipientView({ view, banner, embedded = false }: Props) {
       />
       <div className="relative mx-auto -mt-20 max-w-[780px] px-4 pb-10 sm:-mt-24">
         <Main id={embedded ? undefined : "main"}>
-          <Message view={view} embedded={embedded} />
+          <Message view={view} embedded={embedded} token={token} />
         </Main>
         <Footer className="flex flex-col items-center gap-2 pt-10 text-center text-[13px] text-muted">
           <a

@@ -25,5 +25,5 @@ export default async function SafeSendMessagePage({ params }: Props) {
   if (await limiter.take(ip)) return <RecipientView view={{ kind: "not_found" }} />;
 
   const { token } = await params;
-  return <RecipientView view={await viewByToken(token)} />;
+  return <RecipientView view={await viewByToken(token)} token={token} />;
 }

@@ -40,6 +40,26 @@ export async function openByTokenHash(tokenHash: string) {
   return data?.[0] ?? null;
 }
 
+/**
+ * A link's message, for downloading an attachment: whether it can still be read and where its
+ * content is. Unlike opening, this doesn't count as an open.
+ */
+export async function peekByTokenHash(tokenHash: string) {
+  const { data, error } = await getSupabaseAdmin()
+    .from("safe_send_recipients")
+    .select(
+      "message_id, withdrawn_at, safe_send_messages (storage_path, expires_at, withdrawn_at, content_deleted_at)",
+    )
+    .eq("token_hash", tokenHash)
+    .maybeSingle();
+  if (error) throw fail("find the Safe Send message", error.message);
+  const m = data?.safe_send_messages;
+  if (!data || !m) return null;
+  const readable =
+    !data.withdrawn_at && !m.withdrawn_at && !m.content_deleted_at && new Date(m.expires_at) > new Date();
+  return { messageId: data.message_id, storagePath: m.storage_path, readable };
+}
+
 /** Destroys keys (one message, or every expired one) and returns the files to delete. */
 export async function shred(messageId?: string) {
   const { data, error } = await getSupabaseAdmin().rpc(

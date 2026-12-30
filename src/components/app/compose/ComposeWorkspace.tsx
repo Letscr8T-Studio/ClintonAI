@@ -85,7 +85,6 @@ export function ComposeWorkspace(props: Props) {
     setErrors(found);
     if (Object.keys(found).length) return;
     if (files.uploading) return files.notify(attachCopy.stillUploading);
-    if (options.safeSend && files.items.length) return files.notify(attachCopy.noSafeSend);
     const email = toDraft(values, files.refs());
     const result = await check({ ...email, attachments: email.attachments.map((a) => a.name) });
     // Nothing to flag: it goes straight to the Outbox; the Smart Delay is the safety net.

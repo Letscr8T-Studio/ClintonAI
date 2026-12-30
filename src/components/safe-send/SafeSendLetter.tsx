@@ -1,6 +1,7 @@
 import { LocalTime } from "@/components/ui/LocalTime";
 import { viewCopy as copy } from "@/content/app/safe-send";
 import type { SafeSendViewModel } from "@/types/safe-send";
+import { Attachments } from "./Attachments";
 import { Linked, SignOff } from "./SignOff";
 
 type Readable = Extract<SafeSendViewModel, { kind: "readable" }>;
@@ -8,9 +9,15 @@ type Readable = Extract<SafeSendViewModel, { kind: "readable" }>;
 /**
  * A Safe Send message as a letter on the sender's letterhead: when it was sent, the subject as
  * its headline, who it's from (always the real address) and to, the text in reading type (links
- * clickable, never HTML), and a sign-off. Replies happen in the reader's own inbox.
+ * clickable, never HTML), a sign-off, and any attached files. Replies happen in the reader's own inbox.
  */
-export function SafeSendLetter({ view, embedded = false }: { view: Readable; embedded?: boolean }) {
+type Props = {
+  view: Readable;
+  embedded?: boolean;
+  /** The link token, to open attachments. */ token?: string;
+};
+
+export function SafeSendLetter({ view, embedded = false, token }: Props) {
   const Title = embedded ? "p" : "h1";
   return (
     <article className="cl-rise overflow-hidden rounded-[28px] border border-line bg-surface shadow-mock">
@@ -43,6 +50,7 @@ export function SafeSendLetter({ view, embedded = false }: { view: Readable; emb
           <Linked text={view.body} />
         </div>
         <SignOff view={view} />
+        {token && view.files?.length ? <Attachments token={token} files={view.files} /> : null}
       </div>
     </article>
   );

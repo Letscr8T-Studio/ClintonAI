@@ -20,7 +20,7 @@ export const faqs: FaqItem[] = [
   {
     question: "What if they already opened it?",
     answer:
-      "With Safe Send you can still take it back for 24 hours. The message stops opening, so it can’t be reread or passed on from that point (Safe Send doesn’t carry attachments yet). The subject line stays, and nobody can stop a screenshot, so Clinton never promises that.",
+      "With Safe Send you can still take it back for 24 hours. The message stops opening, so it can’t be reread or passed on from that point, and its attached files stop downloading. A file someone already saved stays with them. The subject line stays, and nobody can stop a screenshot, so Clinton never promises that.",
   },
   {
     question: "Does Clinton read my inbox?",

@@ -53,13 +53,22 @@ export const viewCopy = {
   pitch: "Clinton AI checks your emails before they go and lets you take them back.",
   pitchLink: "Try it free",
   noSubject: "(no subject)",
+  files: {
+    title: "Attachments",
+    download: (name: string) => `Download ${name}`,
+    downloading: "Opening�",
+    /** Shown on the page, under the files. */
+    note: "Files open only while this message can be read.",
+    unavailable: "This file can no longer be opened.",
+    failed: "That didn't work. Try again in a moment.",
+  },
 };
 
 /** The sender's side: Compose toggle and Outbox controls. */
 export const safeSendCopy = {
   toggle: "Safe Send",
   toggleHelp:
-    "Recipients get a private link instead of your text, so you can withdraw it for 24 hours. The subject line still shows in their inbox.",
+    "Recipients get a private link instead of your text and files, so you can withdraw it for 24 hours. The subject line still shows in their inbox, and a file someone already downloaded stays with them.",
   suggest: "This one looks sensitive. Turn on Safe Send so you can take it back for 24 hours.",
   suggestButton: "Turn on Safe Send",
   tooMany: `Safe Send works for up to ${SAFE_SEND_MAX_RECIPIENTS} people.`,

@@ -7,17 +7,27 @@ import type { OutboxEmail } from "@/types/emails";
 import type { SafeSendViewModel } from "@/types/safe-send";
 import { recordActivity } from "@/server/emails/repository";
 import { getAppUrl } from "@/server/env";
+import type { MailFile } from "@/server/google/mime";
+import { packContent, unpackContent } from "./content";
+import { filePath, sealFile } from "./files";
 import { hashToken, isLinkToken, newDataKey, newLinkToken, openContent, sealContent } from "./keys";
 import * as repo from "./repository";
-import { downloadContent, removeContent, uploadContent } from "./storage";
+import { downloadContent, removeContent, uploadContent, uploadFile } from "./storage";
 
 const strings = (v: unknown): string[] =>
   Array.isArray(v) ? v.filter((x): x is string => typeof x === "string") : [];
 
 export type PreparedSafeSend = { messageId: string; links: { email: string; url: string }[] };
 
-/** Encrypts the body with a fresh key, stores it privately, and creates one link per person. */
-export async function prepareSafeSend(email: EmailRow, body: string): Promise<PreparedSafeSend> {
+/**
+ * Encrypts the body (and each attached file, with its own key) under a fresh message key, stores
+ * it privately, and creates one link per person.
+ */
+export async function prepareSafeSend(
+  email: EmailRow,
+  body: string,
+  files: MailFile[] = [],
+): Promise<PreparedSafeSend> {
   const people = [
     ...new Set(
       [email.to_recipients, email.cc_recipients, email.bcc_recipients]
@@ -29,8 +39,14 @@ export async function prepareSafeSend(email: EmailRow, body: string): Promise<Pr
   const dataKey = newDataKey();
   const storagePath = `${email.user_id}/${randomUUID()}.bin`;
 
-  await uploadContent(storagePath, sealContent(body, dataKey));
   try {
+    const refs = [];
+    for (const [i, file] of files.entries()) {
+      const { key, sealed } = sealFile(file.data);
+      await uploadFile(filePath(storagePath, i), sealed);
+      refs.push({ name: file.name, type: file.type, size: file.data.length, key });
+    }
+    await uploadContent(storagePath, sealContent(packContent({ body, files: refs }), dataKey));
     const { messageId } = await repo.createSafeSend({
       emailId: email.id,
       userId: email.user_id,
@@ -67,6 +83,7 @@ export async function viewByToken(token: string): Promise<SafeSendView> {
   ]);
   if (!dataKey || !sealed) return { kind: "unreadable" };
   try {
+    const content = unpackContent(openContent(sealed, dataKey));
     return {
       kind: "readable",
       ...sender,
@@ -75,7 +92,8 @@ export async function viewByToken(token: string): Promise<SafeSendView> {
       sentAt: row.sent_at,
       expiresAt: row.expires_at,
       // The signature becomes the sign-off, when the message still ends with the current one.
-      ...splitSignature(openContent(sealed, dataKey), row.sender_signature),
+      ...splitSignature(content.body, row.sender_signature),
+      files: content.files.map(({ name, type, size }) => ({ name, type, size })),
     };
   } catch {
     return { kind: "unreadable" };

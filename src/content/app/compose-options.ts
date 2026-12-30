@@ -28,7 +28,6 @@ export const attachCopy = {
   tooBig: "Attachments can be up to 18 MB in total.",
   tooMany: "Up to 10 files per email.",
   stillUploading: "Wait a moment: the attachments are still uploading.",
-  noSafeSend: "Safe Send can't carry attachments yet. Remove them or turn Safe Send off.",
 };
 
 export const scheduleCopy = {

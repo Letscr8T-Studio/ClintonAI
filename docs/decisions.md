@@ -3,6 +3,13 @@
 Short records of decisions that shape the codebase. Newest first. Add an entry whenever you make a
 choice a future engineer might question. Format: date, decision, why, consequences.
 
+## 2026-12-30: Attachments with Safe Send
+
+- **Decision:** Safe Send now carries attachments, with the same limits as normal emails (10 files, 18 MB). The card email still carries nothing: the files are listed on the recipient's page under the message.
+- **How it works:** when the email leaves, each file is encrypted with its own random AES-256-GCM key and stored next to the content in the private `safe-send` bucket (`<content>.f<n>.bin`, iv ‖ ciphertext ‖ tag). The file keys, names, types and sizes live only inside the sealed content (`{"v":2,body,files}`), so destroying the message key shreds them too. Clicking a file asks `POST /api/safe-send/file` (public, rate-limited, doesn't count as an open) for a one-minute signed link to the encrypted file plus that one file's key; the browser decrypts it with WebCrypto and saves it. Decrypting in the browser keeps large files clear of Vercel's 4.5 MB response limit and means the plain file never leaves our server. Withdraw and expiry delete the content file and every possible file path next to it.
+- **Honest claim (trust rule 7):** withdrawing stops every download from then on, but a file someone already saved stays with them. Compose's Safe Send help text, the FAQ and the recipient page say so.
+- **Consequences:** no schema change. Messages sealed before this are bare text and still open. The privacy policy now names Safe Send attachments. The extension still can't send Gmail attachments through Clinton AI (Gmail doesn't let us read them).
+
 ## 2026-12-16: Welcome and nudge emails, feedback, and Upgrade at the limit
 
 - **Emails (Resend):** a welcome email 5 minutes after sign-up; a day later, "connect Gmail" to anyone who hasn't; a day after connecting, "send your first email" to anyone who hasn't written one. Each once per person, at most one a day, only for people who signed up in the last 8 days, never after they unsubscribe. `lifecycle_due()` decides; `lifecycle_emails` records each send (claimed before sending, released if Resend fails). pg_cron calls `/api/cron/lifecycle` every 10 minutes with the dispatcher's URL and secret. Sent from `EMAIL_FROM` (`no-reply@`): the emails ask for no replies and point to Send feedback instead (founder decision). One-click unsubscribe (RFC 8058) plus a footer link to `/unsubscribe`, where a button (not the link) unsubscribes, so mail scanners can't. Off until `RESEND_API_KEY` and `EMAIL_FROM` are set.

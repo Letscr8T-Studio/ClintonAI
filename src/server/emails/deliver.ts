@@ -87,8 +87,8 @@ export async function deliver(email: EmailRow, now = new Date()): Promise<Delive
     let note: string | null = null;
     const open = email.track_opens && !email.safe_send ? newOpenToken() : null;
     if (email.safe_send) {
-      // Each person gets a card with their own private link instead of the text.
-      const result = await sendSafeSendCopies(email, body, from, accessToken);
+      // Each person gets a card with their own private link instead of the text and files.
+      const result = await sendSafeSendCopies(email, body, from, accessToken, attached);
       messageId = result.providerMessageId;
       if (result.notDelivered.length) note = safeSendCopy.partialFailure(result.notDelivered.join(", "));
     } else {

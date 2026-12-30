@@ -8,7 +8,7 @@ export type DraftEmail = {
   bcc?: string[];
   subject: string;
   body: string;
-  /** File names. Compose has no attachments yet, so this is empty until Safe Send. */
+  /** File names. The attached files, so the check can spot a missing attachment. */
   attachments: string[];
 };
 

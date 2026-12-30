@@ -63,8 +63,7 @@ describe("POST /api/emails send options", () => {
     expect(await res.json()).toEqual({ ok: false, error: emailActionErrors.badAttachment });
   });
 
-  it("refuses attachments or open tracking together with Safe Send, and more than 18 MB", async () => {
-    expect((await post({ safeSend: true, attachments: [file()] })).status).toBe(400);
+  it("refuses open tracking together with Safe Send, and more than 18 MB", async () => {
     expect((await post({ safeSend: true, trackOpens: true })).status).toBe(400);
     const big = { ...file(), size: 10 * 1024 * 1024 };
     const two = [big, { ...big, path: `${USER}/44444444-4444-4444-8444-444444444444` }];

@@ -46,6 +46,16 @@ beforeEach(() => {
 });
 
 describe("sendSafeSendCopies", () => {
+  it("puts attachments behind the link, never in the card email", async () => {
+    const files = [{ name: "offer.pdf", type: "application/pdf", data: Buffer.from("%PDF secret") }];
+    await sendSafeSendCopies(email, "body", from, "token", files);
+    expect(m.prepare).toHaveBeenCalledWith(email, "body", files);
+    for (const [, raw] of m.send.mock.calls) {
+      expect(decode(raw as string)).not.toContain("offer.pdf");
+      expect(decode(raw as string)).not.toContain("multipart/mixed");
+    }
+  });
+
   it("sends each person their own card and link, and never reveals Bcc", async () => {
     expect(await sendSafeSendCopies(email, "secret body", from, "token")).toEqual({
       providerMessageId: "gmail-id",

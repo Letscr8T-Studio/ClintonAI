@@ -103,10 +103,6 @@ export const queueRequestSchema = checkRequestSchema
     message: `Safe Send works for up to ${SAFE_SEND_MAX_RECIPIENTS} people.`,
     path: ["to"],
   })
-  .refine((d) => !d.safeSend || d.attachments.length === 0, {
-    message: "Safe Send can't carry attachments yet. Remove them or turn Safe Send off.",
-    path: ["attachments"],
-  })
   .refine((d) => !(d.safeSend && d.trackOpens), {
     message: "Safe Send already shows who opened it.",
     path: ["trackOpens"],
