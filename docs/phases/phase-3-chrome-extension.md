@@ -27,7 +27,7 @@ outreach features; payments.
 4. **Send with Clinton AI:** the Clinton AI pill opens a panel: what the check found, then the send options (when: Smart Delay or a Send later pick; Safe Send; "Likely opened") and **Send with Clinton AI**. It goes to the Outbox, Gmail's draft is discarded (so it can't also go with Gmail's Send), and a note at the bottom of Gmail says when it leaves, with Undo and Outbox. Undo takes it back and reopens it, filled in, in a new Gmail compose window.
 5. **Outbox anywhere:** the toolbar popup lists what's waiting (countdown, Cancel, Send now) and what can still be withdrawn. Everything links to tryclinton.com for the full view.
 6. **Disconnect:** signing out of tryclinton.com signs the extension out at the same moment; removing the extension removes everything it had (it stores nothing).
-7. **Honest about limits:** formatting and pictures: sent as plain text, said before sending (link addresses are kept: "the plan (https://…)"). Gmail attachments, replies and forwards, and a Gmail tab that isn't the connected account: no Send with Clinton AI button, and the panel says why; Gmail's Send is the way for those.
+7. **Honest about limits:** formatting and pictures: sent as plain text, said before sending (link addresses are kept: "the plan (https://…)"). Gmail's own attachments, replies and forwards, and a Gmail tab that isn't the connected account: no Send with Clinton AI button, and the panel says why; Gmail's Send is the way for those. Files attached with "Attach with Clinton AI" in the panel do go (since 0.1.2, Safe Send included).
 
 ## How it works
 
@@ -103,6 +103,6 @@ tokens for colours, axe on the popup.
 ## Open questions
 
 - **Rich text.** Gmail compose is HTML; our sending is plain text today. Keep plain text in v1 (with the notice), or add HTML sending for links, bold and lists?
-- **Gmail attachments.** Not readable from the page. v1 offers "Open in Clinton AI"; later, re-attach in our own picker?
+- ~~**Gmail attachments.**~~ Decided 2026-12-30: Gmail's own files stay unreadable (they'd need the restricted `gmail.compose` scope and a yearly security audit). Our own picker instead: "Attach with Clinton AI" in the panel (0.1.2, see decisions).
 - ~~Check data~~ Decided 2026-11-13: checking while typing, with the limits in milestone 4 (pause, changed content only, signed in, recipient and text present). Same route, same 30-a-minute limit, text still never stored. The privacy policy must say the extension does this (milestone 7).
 - **Workspace add-on for the Gmail mobile app:** check-only (it can't hold or take back). Separate decision after the beta.

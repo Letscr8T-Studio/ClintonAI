@@ -4,6 +4,7 @@ import { CLINTON_URL, links } from "./config";
 import { isExtensionRequest, type ExtensionRequest } from "./messages";
 import { fetchOutbox, runOutboxAction } from "./outbox";
 import { queueEmail, takeBack } from "./send";
+import { removeAttachment, uploadAttachment } from "./upload";
 
 // Service worker: the only part of the extension that talks to tryclinton.com.
 
@@ -21,6 +22,10 @@ function handle(request: ExtensionRequest): Promise<unknown> {
       return fetchOutbox(CLINTON_URL);
     case "outboxAction":
       return runOutboxAction(CLINTON_URL, request.action);
+    case "upload":
+      return uploadAttachment(CLINTON_URL, request.file);
+    case "removeUpload":
+      return removeAttachment(CLINTON_URL, request.path);
   }
 }
 

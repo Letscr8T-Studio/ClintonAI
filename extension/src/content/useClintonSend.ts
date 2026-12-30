@@ -1,12 +1,19 @@
 import { useCallback, useState } from "react";
 import { emailActionErrors } from "@/content/app/outbox";
 import { composeBarCopy } from "@/content/extension";
+import type { AttachmentRef } from "@/types/emails";
 import type { GmailDraft } from "../gmail/compose";
 import { discardDraft, textToSend, type ReopenDraft } from "../gmail/sending";
 import type { QueueReply, QueueRequest } from "../send";
 
 /** What the person picked in the send section. */
-export type SendChoices = { sendAt: Date | null; safeSend: boolean; trackOpens: boolean };
+export type SendChoices = {
+  sendAt: Date | null;
+  safeSend: boolean;
+  trackOpens: boolean;
+  /** Files attached with Clinton AI's Attach (uploaded already). */
+  attachments?: AttachmentRef[];
+};
 
 /** An email Clinton AI now holds, for the note after sending (and its Undo). */
 export type Sent = {
@@ -20,6 +27,8 @@ export type Sent = {
   reopen: ReopenDraft;
   /** False if Gmail's discard button wasn't found: the draft is still in Gmail. */
   discarded: boolean;
+  /** Files it carried: Undo can't put them back into Gmail. */
+  attachments: number;
 };
 
 type CheckCounts = { checkIds: string[]; caught: number; fixed: number };
@@ -41,7 +50,7 @@ export function useClintonSend(
   const [upgrade, setUpgrade] = useState(false);
 
   const send = useCallback(
-    async ({ sendAt, safeSend, trackOpens }: SendChoices) => {
+    async ({ sendAt, safeSend, trackOpens, attachments = [] }: SendChoices) => {
       setSending(true);
       setError(null);
       setUpgrade(false);
@@ -53,7 +62,7 @@ export function useClintonSend(
         bcc,
         subject,
         body: signature ? `${body}\n\n${signature}` : body,
-        attachments: [],
+        attachments,
         sendAt: sendAt?.toISOString(),
         safeSend,
         trackOpens,
@@ -79,6 +88,7 @@ export function useClintonSend(
         immediate: !sendAt && delaySeconds === 0,
         reopen: { to, cc, bcc, subject, body },
         discarded: discardDraft(compose),
+        attachments: attachments.length,
       });
     },
     [compose, draft, counts, delaySeconds, queue, onSent],

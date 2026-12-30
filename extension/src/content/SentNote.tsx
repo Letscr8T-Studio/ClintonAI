@@ -46,6 +46,7 @@ export function SentNote({ sent, takeBack, open, onDismiss }: SentNoteProps) {
       await navigator.clipboard.writeText(sent.reopen.body).catch(() => undefined);
       done = copy.undoneCopied;
     }
+    if (sent.attachments > 0) done = `${done} ${copy.reattach}`;
     if (win) win.location.href = url;
     else open(url);
     setState(done);

@@ -8,6 +8,8 @@ import { formatWhen, scheduleOptions } from "@/lib/schedule";
 import type { Me } from "@/lib/validation/extension";
 import type { GmailDraft } from "../gmail/compose";
 import { gmailTabAccount, isReplyOrForward } from "../gmail/sending";
+import { BarAttachments } from "./BarAttachments";
+import type { useBarAttachments } from "./useBarAttachments";
 import type { SendChoices } from "./useClintonSend";
 import { UpgradeLink } from "./UpgradeLink";
 
@@ -18,6 +20,8 @@ type SendSectionProps = {
   error: string | null;
   /** The error is a monthly limit Pro lifts. */
   upgrade?: boolean;
+  /** Files attached with Clinton AI's Attach. */
+  files: ReturnType<typeof useBarAttachments>;
   onSend: (choices: SendChoices) => void;
 };
 
@@ -34,7 +38,7 @@ export function blockedReason(draft: GmailDraft, me: Me, doc: Document): string 
 const note = "m-0 rounded-xl px-3 py-2 text-xs leading-relaxed";
 
 /** The options and the button, the same choices as Compose on the web. Opt-in per email (rule 3). */
-export function SendSection({ draft, me, sending, error, upgrade = false, onSend }: SendSectionProps) {
+export function SendSection({ draft, me, sending, error, upgrade = false, files, onSend }: SendSectionProps) {
   const [options] = useState(() => scheduleOptions(new Date()));
   const [when, setWhen] = useState("delay");
   const [safeSend, setSafeSend] = useState(false);
@@ -66,6 +70,7 @@ export function SendSection({ draft, me, sending, error, upgrade = false, onSend
           ))}
         </select>
       </label>
+      <BarAttachments items={files.items} notice={files.notice} onAdd={files.add} onRemove={files.remove} />
       <Switch on={safeSend} onChange={setSafeSend} label={safeSendCopy.toggle} />
       <Switch
         on={trackOpens && !safeSend}
@@ -84,7 +89,11 @@ export function SendSection({ draft, me, sending, error, upgrade = false, onSend
       <Button
         size="sm"
         disabled={sending}
-        onClick={() => onSend({ sendAt, safeSend, trackOpens: trackOpens && !safeSend })}
+        onClick={() => {
+          if (files.uploading) return files.notify(copy.stillUploading);
+          if (files.items.some((f) => f.status === "failed")) return files.notify(copy.uploadFailed);
+          onSend({ sendAt, safeSend, trackOpens: trackOpens && !safeSend, attachments: files.refs() });
+        }}
       >
         {sending ? copy.sending : copy.button}
       </Button>

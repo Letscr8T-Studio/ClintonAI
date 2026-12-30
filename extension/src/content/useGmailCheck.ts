@@ -10,7 +10,7 @@ import type { GmailDraft } from "../gmail/compose";
 export type CheckStatus = "idle" | "checking" | "done";
 
 /** Nothing to check until there's someone to send to and something to say. */
-export function toCheckRequest(draft: GmailDraft): CheckRequest | null {
+export function toCheckRequest(draft: GmailDraft, attached: string[] = []): CheckRequest | null {
   if (!draft.to.length || !draft.body.trim()) return null;
   return {
     to: draft.to,
@@ -19,7 +19,10 @@ export function toCheckRequest(draft: GmailDraft): CheckRequest | null {
     subject: draft.subject,
     body: draft.body,
     // Names unknown: enough that "see attached" isn't flagged when Gmail has a file attached.
-    attachments: Array.from({ length: draft.gmailAttachments }, (_, i) => `gmail-attachment-${i + 1}`),
+    attachments: [
+      ...Array.from({ length: draft.gmailAttachments }, (_, i) => `gmail-attachment-${i + 1}`),
+      ...attached,
+    ],
     timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone,
   };
 }
@@ -57,8 +60,11 @@ export function useGmailCheck(
   enabled: boolean,
   requestCheck: (request: CheckRequest) => Promise<CheckReply>,
   delayMs = 1500,
+  /** Files attached with Clinton AI's Attach, by name. */
+  attached: string[] = [],
 ) {
-  const request = useMemo(() => toCheckRequest(draft), [draft]);
+  const names = attached.join("\n");
+  const request = useMemo(() => toCheckRequest(draft, names ? names.split("\n") : []), [draft, names]);
   // Everything but the time zone, so the key only changes when the email does.
   const key = request ? JSON.stringify({ ...request, timeZone: undefined }) : null;
   const [result, setResult] = useState<Result | null>(null);

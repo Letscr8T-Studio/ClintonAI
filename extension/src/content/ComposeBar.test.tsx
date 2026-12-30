@@ -50,6 +50,8 @@ function setup(account: AccountState, reply = clean, fixture = newCompose, queue
       async () => queued ?? { kind: "ok", id: "e1", sendAt: new Date().toISOString() },
     ),
     takeBack: vi.fn(async () => true),
+    upload: vi.fn<ExtensionApi["upload"]>(async () => ({ kind: "error" })),
+    removeUpload: vi.fn(async () => true),
   };
   const open = vi.fn();
   const onSent = vi.fn();

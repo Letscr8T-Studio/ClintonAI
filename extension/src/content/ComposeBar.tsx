@@ -7,6 +7,7 @@ import { applyFinding, flaggedRanges } from "./findings";
 import { setHighlights } from "./highlights";
 import { Pill, pillStatus } from "./Pill";
 import { SendSection } from "./SendSection";
+import { useBarAttachments } from "./useBarAttachments";
 import { useAccount } from "./useAccount";
 import { useClintonSend, type Sent } from "./useClintonSend";
 import { useDraft } from "./useDraft";
@@ -25,7 +26,8 @@ export function ComposeBar({ compose, api, open, onSent }: ComposeBarProps) {
   const account = useAccount(api.loadAccount);
   const draft = useDraft(compose);
   const me = account?.kind === "ready" ? account.me : null;
-  const check = useGmailCheck(draft, me !== null, api.requestCheck);
+  const files = useBarAttachments(api);
+  const check = useGmailCheck(draft, me !== null, api.requestCheck, undefined, files.names);
   const delay = me?.defaultDelaySeconds ?? 300;
   const sender = useClintonSend(compose, draft, check.history, delay, api.queue, onSent);
   const [panelOpen, setPanelOpen] = useState(false);
@@ -73,6 +75,7 @@ export function ComposeBar({ compose, api, open, onSent }: ComposeBarProps) {
             sending={sender.sending}
             error={sender.error}
             upgrade={sender.upgrade}
+            files={files}
             onSend={sender.send}
           />
         </CheckPanel>

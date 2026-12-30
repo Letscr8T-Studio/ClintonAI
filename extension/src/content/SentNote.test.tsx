@@ -15,6 +15,7 @@ const sent: Sent = {
   immediate: false,
   reopen: { to: ["ada@example.com"], cc: [], bcc: [], subject: "Hi", body: "Hello" },
   discarded: true,
+  attachments: 0,
 };
 
 function setup(over: Partial<Sent> = {}, back = true) {
@@ -39,6 +40,12 @@ describe("the note after sending", () => {
       /^https:\/\/mail\.google\.com\/mail\/u\/0\/\?view=cm.*su=Hi.*body=Hello/,
     );
     expect(await screen.findByText(copy.undone)).toBeInTheDocument();
+  });
+
+  it("after Undo, asks for the files again (Gmail's window can't be given them)", async () => {
+    setup({ attachments: 2 });
+    await userEvent.click(screen.getByRole("button", { name: copy.undo }));
+    expect(await screen.findByText(`${copy.undone} ${copy.reattach}`)).toBeInTheDocument();
   });
 
   it("says when it's too late, and closes the window it opened", async () => {

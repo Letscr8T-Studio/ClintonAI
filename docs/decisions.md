@@ -3,6 +3,12 @@
 Short records of decisions that shape the codebase. Newest first. Add an entry whenever you make a
 choice a future engineer might question. Format: date, decision, why, consequences.
 
+## 2026-12-30: Attach with Clinton AI, in the extension (0.1.2)
+
+- **Decision:** the extension's send panel in Gmail has its own "Attach with Clinton AI" button. Files picked there go with the email when Clinton AI sends it, Safe Send included. Gmail's own paperclip files still can't: they live on Google's servers, and reading them would need the restricted `gmail.compose` scope (a yearly paid security audit and a scarier consent screen). Not worth it.
+- **How it works:** the Gmail page reads the file, passes it to the service worker as base64 (extension messages are JSON; 18 MB fits well under Chrome's 64 MB message limit), which asks `POST /api/attachments` for a one-time upload URL and sends the file straight to storage, as Compose on the web does. No new Chrome permission: storage's upload URLs accept requests from anywhere, so the host permission stays tryclinton.com only. Taking a file off deletes it; Undo reopens the email in Gmail and asks for the files again (a Gmail window can't be given them); files left behind are swept within a day.
+- **Consequences:** extension version 0.1.2. The AI check counts these files, so "see attached" isn't flagged.
+
 ## 2026-12-30: Delete an account from the founders console
 
 - **Decision:** a person's page in the console has "Delete account" (type their email to confirm). Used for test sign-ups and for deletion requests under the privacy policy.
@@ -14,7 +20,7 @@ choice a future engineer might question. Format: date, decision, why, consequenc
 - **Decision:** Safe Send now carries attachments, with the same limits as normal emails (10 files, 18 MB). The card email still carries nothing: the files are listed on the recipient's page under the message.
 - **How it works:** when the email leaves, each file is encrypted with its own random AES-256-GCM key and stored next to the content in the private `safe-send` bucket (`<content>.f<n>.bin`, iv ‖ ciphertext ‖ tag). The file keys, names, types and sizes live only inside the sealed content (`{"v":2,body,files}`), so destroying the message key shreds them too. Clicking a file asks `POST /api/safe-send/file` (public, rate-limited, doesn't count as an open) for a one-minute signed link to the encrypted file plus that one file's key; the browser decrypts it with WebCrypto and saves it. Decrypting in the browser keeps large files clear of Vercel's 4.5 MB response limit and means the plain file never leaves our server. Withdraw and expiry delete the content file and every possible file path next to it.
 - **Honest claim (trust rule 7):** withdrawing stops every download from then on, but a file someone already saved stays with them. Compose's Safe Send help text, the FAQ and the recipient page say so.
-- **Consequences:** no schema change. Messages sealed before this are bare text and still open. The privacy policy now names Safe Send attachments. The extension still can't send Gmail attachments through Clinton AI (Gmail doesn't let us read them).
+- **Consequences:** no schema change. Messages sealed before this are bare text and still open. The privacy policy now names Safe Send attachments. The extension can't send Gmail's own attachments (Gmail doesn't let us read them); see the next entry for its own Attach.
 
 ## 2026-12-16: Welcome and nudge emails, feedback, and Upgrade at the limit
 

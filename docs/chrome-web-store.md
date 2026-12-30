@@ -16,7 +16,7 @@ written to be pasted as they are; keep them true of the code (and of [the privac
 npm run ext:zip      # builds the store version → extension/clinton-ai-<version>.zip
 ```
 
-It refuses development or local builds. **Every upload needs a higher version**: bump `version` in `package.json` (0.1.0 → 0.1.1) before the next one.
+It refuses development or local builds. **Every upload needs a higher version**: bump `version` in `package.json` (0.1.1 → 0.1.2) before the next one.
 
 ## 3. Store listing tab
 
@@ -46,7 +46,7 @@ It refuses development or local builds. **Every upload needs a higher version**:
 > PRIVATE BY DESIGN
 > Clinton AI only looks at the email you're writing, never your inbox or the emails you open. The text sent to the check is never stored. Clinton AI can send email as you, but it cannot read your inbox.
 >
-> Needs a free Clinton AI account (tryclinton.com) with Gmail connected. Desktop Chrome, Edge, Brave and other Chromium browsers. Replies, forwards and Gmail attachments are checked; send those with Gmail's Send for now.
+> Needs a free Clinton AI account (tryclinton.com) with Gmail connected. Desktop Chrome, Edge, Brave and other Chromium browsers. Replies, forwards and Gmail's own attachments are checked; send those with Gmail's Send for now, or attach files with Clinton AI's Attach button instead.
 >
 > Clinton AI is not affiliated with or endorsed by Google. Gmail is a trademark of Google LLC.
 
