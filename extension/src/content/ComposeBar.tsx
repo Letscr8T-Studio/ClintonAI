@@ -59,6 +59,7 @@ export function ComposeBar({ compose, api, open, onSent }: ComposeBarProps) {
           id={panelId}
           findings={check.findings}
           notice={check.notice}
+          upgrade={check.upgrade}
           checked={check.status === "done"}
           onFix={(f) => {
             if (applyFinding(compose, f)) check.settle(f, true);
@@ -71,6 +72,7 @@ export function ComposeBar({ compose, api, open, onSent }: ComposeBarProps) {
             me={me}
             sending={sender.sending}
             error={sender.error}
+            upgrade={sender.upgrade}
             onSend={sender.send}
           />
         </CheckPanel>

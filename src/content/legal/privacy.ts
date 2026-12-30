@@ -4,7 +4,7 @@ import { legalEntity as who, type LegalDoc } from "./types";
 
 export const privacyPolicy: LegalDoc = {
   title: "Privacy policy",
-  updated: "14 December 2026",
+  updated: "16 December 2026",
   intro: `${who.name} helps you write, check and send email safely from your own Gmail. This page explains what we collect, why, who helps us run the service, how long we keep things, and your rights. ${who.name} is run by ${who.operator} (${who.country}).`,
   sections: [
     {
@@ -18,6 +18,8 @@ export const privacyPolicy: LegalDoc = {
         "Safe Send emails: the content, encrypted with a key of its own, for up to 24 hours. Withdrawing or the end of the 24 hours destroys the key and the file.",
         'What Clinton caught: the kinds of mistakes found (for example "wrong name"), never the text.',
         'Settings: your Smart Delay, sender name, "Likely opened" choice, and appearance (stored on your device).',
+        'Feedback you send us with "Send feedback": your message, the page you sent it from, and your account.',
+        "Which Clinton AI emails we've sent you (a welcome and up to two tips about getting started), and whether you unsubscribed from them.",
         "Waitlist: your email and, if you answer it, the survey.",
         "Basic technical data: error reports with email addresses removed, and request logs kept by our hosting provider.",
       ],
@@ -85,6 +87,7 @@ export const privacyPolicy: LegalDoc = {
         "Google: sign-in and sending your email through Gmail.",
         "AvariAI (Mirakle Labs Ltd), with Google LLC (Gemini) and Anthropic PBC (Claude) behind it: the AI check and Rewrite.",
         "Sentry: error reports, with email addresses removed.",
+        "Resend: sends our welcome and getting-started emails to your sign-in address. Every one has an unsubscribe link.",
         "Bachs: payments for Pro, in US dollars. Bachs holds your card details; we keep only your plan, its status and renewal date.",
         "Tally: the waitlist survey (now closed).",
       ],
@@ -93,7 +96,7 @@ export const privacyPolicy: LegalDoc = {
       id: "retention",
       heading: "How long we keep things",
       paragraphs: [
-        "Email text and attachments: until the email leaves or is cancelled. If an email couldn't be sent, its text stays encrypted for at most 7 days so you can try again or edit it (its attachments are deleted at once; others you didn't send: at most 24 hours). Safe Send content: at most 24 hours. Your email history (subjects, recipients, status) and account: until you delete your account. Error reports: at most 90 days. Monthly usage counts (how many Safe Sends, AI checks and rewrites you used, stored against a one-way fingerprint of your sign-in email, never your email text): this month and last month only, kept even if you delete your account so the monthly free limits work. Waitlist entries: until launch, or until you ask us to remove you.",
+        "Email text and attachments: until the email leaves or is cancelled. If an email couldn't be sent, its text stays encrypted for at most 7 days so you can try again or edit it (its attachments are deleted at once; others you didn't send: at most 24 hours). Safe Send content: at most 24 hours. Your email history (subjects, recipients, status) and account: until you delete your account. Error reports: at most 90 days. Feedback: until you delete your account. Monthly usage counts (how many Safe Sends, AI checks and rewrites you used, stored against a one-way fingerprint of your sign-in email, never your email text): this month and last month only, kept even if you delete your account so the monthly free limits work. Waitlist entries: until launch, or until you ask us to remove you.",
       ],
     },
     {

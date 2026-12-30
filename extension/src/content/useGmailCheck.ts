@@ -24,13 +24,14 @@ export function toCheckRequest(draft: GmailDraft): CheckRequest | null {
   };
 }
 
-type Result = { key: string; findings: Finding[]; notice: string | null };
+type Result = { key: string; findings: Finding[]; notice: string | null; upgrade?: boolean };
 type History = { checkIds: string[]; caught: ReadonlySet<string>; fixed: number };
 
 /** The site's answer, or the in-browser rules when it can't give one. */
 function settle(reply: CheckReply, request: CheckRequest): Omit<Result, "key"> {
   const rules = () => toRuleFindings(runRules(request), describeHit);
-  if (reply.kind === "ok") return { findings: reply.findings, notice: null };
+  if (reply.kind === "ok")
+    return { findings: reply.findings, notice: reply.notice ?? null, upgrade: reply.upgrade };
   if (reply.kind === "signed-out") return { findings: [], notice: null };
   if (reply.kind === "limited") return { findings: rules(), notice: reply.error };
   return { findings: rules(), notice: panelCopy.errorBody };
@@ -111,6 +112,7 @@ export function useGmailCheck(
     status,
     findings,
     notice: enabled && request ? (result?.notice ?? null) : null,
+    upgrade: Boolean(enabled && request && result?.upgrade),
     settle: settleFinding,
     /** For sending: the checks run and what they caught, as counts (the dashboard's numbers). */
     history: { checkIds: history.checkIds, caught: history.caught.size, fixed: history.fixed },

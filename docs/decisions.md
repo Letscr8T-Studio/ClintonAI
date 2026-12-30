@@ -3,6 +3,12 @@
 Short records of decisions that shape the codebase. Newest first. Add an entry whenever you make a
 choice a future engineer might question. Format: date, decision, why, consequences.
 
+## 2026-12-16: Welcome and nudge emails, feedback, and Upgrade at the limit
+
+- **Emails (Resend):** a welcome email 5 minutes after sign-up; a day later, "connect Gmail" to anyone who hasn't; a day after connecting, "send your first email" to anyone who hasn't written one. Each once per person, at most one a day, only for people who signed up in the last 8 days, never after they unsubscribe. `lifecycle_due()` decides; `lifecycle_emails` records each send (claimed before sending, released if Resend fails). pg_cron calls `/api/cron/lifecycle` every 10 minutes with the dispatcher's URL and secret. Sent from `EMAIL_FROM` (`no-reply@`): the emails ask for no replies and point to Send feedback instead (founder decision). One-click unsubscribe (RFC 8058) plus a footer link to `/unsubscribe`, where a button (not the link) unsubscribes, so mail scanners can't. Off until `RESEND_API_KEY` and `EMAIL_FROM` are set.
+- **Feedback:** "Send feedback" in the account menu and the extension popup opens `/feedback`; messages are stored in `feedback` (server only) and read in the console's Feedback screen.
+- **Upgrade at the limit:** 402 limit answers (Safe Send, Rewrite) and the AI-check limit notice carry `upgrade: true` when Bachs is set up; the web app and the extension then show "Upgrade to Pro" (Settings → Your plan). The extension now also shows the AI-check limit notice, which it used to drop.
+
 ## 2026-12-16: Founders console, second version
 
 - **What:** four screens: Overview (nudges and a live feed), Analytics (daily charts, step-by-step funnel, retention, feature use), Users (stages a founder can act on, filters, search, a page per person) and Revenue (MRR, paying, passes, upgrade leads).

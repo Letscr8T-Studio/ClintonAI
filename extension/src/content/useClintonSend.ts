@@ -38,11 +38,13 @@ export function useClintonSend(
 ) {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [upgrade, setUpgrade] = useState(false);
 
   const send = useCallback(
     async ({ sendAt, safeSend, trackOpens }: SendChoices) => {
       setSending(true);
       setError(null);
+      setUpgrade(false);
       const { body, signature } = textToSend(compose);
       const { to, cc, bcc, subject } = draft;
       const request: QueueRequest = {
@@ -65,7 +67,10 @@ export function useClintonSend(
       }));
       setSending(false);
       if (reply.kind === "signed-out") return setError(composeBarCopy.signIn);
-      if (reply.kind === "error") return setError(reply.error);
+      if (reply.kind === "error") {
+        setUpgrade(reply.upgrade === true);
+        return setError(reply.error);
+      }
       onSent({
         id: reply.id,
         sendAt: reply.sendAt,
@@ -79,5 +84,5 @@ export function useClintonSend(
     [compose, draft, counts, delaySeconds, queue, onSent],
   );
 
-  return { sending, error, send };
+  return { sending, error, upgrade, send };
 }

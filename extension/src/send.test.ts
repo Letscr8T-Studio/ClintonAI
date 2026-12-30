@@ -41,6 +41,15 @@ describe("queueEmail", () => {
 });
 
 describe("takeBack (Undo)", () => {
+  it("passes on that a monthly limit can be lifted with Pro", async () => {
+    const limit = { ok: false, error: "You've used your 3 free Safe Sends this month.", upgrade: true };
+    expect(await queueEmail("x", { ...request, safeSend: true }, respond(402, limit))).toEqual({
+      kind: "error",
+      error: limit.error,
+      upgrade: true,
+    });
+  });
+
   it("takes a waiting email back with the edit action, and reports when it's too late", async () => {
     const fetchImpl = respond(200, { ok: true, draft: {} });
     expect(await takeBack("https://tryclinton.com", ID, fetchImpl)).toBe(true);

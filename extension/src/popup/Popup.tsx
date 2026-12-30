@@ -4,6 +4,7 @@ import { palette } from "@/config/brand";
 import { extensionPopupCopy as copy } from "@/content/extension";
 import { ClintonMark } from "@/components/ui/icons";
 import type { AccountState } from "../account";
+import { links } from "../config";
 import { AccountView } from "./AccountView";
 import { PopupOutbox } from "./PopupOutbox";
 import type { PopupOutboxApi } from "./usePopupOutbox";
@@ -60,7 +61,16 @@ export function Popup({ load, open, outbox }: PopupProps) {
       {state?.kind === "ready" && state.me.gmail?.status === "active" ? (
         <PopupOutbox api={outbox} open={open} />
       ) : null}
-      <p className="m-0 border-t border-line pt-3 text-xs text-muted">{copy.privacy}</p>
+      <div className="flex flex-col gap-1.5 border-t border-line pt-3 text-xs text-muted">
+        <p className="m-0">{copy.privacy}</p>
+        <button
+          type="button"
+          onClick={() => open(links.feedback)}
+          className="w-fit cursor-pointer border-0 bg-transparent p-0 text-xs font-semibold text-brand-ink underline-offset-2 hover:underline"
+        >
+          {copy.feedback}
+        </button>
+      </div>
     </main>
   );
 }

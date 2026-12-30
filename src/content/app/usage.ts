@@ -3,6 +3,9 @@
 import type { Plan, UsageKind } from "@/lib/plans";
 
 export const usageCopy = {
+  /** Shown with any limit message once paid plans are on sale. */
+  upgrade: "Upgrade to Pro",
+  upgradeHref: "/settings#plan",
   /** Safe Send refused: the email itself can still go, as a normal email (advise, never block). */
   safeSendLimit: (limit: number, reset: string) =>
     `You've used your ${limit} free Safe Sends this month. They come back on ${reset}. Turn Safe Send off to send this as a normal email.`,

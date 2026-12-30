@@ -45,11 +45,26 @@ describe("POST /api/emails Safe Send limit", () => {
     m.allowance.mockResolvedValue({ allowed: false, used: 3, limit: 3, plan: "free" });
     const refused = await queue(jsonRequest("http://localhost/api/emails", { ...draft, safeSend: true }));
     expect(refused.status).toBe(402);
-    expect((await refused.json()).error).toMatch(/3 free Safe Sends/);
+    expect(await refused.json()).toMatchObject({
+      error: expect.stringMatching(/3 free Safe Sends/),
+      upgrade: false,
+    });
     expect(m.queue).not.toHaveBeenCalled();
     const normal = await queue(jsonRequest("http://localhost/api/emails", draft));
     expect(normal.status).toBe(200);
     expect(m.allowance).toHaveBeenCalledTimes(1);
+  });
+});
+
+describe("POST /api/emails upgrade offer", () => {
+  it("offers Upgrade to Pro at the limit once paid plans are on sale", async () => {
+    vi.stubEnv("BACHS_SECRET_KEY", "sk_sandbox_test");
+    vi.stubEnv("BACHS_PRO_PRODUCT_ID", "prod_pro");
+    m.allowance.mockResolvedValue({ allowed: false, used: 3, limit: 3, plan: "free" });
+    const refused = await queue(jsonRequest("http://localhost/api/emails", { ...draft, safeSend: true }));
+    vi.unstubAllEnvs();
+    expect(refused.status).toBe(402);
+    expect((await refused.json()).upgrade).toBe(true);
   });
 });
 

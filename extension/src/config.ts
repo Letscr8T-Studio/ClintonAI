@@ -10,5 +10,6 @@ export const links = {
   home: `${CLINTON_URL}${appRoutes.home}`,
   settings: `${CLINTON_URL}${appRoutes.settings}`,
   outbox: `${CLINTON_URL}${appRoutes.outbox}`,
+  feedback: `${CLINTON_URL}${appRoutes.feedback}?from=extension`,
   gmail: "https://mail.google.com/",
 } as const;

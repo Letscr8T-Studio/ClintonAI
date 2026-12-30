@@ -39,6 +39,7 @@ export const extensionPopupCopy = {
     button: "Try again",
   },
   privacy: "Clinton AI only sees the email you're writing. Never your inbox.",
+  feedback: "Something not working? Send feedback",
 } as const;
 
 /** The pill Clinton AI adds next to Send in each Gmail compose window. */

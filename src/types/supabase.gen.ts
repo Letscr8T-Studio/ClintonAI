@@ -280,6 +280,53 @@ export type Database = {
           },
         ];
       };
+      feedback: {
+        Row: {
+          created_at: string;
+          id: string;
+          message: string;
+          page: string | null;
+          user_id: string;
+          via: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          created_at?: string;
+          id?: string;
+          message: string;
+          page?: string | null;
+          user_id: string;
+          via?: string;
+        };
+        Update: {
+          created_at?: string;
+          id?: string;
+          message?: string;
+          page?: string | null;
+          user_id?: string;
+          via?: string;
+        };
+        Relationships: [];
+      };
+      lifecycle_emails: {
+        Row: {
+          kind: string;
+          sent_at: string;
+          user_id: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          kind: string;
+          sent_at?: string;
+          user_id: string;
+        };
+        Update: {
+          kind?: string;
+          sent_at?: string;
+          user_id?: string;
+        };
+        Relationships: [];
+      };
       page_brands: {
         Row: {
           color: string | null;
@@ -336,6 +383,7 @@ export type Database = {
           plan: string;
           plan_note: string | null;
           plan_until: string | null;
+          product_emails: boolean;
           signature: string | null;
           updated_at: string;
           user_id: string;
@@ -359,6 +407,7 @@ export type Database = {
           plan?: string;
           plan_note?: string | null;
           plan_until?: string | null;
+          product_emails?: boolean;
           signature?: string | null;
           updated_at?: string;
           user_id: string;
@@ -381,6 +430,7 @@ export type Database = {
           plan?: string;
           plan_note?: string | null;
           plan_until?: string | null;
+          product_emails?: boolean;
           signature?: string | null;
           updated_at?: string;
           user_id?: string;
@@ -633,6 +683,16 @@ export type Database = {
       get_account_refresh_token: { Args: { p_account_id: string }; Returns: string };
       get_safe_send_key: { Args: { p_message_id: string }; Returns: string };
       invoke_dispatcher: { Args: Record<PropertyKey, never>; Returns: undefined };
+      invoke_lifecycle: { Args: Record<PropertyKey, never>; Returns: undefined };
+      lifecycle_due: {
+        Args: { p_limit: number };
+        Returns: {
+          email: string;
+          kind: string;
+          name: string;
+          user_id: string;
+        }[];
+      };
       open_safe_send: {
         Args: { p_token_hash: string };
         Returns: {
@@ -683,6 +743,19 @@ export type Database = {
           signups: number;
           via_extension: number;
           withdrawn: number;
+        }[];
+      };
+      owner_feedback: {
+        Args: { p_limit: number };
+        Returns: {
+          at: string;
+          email: string;
+          id: string;
+          message: string;
+          name: string;
+          page: string;
+          user_id: string;
+          via: string;
         }[];
       };
       owner_recent: {

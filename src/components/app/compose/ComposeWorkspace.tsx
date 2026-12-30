@@ -44,7 +44,6 @@ export function ComposeWorkspace(props: Props) {
   const sender = useSendEmail();
   const fixes = useFieldFixes({ values, setValues, resolve, onFixed: () => setFixed((n) => n + 1) });
   const { fix, toRef, subjectRef, bodyRef } = fixes;
-
   const rewrite = useRewrite(values.body, (text) => draft.change("body", text));
 
   /** A fresh Compose: after sending (empty), or after Undo (the email back, to edit). */
@@ -142,8 +141,7 @@ export function ComposeWorkspace(props: Props) {
             onDelayChange: options.setDelaySeconds,
             scheduledFor: options.sendAt,
             onSend: () => void queue(),
-            sending: sender.sending,
-            error: sender.error,
+            ...{ sending: sender.sending, error: sender.error, upgrade: sender.upgrade },
             // With the signature on, so it comes back the same way after Google.
             onBeforeConnect: () =>
               keepDraftForLater(toDraft({ ...values, body: signature.apply(values.body) }, files.refs())),

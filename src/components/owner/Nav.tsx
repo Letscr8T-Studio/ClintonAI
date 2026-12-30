@@ -12,6 +12,7 @@ const icons = {
       <path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5M16 4.8a3.5 3.5 0 0 1 0 6.4M18.5 14.8c1.6.8 2.6 2.5 3 5.2" />
     </>
   ),
+  feedback: <path d="M4 5h16v11H9l-5 4V5zM8 9h8M8 12h5" />,
   revenue: (
     <>
       <rect x="2.5" y="5" width="19" height="14" rx="3" />
@@ -25,6 +26,7 @@ const items = [
   { href: "/owner/analytics", label: "Analytics", icon: icons.analytics },
   { href: "/owner/users", label: "Users", icon: icons.users },
   { href: "/owner/revenue", label: "Revenue", icon: icons.revenue },
+  { href: "/owner/feedback", label: "Feedback", icon: icons.feedback },
 ];
 
 /** A person's own page counts as Users. */
@@ -76,7 +78,7 @@ export function TabBar() {
   return (
     <nav
       aria-label="Dashboard"
-      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-4 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-line bg-white/95 pb-[env(safe-area-inset-bottom)] backdrop-blur lg:hidden"
     >
       {items.map((it) => {
         const active = isActive(path, it.href);

@@ -7,6 +7,7 @@ import { canRewrite, rewriteEmail } from "@/server/ai/rewrite";
 import { getCurrentUser } from "@/server/auth/user";
 import { fail, parseJson } from "@/server/http";
 import { createRateLimiter } from "@/server/rate-limit";
+import { limitReached } from "@/server/usage/limit-response";
 import { takeAllowance } from "@/server/usage/service";
 
 /** 20 rewrites per user per minute. */
@@ -24,7 +25,7 @@ export async function POST(request: Request) {
   if (!canRewrite()) return fail(rewriteCopy.unavailable, 503);
   // Counted before the model runs, so a refused rewrite costs nothing.
   const allowance = await takeAllowance(user, "rewrite");
-  if (!allowance.allowed) return fail(usageCopy.rewriteLimit(allowance.limit, formatReset()), 402);
+  if (!allowance.allowed) return limitReached(usageCopy.rewriteLimit(allowance.limit, formatReset()));
 
   try {
     const text = await rewriteEmail(parsed.data.body, parsed.data.mode);

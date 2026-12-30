@@ -9,9 +9,9 @@ export type QueueReply =
   | { kind: "ok"; id: string; sendAt: string }
   | { kind: "signed-out" }
   /** In the site's own words: shown to the person as is. */
-  | { kind: "error"; error: string };
+  | { kind: "error"; error: string; upgrade?: boolean };
 
-type Answer = { ok: true; id: string; sendAt: string } | { ok: false; error: string };
+type Answer = { ok: true; id: string; sendAt: string } | { ok: false; error: string; upgrade?: boolean };
 
 const post = (fetchImpl: typeof fetch, url: string, body?: unknown) =>
   fetchImpl(url, {
@@ -38,7 +38,11 @@ export async function queueEmail(
     if (res.status === 401) return { kind: "signed-out" };
     const json = (await res.json()) as Answer;
     if (json.ok) return { kind: "ok", id: json.id, sendAt: json.sendAt };
-    return { kind: "error", error: json.error || emailActionErrors.failed };
+    return {
+      kind: "error",
+      error: json.error || emailActionErrors.failed,
+      ...(json.upgrade ? { upgrade: true } : {}),
+    };
   } catch {
     return { kind: "error", error: emailActionErrors.failed };
   }

@@ -39,7 +39,24 @@ export type SentEmail = {
   safeSend: boolean;
 };
 
-type Json = { ok: boolean; error?: string; id?: string; sendAt?: string; draft?: EmailDraft };
+type Json = {
+  ok: boolean;
+  error?: string;
+  upgrade?: boolean;
+  id?: string;
+  sendAt?: string;
+  draft?: EmailDraft;
+};
+
+/** A refusal in the server's words; `upgrade` when it's a monthly limit Pro lifts. */
+class ApiError extends Error {
+  constructor(
+    message: string,
+    readonly upgrade: boolean,
+  ) {
+    super(message);
+  }
+}
 
 async function post(url: string, body?: object): Promise<Json> {
   const res = await fetch(url, {
@@ -47,7 +64,7 @@ async function post(url: string, body?: object): Promise<Json> {
     ...(body ? { headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) } : {}),
   });
   const json = (await res.json()) as Json;
-  if (!json.ok) throw new Error(json.error ?? emailActionErrors.failed);
+  if (!json.ok) throw new ApiError(json.error ?? emailActionErrors.failed, json.upgrade === true);
   return json;
 }
 
@@ -58,6 +75,7 @@ async function post(url: string, body?: object): Promise<Json> {
 export function useSendEmail() {
   const [sending, setSending] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const [upgrade, setUpgrade] = useState(false);
   const [sent, setSent] = useState<SentEmail | null>(null);
   const [undoing, setUndoing] = useState(false);
   const [undoError, setUndoError] = useState<string | null>(null);
@@ -65,6 +83,7 @@ export function useSendEmail() {
   const send = async (draft: EmailDraft, options: SendOptions): Promise<boolean> => {
     setSending(true);
     setError(null);
+    setUpgrade(false);
     try {
       const json = await post("/api/emails", { ...draft, ...options });
       setSent({
@@ -78,6 +97,7 @@ export function useSendEmail() {
       return true;
     } catch (e) {
       setError(e instanceof Error ? e.message : emailActionErrors.failed);
+      setUpgrade(e instanceof ApiError && e.upgrade);
       return false;
     } finally {
       setSending(false);
@@ -102,5 +122,5 @@ export function useSendEmail() {
 
   const dismiss = () => setSent(null);
 
-  return { send, sending, error, sent, undo, undoing, undoError, dismiss };
+  return { send, sending, error, upgrade, sent, undo, undoing, undoError, dismiss };
 }

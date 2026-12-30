@@ -100,6 +100,13 @@ if (env.BACHS_SECRET_KEY || env.BACHS_PRO_PRODUCT_ID) {
   if ((env.BACHS_SECRET_KEY ?? "").startsWith("sk_sandbox_") && /tryclinton\.com/.test(env.APP_URL ?? ""))
     warnings.push("BACHS_SECRET_KEY is a sandbox key on production: nobody can really pay.");
 } else warnings.push("BACHS_SECRET_KEY not set: Upgrade to Pro is hidden.");
+if (!env.RESEND_API_KEY) warnings.push("RESEND_API_KEY not set: no welcome or nudge emails are sent.");
+else {
+  if (!env.RESEND_API_KEY.startsWith("re_"))
+    errors.push("RESEND_API_KEY must start with re_ (Resend → API Keys).");
+  if (!env.EMAIL_FROM)
+    errors.push('EMAIL_FROM must be set with RESEND_API_KEY, e.g. "Clinton AI <no-reply@tryclinton.com>".');
+}
 for (const old of ["NEXT_PUBLIC_TALLY_FORM_ID", "TALLY_SIGNING_SECRET"])
   if (env[old]) warnings.push(`${old} is no longer used (the waitlist is gone): remove it.`);
 if (!env.NEXT_PUBLIC_SENTRY_DSN)

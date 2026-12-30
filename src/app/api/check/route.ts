@@ -9,6 +9,7 @@ import { recordCheck } from "@/server/ai/repository";
 import { getCurrentUser } from "@/server/auth/user";
 import { fail, parseJson } from "@/server/http";
 import { createRateLimiter } from "@/server/rate-limit";
+import { canUpgrade } from "@/server/usage/limit-response";
 import { takeAllowance } from "@/server/usage/service";
 
 /** 30 checks per user per minute. */
@@ -46,5 +47,6 @@ export async function POST(request: Request) {
     modelUsed: result.modelUsed,
     checkId,
     notice,
+    ...(notice ? { upgrade: canUpgrade() } : {}),
   });
 }

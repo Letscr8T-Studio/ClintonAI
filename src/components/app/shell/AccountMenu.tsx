@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { appRoutes } from "@/config/routes";
+import { feedbackCopy } from "@/content/app/feedback";
 import { appShellCopy as copy } from "@/content/app/home";
 import { cn } from "@/lib/cn";
 
@@ -85,6 +86,12 @@ export function AccountMenu({ name, email }: Props) {
           {name ? <p className="m-0 mt-1 truncate font-semibold text-ink">{name}</p> : null}
           {email ? <p className="m-0 truncate text-sm text-muted">{email}</p> : null}
         </div>
+        <a
+          href={appRoutes.feedback}
+          className="block rounded-xl border-t border-line px-3 py-2.5 text-sm font-medium text-ink no-underline hover:bg-paper"
+        >
+          {feedbackCopy.link}
+        </a>
         <form action={appRoutes.signOut} method="post" className="border-t border-line pt-2">
           <button
             type="submit"

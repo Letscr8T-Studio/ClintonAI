@@ -4,11 +4,14 @@ import { panelCopy } from "@/content/app/compose";
 import { composeBarCopy as copy } from "@/content/extension";
 import { extensionSendCopy } from "@/content/extension-send";
 import type { Finding } from "@/lib/check/types";
+import { UpgradeLink } from "./UpgradeLink";
 
 type CheckPanelProps = {
   id: string;
   findings: Finding[];
   notice: string | null;
+  /** The notice is a monthly limit Pro lifts. */
+  upgrade?: boolean;
   /** The check has run on this version of the email. */
   checked: boolean;
   onFix: (finding: Finding) => void;
@@ -26,6 +29,7 @@ export function CheckPanel({
   id,
   findings,
   notice,
+  upgrade = false,
   checked,
   onFix,
   onIgnore,
@@ -59,7 +63,10 @@ export function CheckPanel({
         </button>
       </div>
       {notice ? (
-        <p className="m-0 rounded-xl bg-amber-bg px-3 py-2 text-xs text-amber-ink">{notice}</p>
+        <div className="m-0 rounded-xl bg-amber-bg px-3 py-2 text-xs text-amber-ink">
+          <p className="m-0">{notice}</p>
+          {upgrade ? <UpgradeLink /> : null}
+        </div>
       ) : null}
       {findings.length ? (
         <ul className="m-0 flex list-none flex-col gap-2 p-0">

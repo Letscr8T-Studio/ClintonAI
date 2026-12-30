@@ -10,6 +10,7 @@ import { gmailCopy } from "@/content/app/gmail";
 import { delayOptions } from "@/content/app/onboarding";
 import { formatWhen } from "@/lib/schedule";
 import type { CheckState } from "./useComposeCheck";
+import { UpgradeLink } from "../UpgradeLink";
 
 export type SendControls = {
   delaySeconds: number;
@@ -19,6 +20,8 @@ export type SendControls = {
   onSend: () => void;
   sending: boolean;
   error: string | null;
+  /** The error is a monthly limit Pro lifts. */
+  upgrade?: boolean;
   /** Keeps the email being written, before leaving for Google to connect Gmail. */
   onBeforeConnect?: () => void;
 };
@@ -49,6 +52,7 @@ export function ReadyPanel({ state, send }: { state: CheckState; send: SendContr
         {state.notice ? (
           <p className="mt-3 mb-0 rounded-xl bg-white/10 px-3.5 py-2.5 text-[13px] text-on-brand">
             {state.notice}
+            {state.upgrade ? <UpgradeLink onBrand className="mt-2.5 flex w-fit" /> : null}
           </p>
         ) : null}
 
@@ -89,6 +93,7 @@ export function ReadyPanel({ state, send }: { state: CheckState; send: SendContr
             className="mt-4 mb-0 rounded-xl bg-surface px-3.5 py-2.5 text-sm font-medium text-danger-ink"
           >
             {send.error}
+            {send.upgrade ? <UpgradeLink className="mt-3 flex w-fit" /> : null}
             {send.error === emailActionErrors.noAccount ? (
               <span className="mt-3 block">
                 <ConnectButton

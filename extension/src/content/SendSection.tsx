@@ -9,12 +9,15 @@ import type { Me } from "@/lib/validation/extension";
 import type { GmailDraft } from "../gmail/compose";
 import { gmailTabAccount, isReplyOrForward } from "../gmail/sending";
 import type { SendChoices } from "./useClintonSend";
+import { UpgradeLink } from "./UpgradeLink";
 
 type SendSectionProps = {
   draft: GmailDraft;
   me: Me;
   sending: boolean;
   error: string | null;
+  /** The error is a monthly limit Pro lifts. */
+  upgrade?: boolean;
   onSend: (choices: SendChoices) => void;
 };
 
@@ -31,7 +34,7 @@ export function blockedReason(draft: GmailDraft, me: Me, doc: Document): string 
 const note = "m-0 rounded-xl px-3 py-2 text-xs leading-relaxed";
 
 /** The options and the button, the same choices as Compose on the web. Opt-in per email (rule 3). */
-export function SendSection({ draft, me, sending, error, onSend }: SendSectionProps) {
+export function SendSection({ draft, me, sending, error, upgrade = false, onSend }: SendSectionProps) {
   const [options] = useState(() => scheduleOptions(new Date()));
   const [when, setWhen] = useState("delay");
   const [safeSend, setSafeSend] = useState(false);
@@ -73,9 +76,10 @@ export function SendSection({ draft, me, sending, error, onSend }: SendSectionPr
       {safeSend ? <p className="m-0 text-xs text-muted">{trackCopy.safeSendNote}</p> : null}
       {lossy ? <p className={`${note} bg-amber-bg text-amber-ink`}>{copy.plainText}</p> : null}
       {error ? (
-        <p role="alert" className={`${note} bg-danger-bg text-danger-ink`}>
-          {error}
-        </p>
+        <div role="alert" className={`${note} bg-danger-bg text-danger-ink`}>
+          <p className="m-0">{error}</p>
+          {upgrade ? <UpgradeLink /> : null}
+        </div>
       ) : null}
       <Button
         size="sm"

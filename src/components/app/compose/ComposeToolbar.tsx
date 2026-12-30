@@ -7,6 +7,7 @@ import { cn } from "@/lib/cn";
 import { REWRITE_MODES } from "@/lib/validation/rewrite";
 import { usePopover } from "./usePopover";
 import type { useRewrite } from "./useRewrite";
+import { UpgradeLink } from "../UpgradeLink";
 
 type Props = { onAttach: (files: File[]) => void; rewrite: ReturnType<typeof useRewrite> };
 
@@ -80,6 +81,7 @@ export function ComposeToolbar({ onAttach, rewrite }: Props) {
         className={cn("m-0 ml-auto text-[13px]", rewrite.error ? "text-danger-ink" : "text-muted")}
       >
         {rewrite.message}
+        {rewrite.upgrade ? <UpgradeLink className="ml-2" /> : null}
         {rewrite.canUndo ? (
           <button
             type="button"

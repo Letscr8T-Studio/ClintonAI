@@ -4,7 +4,15 @@ import { checkRequestSchema, type CheckRequest } from "@/lib/validation/compose"
 
 /** What the service worker answers to a check request. */
 export type CheckReply =
-  | { kind: "ok"; findings: Finding[]; modelUsed: boolean; checkId: string | null }
+  | {
+      kind: "ok";
+      findings: Finding[];
+      modelUsed: boolean;
+      checkId: string | null;
+      /** The month's AI checks are used: only the rules ran. `upgrade`: Pro can be bought. */
+      notice?: string | null;
+      upgrade?: boolean;
+    }
   | { kind: "signed-out" }
   /** Too many checks this minute; `error` says so in the site's words. */
   | { kind: "limited"; error: string }
@@ -12,7 +20,14 @@ export type CheckReply =
   | { kind: "failed" };
 
 type CheckResponse =
-  | { ok: true; findings: Finding[]; modelUsed: boolean; checkId?: string | null }
+  | {
+      ok: true;
+      findings: Finding[];
+      modelUsed: boolean;
+      checkId?: string | null;
+      notice?: string | null;
+      upgrade?: boolean;
+    }
   | { ok: false; error: string };
 
 /**
@@ -42,7 +57,9 @@ export async function runCheck(
       (f) => f && typeof f.message === "string" && f.type in findingLabels,
     );
     const checkId = typeof json.checkId === "string" ? json.checkId : null;
-    return { kind: "ok", findings, modelUsed: Boolean(json.modelUsed), checkId };
+    const notice = typeof json.notice === "string" ? json.notice : null;
+    const limit = notice ? { notice, upgrade: json.upgrade === true } : {};
+    return { kind: "ok", findings, modelUsed: Boolean(json.modelUsed), checkId, ...limit };
   } catch {
     return { kind: "failed" };
   }

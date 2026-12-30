@@ -9,6 +9,7 @@ import { queueEmail, sendNow } from "@/server/emails/service";
 import { fail, parseJson } from "@/server/http";
 import { getProfile } from "@/server/profiles/repository";
 import { createRateLimiter } from "@/server/rate-limit";
+import { limitReached } from "@/server/usage/limit-response";
 import { takeAllowance } from "@/server/usage/service";
 
 /** 20 emails per user per minute. */
@@ -33,7 +34,7 @@ export async function POST(request: Request) {
   // Safe Send is counted per email. At the limit the user can still send it normally.
   if (rest.safeSend) {
     const allowance = await takeAllowance(user, "safe_send");
-    if (!allowance.allowed) return fail(usageCopy.safeSendLimit(allowance.limit, formatReset()), 402);
+    if (!allowance.allowed) return limitReached(usageCopy.safeSendLimit(allowance.limit, formatReset()));
   }
 
   try {

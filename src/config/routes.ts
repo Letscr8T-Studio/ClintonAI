@@ -8,6 +8,8 @@ export const appRoutes = {
   /** Everything Clinton caught and every email action, beyond what Home shows. */
   activity: "/activity",
   settings: "/settings",
+  /** "Send feedback": from the account menu and the Chrome extension's popup. */
+  feedback: "/feedback",
   /** The user's Safe Send page, branded, with a sample message. */
   settingsPreview: "/settings/preview",
   onboarding: "/onboarding",
@@ -41,6 +43,7 @@ export const protectedPrefixes = [
   appRoutes.activity,
   appRoutes.settings,
   appRoutes.onboarding,
+  appRoutes.feedback,
   "/owner",
 ] as const;
 

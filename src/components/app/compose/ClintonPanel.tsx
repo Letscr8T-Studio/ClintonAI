@@ -7,6 +7,7 @@ import { cn } from "@/lib/cn";
 import { FindingItem } from "./FindingItem";
 import { ReadyPanel, type SendControls } from "./ReadyPanel";
 import type { CheckState } from "./useComposeCheck";
+import { UpgradeLink } from "../UpgradeLink";
 
 type Props = {
   state: CheckState;
@@ -94,7 +95,11 @@ function Review({ state, onFix, onIgnore, onSendAnyway, safeSend }: Props) {
           {copy.sendAnyway}
         </button>
       </div>
-      {state.notice ? <p className="mt-2 mb-0 text-[13px] text-amber-ink">{state.notice}</p> : null}
+      {state.notice ? (
+        <p className="mt-2 mb-0 text-[13px] text-amber-ink">
+          {state.notice} {state.upgrade ? <UpgradeLink className="mt-2 flex w-fit" /> : null}
+        </p>
+      ) : null}
       {inline ? <p className="mt-2 mb-0 text-[13px] text-muted">{copy.inlineHint}</p> : null}
       {suggest ? (
         <div className="mt-4 flex flex-col gap-2 rounded-2xl bg-brand-wash p-4 sm:flex-row sm:items-center sm:justify-between">

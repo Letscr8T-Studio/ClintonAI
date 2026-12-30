@@ -21,6 +21,21 @@ describe("runCheck", () => {
     expect(JSON.parse(String(init?.body))).toMatchObject({ to: ["ada@example.com"], body: "Hello" });
   });
 
+  it("passes on the notice when the month's AI checks are used, and whether Pro can lift it", async () => {
+    const body = {
+      ok: true,
+      findings: [],
+      modelUsed: false,
+      checkId: null,
+      notice: "Rules only.",
+      upgrade: true,
+    };
+    expect(await runCheck("x", draft, respond(200, body))).toMatchObject({
+      notice: "Rules only.",
+      upgrade: true,
+    });
+  });
+
   it("drops kinds of finding this build can't label", async () => {
     const odd = { ...finding, id: "x", type: "astrology" };
     const reply = await runCheck(
