@@ -10,3 +10,6 @@ export const setPlanSchema = z.object({
 });
 
 export type SetPlanInput = z.infer<typeof setPlanSchema>;
+
+/** POST /api/owner/delete-user: delete someone's account and everything in it. */
+export const deleteUserSchema = z.object({ userId: z.uuid() });

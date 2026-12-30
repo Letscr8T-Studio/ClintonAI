@@ -3,6 +3,12 @@
 Short records of decisions that shape the codebase. Newest first. Add an entry whenever you make a
 choice a future engineer might question. Format: date, decision, why, consequences.
 
+## 2026-12-30: Delete an account from the founders console
+
+- **Decision:** a person's page in the console has "Delete account" (type their email to confirm). Used for test sign-ups and for deletion requests under the privacy policy.
+- **How it works:** `POST /api/owner/delete-user` (founders with their second step; logged in `admin_access_log`). Gmail tokens are revoked at Google (best effort), their files are removed from the `attachments`, `safe-send` and `brand-logos` buckets, then the Supabase auth user is deleted, which cascades through every table (Vault tokens and Safe Send keys go with their rows by trigger). Monthly usage counts stay, as the privacy policy says.
+- **Guards:** never a founder's account (remove founders by hand); never someone with a live Bachs subscription that isn't set to cancel (cancel in Bachs first, or they'd keep being charged).
+
 ## 2026-12-30: Attachments with Safe Send
 
 - **Decision:** Safe Send now carries attachments, with the same limits as normal emails (10 files, 18 MB). The card email still carries nothing: the files are listed on the recipient's page under the message.

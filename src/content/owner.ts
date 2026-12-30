@@ -44,3 +44,20 @@ export const planPassCopy = {
   cancel: "Cancel",
   failed: "Couldn't change the plan. Please try again.",
 };
+
+/** Founders console → a person's page: delete the account (test sign-ups, or on request). */
+export const deleteUserCopy = {
+  title: "Delete account",
+  body: "Deletes their sign-in, profile, Gmail connection, emails, Safe Send messages, feedback and files. This can't be undone. Monthly usage counts stay, as the privacy policy says.",
+  open: "Delete this account…",
+  confirmLabel: (email: string) => `Type ${email} to confirm`,
+  confirm: "Delete for good",
+  deleting: "Deleting…",
+  cancel: "Cancel",
+  errors: {
+    admin: "This is a founder's account. Remove founders by hand, not from the console.",
+    paying: "They have a live Pro subscription. Cancel it in Bachs first, then delete.",
+    notFound: "That account no longer exists.",
+    failed: "Couldn't delete the account. Please try again.",
+  },
+};

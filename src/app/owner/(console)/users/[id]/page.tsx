@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { SectionTitle } from "@/components/owner/Headings";
+import { DeleteUser } from "@/components/owner/person/DeleteUser";
 import { PersonHeader } from "@/components/owner/person/PersonHeader";
 import { PersonNumbers } from "@/components/owner/person/PersonNumbers";
 import { Timeline } from "@/components/owner/person/Timeline";
@@ -41,6 +42,7 @@ export default async function PersonPage({ params }: Props) {
             ) : null}
           </section>
           <PersonNumbers user={user} now={now} />
+          <DeleteUser userId={user.id} email={user.email} />
         </div>
       </div>
     </>
