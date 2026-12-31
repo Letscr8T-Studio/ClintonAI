@@ -156,7 +156,6 @@ describe("ComposeWorkspace", () => {
       findingsCount: 0,
       findingsAccepted: 0,
       safeSend: false,
-      trackOpens: false,
       checkIds: [],
     });
   });

@@ -2,17 +2,11 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { composeCopy, sentToastCopy } from "@/content/app/compose";
-import {
-  attachCopy,
-  recipientsCopy,
-  rewriteCopy,
-  scheduleCopy,
-  trackCopy,
-} from "@/content/app/compose-options";
+import { attachCopy, recipientsCopy, rewriteCopy, scheduleCopy } from "@/content/app/compose-options";
 import { a11yViolations } from "@/test/a11y";
 import { ComposeWorkspace } from "./ComposeWorkspace";
 
-// Compose's extras: Bcc, attachments, Send later, Likely opened, Rewrite with Clinton.
+// Compose's extras: Bcc, attachments, Send later, Rewrite with Clinton.
 
 const PATH = "11111111-1111-4111-8111-111111111111/22222222-2222-4222-8222-222222222222";
 
@@ -90,22 +84,6 @@ describe("Compose options", () => {
     const sendAt = new Date(queued(fetchMock).sendAt);
     expect(sendAt.getHours()).toBe(8);
     expect(sendAt.getTime()).toBeGreaterThan(Date.now());
-  });
-
-  it("Likely opened is off by default, can be turned on per email, and never goes with Safe Send", async () => {
-    const fetchMock = mockApi();
-    await write();
-    const track = screen.getByRole("switch", { name: trackCopy.toggle });
-    expect(track).toHaveAttribute("aria-checked", "false");
-    await userEvent.click(track);
-    expect(track).toHaveAttribute("aria-checked", "true");
-    await userEvent.click(screen.getByRole("switch", { name: /Safe Send/ }));
-    expect(track).toBeDisabled();
-    expect(track).toHaveAttribute("aria-checked", "false");
-    await userEvent.click(screen.getByRole("switch", { name: /Safe Send/ }));
-    await send();
-    await screen.findByRole("region", { name: sentToastCopy.label });
-    expect(queued(fetchMock).trackOpens).toBe(true);
   });
 
   it("rewrites the message on request, and Undo brings the user's own words back", async () => {

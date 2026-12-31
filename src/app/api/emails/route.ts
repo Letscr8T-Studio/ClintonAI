@@ -46,7 +46,6 @@ export async function POST(request: Request) {
       findingsCount: rest.findingsCount,
       findingsAccepted: rest.findingsAccepted,
       safeSend: rest.safeSend,
-      trackOpens: rest.trackOpens,
       checkIds: rest.checkIds,
       via: viaOf(request),
     });

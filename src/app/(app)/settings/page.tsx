@@ -5,7 +5,6 @@ import { ExtensionCard } from "@/components/app/ExtensionCard";
 import { BrandSetting } from "@/components/app/settings/BrandSetting";
 import { DelaySetting } from "@/components/app/settings/DelaySetting";
 import { NameSetting } from "@/components/app/settings/NameSetting";
-import { OpenTrackingSetting } from "@/components/app/settings/OpenTrackingSetting";
 import { PlanUsage, type Returned } from "@/components/app/settings/PlanUsage";
 import { PrivacySummary } from "@/components/app/settings/PrivacySummary";
 import { SettingsSection } from "@/components/app/settings/SettingsSection";
@@ -83,15 +82,6 @@ export default async function SettingsPage({ searchParams }: Props) {
           senderEmail={sender ?? ""}
           signature={profile.signature}
         />
-      </SettingsSection>
-
-      <SettingsSection
-        id={copy.tracking.id}
-        title={copy.tracking.title}
-        body={copy.tracking.body}
-        delay={140}
-      >
-        <OpenTrackingSetting initialOn={profile.open_tracking} />
       </SettingsSection>
 
       <SettingsSection

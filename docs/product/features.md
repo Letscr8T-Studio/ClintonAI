@@ -95,7 +95,6 @@ Table: To, Subject, Status, Unsend window. Side panel: "Caught before sending".
 - **Phase 5:** auto reply detection, summaries, priority list, reminders.
 - **Phase 8:** admin view across the team.
 
-**"Opened": certain vs likely.** Safe Send opens are certain (the recipient must open our link). Normal
-email opens come from a tracking pixel and are a guess (Apple Mail preloads, blockers hide). Label them
-"Likely opened", never "Opened". Tracking is disclosed (GDPR, CCPA, NDPA) and can be switched off per
-email or per account.
+**Opens: Safe Send only.** Safe Send opens are counted when the recipient opens our link (labelled
+approximate: some apps open links automatically). Normal emails carry no tracking pixel: "Likely opened"
+was removed on 2026-12-31 because a pixel's guess was too often wrong (see decisions).

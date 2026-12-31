@@ -59,6 +59,7 @@ export function ComposeBar({ compose, api, open, onSent }: ComposeBarProps) {
       {showPanel ? (
         <CheckPanel
           id={panelId}
+          bounds={compose}
           findings={check.findings}
           notice={check.notice}
           upgrade={check.upgrade}

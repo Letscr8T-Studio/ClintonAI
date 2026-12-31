@@ -10,7 +10,6 @@ import type { QueueReply, QueueRequest } from "../send";
 export type SendChoices = {
   sendAt: Date | null;
   safeSend: boolean;
-  trackOpens: boolean;
   /** Files attached with Clinton AI's Attach (uploaded already). */
   attachments?: AttachmentRef[];
 };
@@ -50,7 +49,7 @@ export function useClintonSend(
   const [upgrade, setUpgrade] = useState(false);
 
   const send = useCallback(
-    async ({ sendAt, safeSend, trackOpens, attachments = [] }: SendChoices) => {
+    async ({ sendAt, safeSend, attachments = [] }: SendChoices) => {
       setSending(true);
       setError(null);
       setUpgrade(false);
@@ -65,7 +64,6 @@ export function useClintonSend(
         attachments,
         sendAt: sendAt?.toISOString(),
         safeSend,
-        trackOpens,
         findingsCount: counts.caught,
         findingsAccepted: Math.min(counts.fixed, counts.caught),
         checkIds: counts.checkIds,

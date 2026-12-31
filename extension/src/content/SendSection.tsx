@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { Button } from "@/components/ui/Button";
 import { Switch } from "@/components/ui/Switch";
-import { scheduleCopy, trackCopy } from "@/content/app/compose-options";
+import { scheduleCopy } from "@/content/app/compose-options";
 import { safeSendCopy } from "@/content/app/safe-send";
 import { extensionSendCopy as copy } from "@/content/extension-send";
 import { formatWhen, scheduleOptions } from "@/lib/schedule";
@@ -42,7 +42,6 @@ export function SendSection({ draft, me, sending, error, upgrade = false, files,
   const [options] = useState(() => scheduleOptions(new Date()));
   const [when, setWhen] = useState("delay");
   const [safeSend, setSafeSend] = useState(false);
-  const [trackOpens, setTrackOpens] = useState(false);
   const whenId = useId();
   const blocked = blockedReason(draft, me, document);
 
@@ -52,7 +51,7 @@ export function SendSection({ draft, me, sending, error, upgrade = false, files,
   const lossy = draft.rich.formatting || draft.rich.images;
 
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-2.5">
       <p className="m-0 text-xs text-muted">{copy.from(me.gmail?.email ?? "")}</p>
       <label htmlFor={whenId} className="flex items-center justify-between gap-3 text-[13px] text-ink">
         {copy.when}
@@ -72,13 +71,6 @@ export function SendSection({ draft, me, sending, error, upgrade = false, files,
       </label>
       <BarAttachments items={files.items} notice={files.notice} onAdd={files.add} onRemove={files.remove} />
       <Switch on={safeSend} onChange={setSafeSend} label={safeSendCopy.toggle} />
-      <Switch
-        on={trackOpens && !safeSend}
-        onChange={setTrackOpens}
-        label={trackCopy.toggle}
-        disabled={safeSend}
-      />
-      {safeSend ? <p className="m-0 text-xs text-muted">{trackCopy.safeSendNote}</p> : null}
       {lossy ? <p className={`${note} bg-amber-bg text-amber-ink`}>{copy.plainText}</p> : null}
       {error ? (
         <div role="alert" className={`${note} bg-danger-bg text-danger-ink`}>
@@ -92,7 +84,7 @@ export function SendSection({ draft, me, sending, error, upgrade = false, files,
         onClick={() => {
           if (files.uploading) return files.notify(copy.stillUploading);
           if (files.items.some((f) => f.status === "failed")) return files.notify(copy.uploadFailed);
-          onSend({ sendAt, safeSend, trackOpens: trackOpens && !safeSend, attachments: files.refs() });
+          onSend({ sendAt, safeSend, attachments: files.refs() });
         }}
       >
         {sending ? copy.sending : copy.button}

@@ -20,7 +20,7 @@ export const termsOfService: LegalDoc = {
       paragraphs: [
         "Clinton's check is advice. It can miss mistakes or flag things that are fine; you decide what to send, and you are responsible for what you send.",
         "Once a normal email has left, nobody can delete it from someone else's inbox, and we never claim to. Withdrawing a Safe Send email stops it being readable in Clinton AI; it can't undo a screenshot or a copy the recipient already made.",
-        '"Likely opened" and open counts are estimates, not proof.',
+        "Safe Send open counts are approximate: some email apps open links automatically.",
       ],
     },
     {

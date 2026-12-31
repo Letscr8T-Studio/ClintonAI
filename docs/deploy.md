@@ -140,7 +140,7 @@ the app is (Git Bash, one line; the values come from `.env.production.local`):
   ```
 - [ ] **Sign-in and sending, by hand:**
   - sign in, connect Gmail, send yourself a test email from Home;
-  - write an email with a PDF attached and "Likely opened" on, then send it to another address you own: it arrives with the file, and opening it shows "Likely opened";
+  - write an email with a PDF attached, then send it to another address you own: it arrives with the file;
   - schedule one for 5 minutes ahead and watch it leave;
   - Safe Send to a Gmail, an Outlook and a Yahoo address: the card lands in the **inbox, not spam**; open, then withdraw.
 - [ ] **Errors:** in the browser console on the site, run `setTimeout(() => { throw new Error("Sentry test") })`. The error reaches Sentry with no email address in it.

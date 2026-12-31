@@ -6,7 +6,7 @@ import type { EmailRow } from "@/types/database";
 import { encryptBody } from "./crypto";
 import { deliver } from "./deliver";
 
-// Delivery with send options: attached files (sent, then deleted) and the "Likely opened" pixel.
+// Delivery with send options: attached files (sent, then deleted), and never a tracking pixel.
 
 const m = vi.hoisted(() => ({
   send: vi.fn(),
@@ -87,24 +87,10 @@ describe("deliver with attachments", () => {
   });
 });
 
-describe("deliver with Likely opened", () => {
-  it("adds an HTML copy with the pixel, and stores only the token's hash", async () => {
+describe("deliver with Likely opened (removed 2026-12-31)", () => {
+  it("sends plain text with no pixel, even for an email held with it on", async () => {
     expect(await deliver(email({ track_opens: true }))).toBe("sent");
-    const message = sentMessage();
-    expect(message).toContain("multipart/alternative");
-    const html = Buffer.from(
-      message.split("text/html")[1]!.split("\r\n\r\n")[1]!.split("\r\n--")[0]!.replace(/\r\n/g, ""),
-      "base64",
-    ).toString("utf8");
-    const token = /https:\/\/tryclinton\.com\/api\/o\/([A-Za-z0-9_-]{43})/.exec(html)![1]!;
-    const saved = m.update.mock.calls[0]![1] as { open_token_hash: string };
-    expect(saved.open_token_hash).toMatch(/^[0-9a-f]{64}$/);
-    expect(saved.open_token_hash).not.toContain(token);
-  });
-
-  it("sends plain text with no pixel when it's off", async () => {
-    await deliver(email());
     expect(sentMessage()).not.toContain("text/html");
-    expect(m.update.mock.calls[0]![1]).not.toHaveProperty("open_token_hash");
+    expect(sentMessage()).not.toContain("/api/o/");
   });
 });

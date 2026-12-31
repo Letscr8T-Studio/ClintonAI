@@ -28,7 +28,6 @@ export async function updateSettings(
   patch: {
     default_delay_seconds?: number;
     display_name?: string;
-    open_tracking?: boolean;
     signature?: string | null;
   },
 ): Promise<void> {

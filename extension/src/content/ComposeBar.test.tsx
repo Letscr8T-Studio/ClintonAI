@@ -118,7 +118,7 @@ describe("compose bar: Send with Clinton AI", () => {
 
     const request = api.queue.mock.calls[0][0];
     expect(request).toMatchObject({ to: ["ada@example.com", "bola@example.com"], cc: ["chidi@example.org"] });
-    expect(request).toMatchObject({ subject: "Q4 numbers", safeSend: true, trackOpens: false });
+    expect(request).toMatchObject({ subject: "Q4 numbers", safeSend: true });
     expect(request.body).toContain("See the summary (https://example.com/q4).");
     expect(request.body.endsWith("Thanks\n\nPreye\nClinton AI")).toBe(true);
     expect(request.sendAt).toBeUndefined(); // the Smart Delay

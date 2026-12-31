@@ -26,7 +26,6 @@ export default async function ComposePage() {
     <ComposeLoader
       fromEmail={account.email}
       defaultDelaySeconds={profile.default_delay_seconds}
-      defaultTrackOpens={profile.open_tracking}
       signature={profile.signature}
     />
   );

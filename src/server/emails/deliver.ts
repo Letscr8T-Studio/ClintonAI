@@ -3,7 +3,6 @@ import { failureReasons as reasons } from "@/content/app/outbox";
 import { safeSendCopy } from "@/content/app/safe-send";
 import type { EmailRow } from "@/types/database";
 import { getAccountForSending, getRefreshToken, setAccountStatus } from "@/server/accounts/repository";
-import { getAppUrl } from "@/server/env";
 import { GmailSendError, sendRawMessage } from "@/server/google/gmail";
 import { MimeError, buildPlainEmail } from "@/server/google/mime";
 import { GoogleAuthError, refreshAccessToken } from "@/server/google/oauth";
@@ -12,7 +11,6 @@ import { sendSafeSendCopies } from "@/server/safe-send/deliver";
 import { attachmentRefs, downloadAttachments, removeAttachments } from "./attachments";
 import { DecryptError, decryptBody } from "./crypto";
 import { recordActivity, updateEmail } from "./repository";
-import { newOpenToken, trackedHtml } from "./tracking";
 
 export const MAX_ATTEMPTS = 3;
 /** Wait before attempt 2, then attempt 3. */
@@ -85,7 +83,6 @@ export async function deliver(email: EmailRow, now = new Date()): Promise<Delive
     const from = { email: account.email, name: await getSenderName(email.user_id) };
     let messageId: string;
     let note: string | null = null;
-    const open = email.track_opens && !email.safe_send ? newOpenToken() : null;
     if (email.safe_send) {
       // Each person gets a card with their own private link instead of the text and files.
       const result = await sendSafeSendCopies(email, body, from, accessToken, attached);
@@ -100,7 +97,6 @@ export async function deliver(email: EmailRow, now = new Date()): Promise<Delive
         subject: email.subject,
         body,
         attachments: attached,
-        ...(open ? { html: trackedHtml(body, `${getAppUrl()}/api/o/${open.token}`) } : {}),
       });
       messageId = await sendRawMessage(accessToken, raw);
     }
@@ -109,7 +105,6 @@ export async function deliver(email: EmailRow, now = new Date()): Promise<Delive
       sent_at: now.toISOString(),
       provider_message_id: messageId,
       failure_reason: note,
-      ...(open ? { open_token_hash: open.hash } : {}),
     });
     await activity("sent");
     await done();

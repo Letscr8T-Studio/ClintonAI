@@ -4,7 +4,7 @@ import { emailActionErrors } from "@/content/app/outbox";
 import { jsonRequest } from "@/test/fixtures";
 import { POST as queue } from "./route";
 
-// POST /api/emails with send options: Bcc, attachments (own folder only), Send later, Likely opened.
+// POST /api/emails with send options: Bcc, attachments (own folder only), Send later.
 
 const m = vi.hoisted(() => ({ queue: vi.fn(), sendNow: vi.fn() }));
 const USER = "11111111-1111-4111-8111-111111111111";
@@ -33,13 +33,13 @@ beforeEach(() => {
 });
 
 describe("POST /api/emails send options", () => {
-  it("passes Bcc, attachments and Likely opened through", async () => {
-    await post({ attachments: [file()], trackOpens: true, delaySeconds: 300 });
-    expect(m.queue.mock.calls[0]![1]).toMatchObject({
-      draft: { bcc: ["boss@me.co"], attachments: [file()] },
-      trackOpens: true,
-      sendAt: null,
-    });
+  it("passes Bcc and attachments through, and ignores Likely opened from older extensions", async () => {
+    expect(
+      (await post({ attachments: [file()], trackOpens: true, safeSend: true, delaySeconds: 300 })).status,
+    ).toBe(200);
+    const queued = m.queue.mock.calls[0]![1];
+    expect(queued).toMatchObject({ draft: { bcc: ["boss@me.co"], attachments: [file()] }, sendAt: null });
+    expect(queued).not.toHaveProperty("trackOpens");
   });
 
   it("schedules for the time picked, and never sends it straight away (even with Smart Delay off)", async () => {
@@ -63,8 +63,7 @@ describe("POST /api/emails send options", () => {
     expect(await res.json()).toEqual({ ok: false, error: emailActionErrors.badAttachment });
   });
 
-  it("refuses open tracking together with Safe Send, and more than 18 MB", async () => {
-    expect((await post({ safeSend: true, trackOpens: true })).status).toBe(400);
+  it("refuses more than 18 MB", async () => {
     const big = { ...file(), size: 10 * 1024 * 1024 };
     const two = [big, { ...big, path: `${USER}/44444444-4444-4444-8444-444444444444` }];
     expect((await post({ attachments: two })).status).toBe(400);

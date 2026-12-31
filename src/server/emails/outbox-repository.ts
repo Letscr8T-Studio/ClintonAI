@@ -3,10 +3,10 @@ import type { OutboxEmail } from "@/types/emails";
 import { getSupabaseForUser } from "@/server/auth/user-client";
 
 // Reads for the Outbox and Home, as the signed-in user: RLS limits them to their own emails, and
-// column grants keep the encrypted body (and the pixel token hash) out of reach.
+// column grants keep the encrypted body out of reach.
 
 const OUTBOX_COLUMNS =
-  "id, subject, to_recipients, cc_recipients, attachments, scheduled, track_opens, opens_count, first_opened_at, status, safe_send, send_at, sent_at, failure_reason, created_at";
+  "id, subject, to_recipients, cc_recipients, attachments, scheduled, status, safe_send, send_at, sent_at, failure_reason, created_at";
 const fileNames = (value: unknown): string[] =>
   Array.isArray(value) ? value.flatMap((f) => (typeof f?.name === "string" ? [f.name] : [])) : [];
 const list = (value: unknown): string[] =>
@@ -32,9 +32,6 @@ export async function listOutbox(days = 7): Promise<OutboxEmail[]> {
     cc: list(r.cc_recipients),
     attachments: fileNames(r.attachments),
     scheduled: r.scheduled,
-    trackOpens: r.track_opens,
-    opensCount: r.opens_count,
-    firstOpenedAt: r.first_opened_at,
     status: r.status,
     sendAt: r.send_at,
     sentAt: r.sent_at,

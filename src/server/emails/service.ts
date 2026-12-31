@@ -14,8 +14,6 @@ export type QueueInput = {
   delaySeconds: number;
   /** Send later: leaves at this time instead of after the Smart Delay. */
   sendAt?: Date | null;
-  /** "Likely opened" for this email. Never with Safe Send (it has certain opens). */
-  trackOpens?: boolean;
   findingsCount: number;
   findingsAccepted: number;
   /** Trust rule 3: chosen per email, never on by default. */
@@ -48,7 +46,6 @@ export async function queueEmail(
     safeSend: input.safeSend,
     sendAt,
     scheduled: Boolean(input.sendAt),
-    trackOpens: Boolean(input.trackOpens) && !input.safeSend,
     findingsCount: input.findingsCount,
     findingsAccepted: Math.min(input.findingsAccepted, input.findingsCount),
     via: input.via ?? "web",

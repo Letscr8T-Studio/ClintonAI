@@ -90,8 +90,8 @@ export const queueRequestSchema = checkRequestSchema
     findingsCount: z.number().int().min(0).max(100).default(0),
     findingsAccepted: z.number().int().min(0).max(100).default(0),
     safeSend: z.boolean().default(false),
-    /** "Likely opened" for this email (off unless the user turned it on). */
-    trackOpens: z.boolean().default(false),
+    /** "Likely opened" was removed (2026-12-31); still accepted from older extensions, and ignored. */
+    trackOpens: z.boolean().optional(),
     /** The checks run while writing it, so the dashboard can show what Clinton caught. */
     checkIds: z.array(z.uuid()).max(20).default([]),
   })
@@ -102,10 +102,6 @@ export const queueRequestSchema = checkRequestSchema
   .refine((d) => !d.safeSend || d.to.length + d.cc.length + d.bcc.length <= SAFE_SEND_MAX_RECIPIENTS, {
     message: `Safe Send works for up to ${SAFE_SEND_MAX_RECIPIENTS} people.`,
     path: ["to"],
-  })
-  .refine((d) => !(d.safeSend && d.trackOpens), {
-    message: "Safe Send already shows who opened it.",
-    path: ["trackOpens"],
   });
 
 export type QueueRequest = z.infer<typeof queueRequestSchema>;

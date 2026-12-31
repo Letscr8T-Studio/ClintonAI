@@ -20,7 +20,6 @@ export async function insertHeldEmail(row: {
   safeSend: boolean;
   sendAt: Date;
   scheduled: boolean;
-  trackOpens: boolean;
   findingsCount: number;
   findingsAccepted: number;
   via: "web" | "extension";
@@ -39,7 +38,6 @@ export async function insertHeldEmail(row: {
       safe_send: row.safeSend,
       send_at: row.sendAt.toISOString(),
       scheduled: row.scheduled,
-      track_opens: row.trackOpens,
       findings_count: row.findingsCount,
       findings_accepted: row.findingsAccepted,
       via: row.via,
@@ -101,7 +99,6 @@ export async function updateEmail(
     provider_message_id?: string;
     send_at?: string;
     failure_reason?: string | null;
-    open_token_hash?: string;
   },
 ): Promise<void> {
   const { error } = await getSupabaseAdmin().from("emails").update(change).eq("id", id);
@@ -123,10 +120,4 @@ export async function recordActivity(
       })),
     );
   if (error) throw fail("record activity", error.message);
-}
-
-/** A "Likely opened" pixel was loaded. Counted only for sent, tracked emails (see the migration). */
-export async function recordOpen(tokenHash: string): Promise<void> {
-  const { error } = await getSupabaseAdmin().rpc("record_email_open", { p_token_hash: tokenHash });
-  if (error) throw fail("record an open", error.message);
 }

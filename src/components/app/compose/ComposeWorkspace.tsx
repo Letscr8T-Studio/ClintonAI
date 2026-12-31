@@ -25,21 +25,20 @@ import { emptyDraft, toDraft, toFields, validateFields } from "./validate";
 type Props = {
   fromEmail: string;
   defaultDelaySeconds: number;
-  defaultTrackOpens?: boolean;
   /** Added under the message (set in Settings). */
   signature?: string | null;
 };
 
 /** Compose with Clinton beside it: write, attach, rewrite, check, send (now or later), Undo. */
 export function ComposeWorkspace(props: Props) {
-  const { fromEmail, defaultDelaySeconds, defaultTrackOpens = false } = props;
+  const { fromEmail, defaultDelaySeconds } = props;
   const signature = useSignature(props.signature);
   const { state, flagged, panelRef, check, resolve, sendAnyway, markEdited, checkHistory, reset } =
     useComposeCheck();
   const draft = useDraft(signature.handoff ? toFields(signature.handoff) : emptyDraft, markEdited);
   const { values, setValues, errors, setErrors } = draft;
   const [fixed, setFixed] = useState(0);
-  const options = useSendOptions({ delaySeconds: defaultDelaySeconds, trackOpens: defaultTrackOpens });
+  const options = useSendOptions({ delaySeconds: defaultDelaySeconds });
   const files = useAttachments(signature.handoff?.attachments);
   const sender = useSendEmail();
   const fixes = useFieldFixes({ values, setValues, resolve, onFixed: () => setFixed((n) => n + 1) });
@@ -64,7 +63,6 @@ export function ComposeWorkspace(props: Props) {
       delaySeconds: options.delaySeconds,
       sendAt: options.sendAt?.toISOString(),
       safeSend: options.safeSend,
-      trackOpens: options.trackOpens,
       findingsCount: caught,
       findingsAccepted: Math.min(fixed, caught),
       checkIds,

@@ -31,10 +31,6 @@ export type OutboxEmail = {
   attachments: string[];
   /** Sent later at a time the user picked, rather than after the Smart Delay. */
   scheduled: boolean;
-  /** "Likely opened" was on for it: opens are a guess (images preload or are blocked). */
-  trackOpens: boolean;
-  opensCount: number;
-  firstOpenedAt: string | null;
   status: EmailStatus;
   sendAt: string;
   sentAt: string | null;

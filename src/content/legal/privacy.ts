@@ -17,7 +17,7 @@ export const privacyPolicy: LegalDoc = {
         "Emails you send through Clinton AI, while they wait: the text (encrypted), recipients, subject and any attachments, until the email leaves or you cancel it. Afterwards we keep only the subject, recipients, times and status, so your Outbox and Home can show them.",
         "Safe Send emails: the content and any attached files, encrypted with keys of their own, for up to 24 hours. Withdrawing or the end of the 24 hours destroys the keys and the files.",
         'What Clinton caught: the kinds of mistakes found (for example "wrong name"), never the text.',
-        'Settings: your Smart Delay, sender name, "Likely opened" choice, and appearance (stored on your device).',
+        "Settings: your Smart Delay, sender name, and appearance (stored on your device).",
         'Feedback you send us with "Send feedback": your message, the page you sent it from, and your account.',
         "Which Clinton AI emails we've sent you (a welcome and up to two tips about getting started), and whether you unsubscribed from them.",
         "Waitlist: your email and, if you answer it, the survey.",
@@ -69,10 +69,10 @@ export const privacyPolicy: LegalDoc = {
     },
     {
       id: "tracking",
-      heading: '"Likely opened" and Safe Send opens',
+      heading: "Safe Send opens",
       paragraphs: [
-        "\"Likely opened\" is off unless you turn it on. When it's on, an email you send includes a tiny invisible image; when the recipient's mail app loads it, we record that the email was probably opened, and when. We record nothing else about the recipient. It's a guess: some mail apps load images automatically, others block them.",
-        "Safe Send emails count how many times each person opened their private link, without recording anything else about them. If you use these features, you are responsible for telling recipients where the law requires it.",
+        "Normal emails carry no tracking image: we don't record whether they were opened.",
+        "Safe Send emails count how many times each person opened their private link, without recording anything else about them. If you use Safe Send, you are responsible for telling recipients where the law requires it.",
       ],
     },
     {

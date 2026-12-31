@@ -3,6 +3,17 @@
 Short records of decisions that shape the codebase. Newest first. Add an entry whenever you make a
 choice a future engineer might question. Format: date, decision, why, consequences.
 
+## 2026-12-31: "Likely opened" removed
+
+- **Decision (founder):** no more tracking pixel on normal emails. The toggle is gone from Compose, the extension and Settings, the Outbox badge is gone, and `/api/o/[token]` is deleted. Opens are only shown for Safe Send, where the recipient opens our own link.
+- **Why:** a pixel's answer was too often wrong (Apple Mail loads every image, other apps block them all). A number people can't trust breaks "honest claims", and pixels can nudge spam filters.
+- **Consequences:** the API still accepts `trackOpens` from extensions 0.1.1–0.1.2 and ignores it, so they keep working. Emails already held with it on go out without the pixel. The old columns (`profiles.open_tracking`, `emails.track_opens`, `opens_count`, `first_opened_at`, `open_token_hash`) and `record_email_open()` are unused and can be dropped in a later migration. Old emails' pixels now load nothing. The privacy policy and terms no longer mention it.
+
+## 2026-12-31: The extension's panel fits Gmail's compose window (0.1.3)
+
+- **Problem:** with several findings the panel was taller than the compose window (its top was cut off, a sideways scrollbar appeared) and each finding was a large card.
+- **Change:** the panel measures the room above the pill and the compose window's edges (`panelBox.ts`), so it never sticks out. With room, the findings scroll and the send options stay pinned at the bottom; in a small window the whole panel scrolls. Findings use a compact card (`FindingItem compact`). Also drops "Likely opened" from the send options. Version 0.1.3 replaces 0.1.2 in review.
+
 ## 2026-12-30: Attach with Clinton AI, in the extension (0.1.2)
 
 - **Decision:** the extension's send panel in Gmail has its own "Attach with Clinton AI" button. Files picked there go with the email when Clinton AI sends it, Safe Send included. Gmail's own paperclip files still can't: they live on Google's servers, and reading them would need the restricted `gmail.compose` scope (a yearly paid security audit and a scarier consent screen). Not worth it.

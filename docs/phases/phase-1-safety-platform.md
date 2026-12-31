@@ -106,7 +106,7 @@ Built (milestone 4): the provider is chosen by `AI_PROVIDER` (OpenAI today, mode
      - deleted when the email leaves or is cancelled;
      - leftovers swept after 24 h by `stale_attachments()`.
    - **Send later**: quick picks or any time up to 30 days ahead, held like Smart Delay with `scheduled = true`.
-   - **"Likely opened"**: opt-in per account (`profiles.open_tracking`) and per email. A 1×1 pixel at `/api/o/[token]` (only the SHA-256 is stored); `record_email_open()` ignores the first 5 s; always labelled a guess.
+   - ~~**"Likely opened"**~~ (removed 2026-12-31, see decisions): opt-in per account (`profiles.open_tracking`) and per email. A 1×1 pixel at `/api/o/[token]` (only the SHA-256 is stored); `record_email_open()` ignores the first 5 s; always labelled a guess.
    - **Rewrite with Clinton**: fix, shorter, friendlier, formal. `POST /api/rewrite`, text never stored, Undo in Compose.
 8. [ ] Hardening: every item in the [launch checklist](../launch-checklist.md) (shared rate limits, CSP, signed Tally webhook, real console auth, Sentry), plus privacy policy + Limited Use page and terms.
 9. [ ] Human + AI security review of auth, tokens, encryption. Deliverability tests (Gmail, Outlook, Yahoo spam folders).

@@ -47,16 +47,6 @@ export const settingsCopy = {
     },
     saved: "Saved on this device.",
   },
-  tracking: {
-    id: "likely-opened",
-    title: "Likely opened",
-    body: "For normal emails, get a rough idea of whether they were opened. Off unless you turn it on, and you can switch it per email in Compose.",
-    toggle: "Turn on for new emails",
-    how: "It's a guess: some email apps mark every email as opened, others hide real opens.",
-    honest: "Need to know for sure? Use Safe Send: it shows exactly who opened it.",
-    savedOn: "Saved. New emails will show if they were likely opened.",
-    savedOff: "Saved. New emails won't be tracked.",
-  },
   gmail: { id: "gmail", title: "Gmail account" },
   privacy: {
     id: "privacy",

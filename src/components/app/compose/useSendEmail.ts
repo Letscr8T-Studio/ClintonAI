@@ -20,7 +20,6 @@ type SendOptions = {
   delaySeconds: number;
   /** Send later: an ISO time instead of the Smart Delay. */
   sendAt?: string;
-  trackOpens: boolean;
   findingsCount: number;
   findingsAccepted: number;
   safeSend: boolean;

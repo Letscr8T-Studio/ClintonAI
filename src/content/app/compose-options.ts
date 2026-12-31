@@ -1,4 +1,4 @@
-// Compose's extras: Bcc, attachments, Send later, "Likely opened" and Rewrite with Clinton.
+// Compose's extras: Bcc, attachments, Send later and Rewrite with Clinton.
 
 export const recipientsCopy = {
   bcc: "Bcc",
@@ -44,12 +44,6 @@ export const scheduleCopy = {
   chip: (when: string) => `Sends ${when}`,
   clear: "Don't schedule",
   submit: "Check & schedule",
-};
-
-export const trackCopy = {
-  toggle: "Likely opened",
-  help: "Adds a tiny image to see if it was probably opened. A guess: some apps load images for everyone, others block them.",
-  safeSendNote: "Safe Send already shows who opened it.",
 };
 
 /** "Rewrite with Clinton": one tap to fix, shorten or change the tone. Always undoable. */

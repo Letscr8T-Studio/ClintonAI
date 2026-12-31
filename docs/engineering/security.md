@@ -57,6 +57,6 @@ service and acceptable use: no spam, no bought lists, no using Safe Send to dece
   - Uploads use one-time signed URLs for the user's own folder (the API refuses any other folder).
   - Files are deleted when the email leaves or is cancelled, and swept after 24 h if unused.
   - They rely on storage encryption at rest, not our own key (see the decision log, 3 Nov 2026).
-- "Likely opened" is opt-in. The pixel URL carries a 256-bit random token; only its SHA-256 is stored, and the pixel endpoint returns the same image whatever happens.
+- No tracking pixels: "Likely opened" was removed on 2026-12-31 (its `/api/o` endpoint is gone; the old columns are unused).
 - RLS on every user table (`user_id = auth.uid()`); admin access logged.
 - **A human backend engineer and an AI security review sign off before real users connect Gmail.** Every login, token and encryption change is reviewed by a person.

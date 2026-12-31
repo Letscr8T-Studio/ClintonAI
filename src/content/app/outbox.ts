@@ -36,13 +36,10 @@ export const outboxCopy = {
   compose: "Write an email",
 };
 
-/** Beside an email's subject: its files, Send later, and "Likely opened" (always called a guess). */
+/** Beside an email's subject: its files and Send later. */
 export const badgeCopy = {
   files: (n: number) => (n === 1 ? "1 file" : `${n} files`),
   scheduled: "Scheduled",
-  likelyOpened: "Likely opened",
-  noOpens: "No opens seen",
-  guess: "a guess from a tracking image",
 };
 
 /** Why an email could not be sent; stored with the email and shown in the Outbox. */

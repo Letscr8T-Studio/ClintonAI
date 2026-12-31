@@ -16,7 +16,7 @@ written to be pasted as they are; keep them true of the code (and of [the privac
 npm run ext:zip      # builds the store version → extension/clinton-ai-<version>.zip
 ```
 
-It refuses development or local builds. **Every upload needs a higher version**: bump `version` in `package.json` (0.1.1 → 0.1.2) before the next one.
+It refuses development or local builds. **Every upload needs a higher version**: bump `version` in `package.json` (0.1.2 → 0.1.3) before the next one.
 
 ## 3. Store listing tab
 

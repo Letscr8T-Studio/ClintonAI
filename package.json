@@ -1,6 +1,6 @@
 {
   "name": "clinton-ai",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Clinton AI: an AI email copilot that catches mistakes, holds and takes back email, and helps you write and follow up.",
   "private": true,
   "engines": {
